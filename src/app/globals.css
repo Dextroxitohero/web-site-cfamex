@@ -1,26 +1,186 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fef4f3;
+  --foreground: #141a22;
+  --cfa-red: #d0121a;
+  --cfa-orange: #f08c00;
+  --cfa-blue: #1565c0;
+  --cfa-gold: #e4c56a;
+  --cfa-ink: #141a22;
+  --cfa-paper: #f3efe6;
+  --cfa-night: #0e1620;
 }
 
 @theme inline {
+  --font-sans: var(--font-poppins), sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-cfa-red: var(--cfa-red);
+  --color-cfa-orange: var(--cfa-orange);
+  --color-cfa-blue: var(--cfa-blue);
+  --color-cfa-gold: var(--cfa-gold);
+  --color-cfa-ink: var(--cfa-ink);
+  --color-cfa-paper: var(--cfa-paper);
+  --color-cfa-night: var(--cfa-night);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 500;
+}
+
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+body :focus-visible {
+  box-shadow: 0 0 0 4px rgba(228, 197, 106, 0.9);
+}
+
+.cfa-skip {
+  position: absolute;
+  left: 1rem;
+  top: 0.75rem;
+  z-index: 50;
+  transform: translateY(-150%);
+  border-radius: 999px;
+  background: #fff;
+  color: #141a22;
+  padding: 0.5rem 0.9rem;
+}
+
+.cfa-skip:focus {
+  transform: none;
+}
+
+.handwritten-label {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  font-size: clamp(1.25rem, 2vw, 2rem);
+  line-height: 1.3;
+  color: #242132;
+  transform: rotate(-5deg);
+}
+
+.handwritten-label::before,
+.handwritten-label::after {
+  content: "";
+  position: absolute;
+  height: 4px;
+  background: #a18be8;
+  border-radius: 60% 40% 50% 30%;
+  pointer-events: none;
+  transform-origin: left center;
+  animation: draw-underline 0.8s ease-out both;
+}
+
+.handwritten-label::before {
+  width: 103%;
+  left: -1%;
+  bottom: 0;
+  transform: rotate(0.5deg);
+}
+
+.handwritten-label::after {
+  width: 52%;
+  left: 34%;
+  bottom: -5px;
+  transform: rotate(-3deg);
+  opacity: 0.8;
+  animation-delay: 0.3s;
+}
+
+.handwritten-note {
+  display: inline-block;
+  font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+  line-height: 1.15;
+  color: #fff;
+  transform: rotate(-8deg);
+}
+
+.hero-dreams {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-cfa-dreams), "Caveat", cursive;
+  font-size: clamp(2.6rem, 5vw, 4.8rem);
+  font-weight: 700;
+  line-height: 0.95;
+  color: #8d67f3;
+  transform: rotate(-3deg);
+}
+
+.hero-dreams::before,
+.hero-dreams::after {
+  content: "";
+  position: absolute;
+  background: #f3a7d3;
+  border-radius: 40px;
+  left: 6%;
+}
+
+.hero-dreams::before {
+  width: 84%;
+  height: 5px;
+  bottom: -8px;
+  transform: rotate(-2deg);
+}
+
+.hero-dreams::after {
+  width: 72%;
+  height: 4px;
+  bottom: -14px;
+  left: 14%;
+  opacity: 0.9;
+  transform: rotate(-1deg);
+}
+
+@keyframes draw-underline {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .handwritten-label::before,
+  .handwritten-label::after {
+    animation: none;
+  }
+}
+
+.hero-cta {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 0.55rem;
+  border-radius: 999px;
+  background: #5428d6;
+  padding: 0 1.35rem;
+  color: #fff;
+  cursor: pointer;
+  transition:
+    transform 150ms ease,
+    background-color 150ms ease;
+}
+
+.hero-cta:hover {
+  transform: translateY(-2px);
+  background: #4318b8;
+}
+
+.hero-cta:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cta {
+    transition: none;
+  }
 }

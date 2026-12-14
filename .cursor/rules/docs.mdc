@@ -1,0 +1,19 @@
+---
+description: Documentación exclusiva de sitio-web
+alwaysApply: true
+---
+
+# Documentación de sitio-web
+
+Estos documentos aplican solo a esta carpeta, `sitio-web`.
+
+Antes de cada commit, revisar y actualizar estos archivos si el cambio los afecta:
+
+- `README.md`: cómo funciona la app y cómo está construida.
+- `spec.md`: requerimientos.
+- `task.md`: actividades completadas y pendientes.
+- `design.md`: paleta, letras, tamaños y guía de diseño.
+- `history.md`: qué se hizo y qué se validó en ese commit.
+
+Si cambia un color, una letra o un tamaño, actualizar `design.md` en el mismo trabajo.
+Si el commit todavía no existe, dejar la entrada de `history.md` lista para ese cambio.

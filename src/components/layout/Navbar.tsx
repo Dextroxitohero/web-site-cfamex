@@ -1,0 +1,91 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
+import { FiArrowUpRight } from "react-icons/fi";
+import { NAV_LINKS, SUBSCRIBE_URL } from "./site";
+import styles from "./Navbar.module.css";
+
+export function Navbar() {
+  const pathname = usePathname();
+  const menuId = useId();
+  const nav = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const close = () => setOpen(false);
+    const onOutside = (event: Event) => {
+      if (event.target instanceof Node && !nav.current?.contains(event.target)) close();
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        close();
+        toggle.current?.focus();
+      }
+    };
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    desktop.addEventListener("change", close);
+    document.addEventListener("pointerdown", onOutside);
+    document.addEventListener("focusin", onOutside);
+    document.addEventListener("keydown", onKey);
+    window.addEventListener("popstate", close);
+    return () => {
+      desktop.removeEventListener("change", close);
+      document.removeEventListener("pointerdown", onOutside);
+      document.removeEventListener("focusin", onOutside);
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("popstate", close);
+    };
+  }, [open]);
+
+  return (
+    <header className={styles.header}>
+      <nav ref={nav} className={styles.nav} aria-label="Principal">
+        <Link href="/" className={styles.brand} aria-label="CFA MEX, inicio" onClick={() => setOpen(false)}>
+          <Image
+            src="/brand/logo-cfa.png"
+            alt="CFA MEX"
+            width={1169}
+            height={354}
+            unoptimized
+          />
+        </Link>
+        <button
+          ref={toggle}
+          type="button"
+          className={styles.toggle}
+          aria-label={open ? "Cerrar menú" : "Abrir menú"}
+          aria-expanded={open}
+          aria-controls={menuId}
+          onClick={() => setOpen((value) => !value)}
+        />
+        <ul id={menuId} className={styles.menu} data-open={open}>
+          {NAV_LINKS.map(({ href, label }) => (
+            <li key={href}>
+              <Link
+                href={href}
+                aria-current={pathname === href ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <a
+          className={styles.subscribe}
+          href={SUBSCRIBE_URL}
+          aria-label="Suscríbete por correo electrónico"
+          onClick={() => setOpen(false)}
+        >
+          Suscríbete
+          <FiArrowUpRight aria-hidden="true" size={19} />
+        </a>
+      </nav>
+    </header>
+  );
+}
