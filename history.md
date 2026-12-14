@@ -22,6 +22,24 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 - Comprobación hecha y resultado.
 ```
 
+## 2026-12-14 — Barra que se acopla, inicio arriba y hover fluido
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- La barra es más transparente al inicio (blanco al 28 %). Al cargar el sitio baja y se despliega, y sus elementos entran en cascada.
+- Al hacer scroll la barra deja de flotar y se pega al borde superior, de lado a lado, sin perder lo translúcido. El cambio usa `translate` y el fondo, no `padding`, para no recalcular el layout en cada cuadro.
+- El área vacía alrededor de la cápsula ya no bloquea clics (`pointer-events`).
+- Al abrir o recargar el sitio siempre empieza arriba: un script en línea del layout desactiva la restauración del scroll del navegador. Si la dirección trae un ancla, se respeta.
+- «Ver cursos», «Suscríbete», «Ver todos los cursos» y «Volver al inicio» tienen un hover fluido: una gota de tinta que nace donde entra el cursor y se recoge hacia donde sale. Ya no se levantan. Se probaron y descartaron olas de líquido, un brillo que cruzaba el botón y un resplandor.
+- Las flechas del hero y de cursos conservan su hover original.
+
+### Qué se validó
+
+- `npm run lint`, `npm run typecheck` y `next build` pasan.
+- Pendiente de revisión en el navegador.
+
 ## 2026-12-14 — Menú original
 
 **Commit:** c347871

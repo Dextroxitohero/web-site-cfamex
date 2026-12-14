@@ -45,7 +45,7 @@ Aplicación Next.js con App Router.
 ```text
 sitio-web/
 ├── src/app/
-│   ├── layout.tsx          # fuentes, metadatos, salto al contenido y navbar
+│   ├── layout.tsx          # fuentes, metadatos, salto al contenido, navbar e inicio arriba
 │   ├── page.tsx            # inicio
 │   ├── globals.css         # colores base, tipografía y marcas reutilizables
 │   ├── cursos/
@@ -55,7 +55,7 @@ sitio-web/
 ├── src/components/
 │   ├── layout/             # Navbar, estilos y enlaces
 │   ├── home/               # Hero, cursos, testimonios y animación de entrada
-│   └── ui/                 # HandwrittenLabel, HandwrittenNote y HeroDate
+│   └── ui/                 # HandwrittenLabel, HandwrittenNote, HeroDate y FluidButtons
 ├── public/
 │   ├── brand/logo-cfa.png
 │   └── images/
@@ -68,7 +68,7 @@ sitio-web/
 
 El layout carga Poppins en pesos 500, 700 y 800, y Caveat en 700. Kalam 700 lo carga cada marca manuscrita.
 
-`HomeHero`, `CoursesSection`, `TestimonialsSection` y `Navbar` son componentes de cliente porque usan animación o estado. Las páginas vacías son componentes de servidor.
+`HomeHero`, `CoursesSection`, `TestimonialsSection`, `Navbar` y `FluidButtons` son componentes de cliente porque usan animación o estado. `FluidButtons` no pinta nada: coloca el punto de entrada del cursor para el hover fluido de `.btn-soft`. Las páginas vacías son componentes de servidor.
 
 Las imágenes del sitio se sirven desde `public/`. Los originales de testimonios están en `assets-source/testimonials/`. Las diapositivas XL están en `public/images/home/hero_1_XL.png` y `public/images/home/hero_2_XL.jpg`. Los iconos de idioma forman parte de la segunda imagen.
 

@@ -170,7 +170,7 @@ export function HomeHero() {
                         : "Inglés, alemán, francés, italiano y chino mandarín para conectar con el mundo y abrir nuevas oportunidades."}
                     </motion.p>
                     <motion.div className="hero-cta-wrap" {...rise(0.24)}>
-                      <Link href="/cursos" className="hero-cta">
+                      <Link href="/cursos" className="hero-cta btn-soft">
                         Ver cursos
                         <FiArrowRight aria-hidden="true" className="hero-icon" />
                       </Link>

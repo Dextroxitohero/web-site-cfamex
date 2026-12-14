@@ -19,8 +19,9 @@
   font-size: 0.75rem;
 }
 
-.backToTop:hover {
-  background: #2a2144;
+/* Hover fluido: clase global .btn-soft. */
+.backToTop {
+  --hover-tint: #33275a;
 }
 
 .content,
@@ -109,10 +110,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .backToTop {
-    transition: background-color 200ms ease;
-  }
-
   .backToTop svg {
     transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
   }

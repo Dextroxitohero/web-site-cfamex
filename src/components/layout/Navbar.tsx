@@ -14,6 +14,25 @@ export function Navbar() {
   const nav = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Al bajar, la barra flotante se acopla al borde superior.
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setScrolled(window.scrollY > 16);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -43,7 +62,7 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header className={styles.header}>
+    <header className={styles.header} data-scrolled={scrolled}>
       <nav ref={nav} className={styles.nav} aria-label="Principal">
         <Link href="/" className={styles.brand} aria-label="CFA MEX, inicio" onClick={() => setOpen(false)}>
           <Image
@@ -77,7 +96,7 @@ export function Navbar() {
           ))}
         </ul>
         <a
-          className={styles.subscribe}
+          className={`${styles.subscribe} btn-soft`}
           href={SUBSCRIBE_URL}
           aria-label="Suscríbete por correo electrónico"
           onClick={() => setOpen(false)}

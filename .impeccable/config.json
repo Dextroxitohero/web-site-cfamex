@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/components/layout/Navbar.module.css"
+        ],
+        "createdAt": "2026-12-14T18:56:55.953Z",
+        "reason": "Claude triage: .menu a::after is the pre-existing hand-drawn marker underline; border-top on an ellipse (border-radius 50%) is what draws the curved stroke, not a card accent"
+      }
+    ]
+  }
+}

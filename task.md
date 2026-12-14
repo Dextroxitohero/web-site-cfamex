@@ -53,6 +53,10 @@ Registro de lo hecho y de lo que sigue. Se actualiza cuando termina una activida
 - [x] Suavizar las flechas de cursos eliminando el reposicionamiento brusco y mantener estable el ancho del carrusel.
 - [x] Aplicar zoom suave únicamente a la imagen bajo el cursor, sin mover la tarjeta.
 
+- [x] Hacer la barra más transparente, animar su entrada y acoplarla arriba al hacer scroll.
+- [x] Abrir el sitio siempre en la parte superior, aunque se haya cerrado más abajo.
+- [x] Dar a los botones un hover fluido sin levantarlos; las flechas conservan el suyo.
+
 ## Pendientes
 
 - [ ] Dar contenido a `/preguntas-frecuentes` y `/facturacion`.

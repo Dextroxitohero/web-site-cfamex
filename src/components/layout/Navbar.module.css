@@ -1,10 +1,25 @@
+/*
+ * Dos estados: flotante (arriba de la página, cápsula muy translúcida) y
+ * acoplado (data-scrolled, barra pegada al borde superior, igual de
+ * translúcida pero con algo más de velo para leerse sobre el contenido).
+ * El contenido no cambia de layout entre estados: al acoplarse, .nav sube
+ * con `translate` y solo la capa de fondo (::before) se estira hasta los
+ * bordes de la ventana, así logo, enlaces y botón no se mueven en horizontal.
+ */
 .header {
   --ink: #241c3a;
   --violet: #5428d6;
   --ease: cubic-bezier(.23, 1, .32, 1);
+  --top: max(0.75rem, env(safe-area-inset-top));
+  --side: 3vw;
+  --py: 0.5rem;
+  --pl: 1rem;
+  --pr: 0.5rem;
   position: fixed;
   z-index: 40;
-  inset: max(0.75rem, env(safe-area-inset-top)) 3% auto;
+  inset: 0 0 auto;
+  padding: var(--top) var(--side) 0;
+  pointer-events: none;
   color: var(--ink);
   font-size: clamp(0.875rem, 1.05vw, 1rem);
   line-height: 1.4;
@@ -16,7 +31,8 @@
   grid-template-columns: 1fr auto auto;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  padding: var(--py) var(--pr) var(--py) var(--pl);
+  pointer-events: auto;
 }
 
 .nav::before {
@@ -24,11 +40,26 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  border: 1px solid rgb(255 255 255 / 85%);
-  border-radius: 100px;
-  background: rgb(255 255 255 / 63%);
-  backdrop-filter: blur(20px) saturate(135%);
-  box-shadow: 0 8px 32px rgb(65 30 110 / 9%);
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 2.5rem;
+  background: rgb(255 255 255 / 28%);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 8px 32px rgb(65 30 110 / 6%);
+}
+
+.header[data-scrolled="true"] .nav {
+  translate: 0 calc(env(safe-area-inset-top, 0px) - var(--top) - var(--py) * 0.4);
+}
+
+.header[data-scrolled="true"] .nav::before {
+  inset:
+    calc(var(--py) * 0.4 - env(safe-area-inset-top, 0px))
+    calc(-1 * var(--side))
+    calc(var(--py) * 0.4);
+  border-color: transparent transparent rgb(84 40 214 / 10%);
+  border-radius: 0;
+  background: rgb(255 255 255 / 50%);
+  box-shadow: 0 6px 24px rgb(65 30 110 / 8%);
 }
 
 .nav :focus-visible {
@@ -57,15 +88,18 @@
   width: fit-content;
   min-height: 3rem;
   border-radius: 0.25rem;
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 /* Trazo de marcador, como en el título de inicio. */
 .menu a::after {
   content: "";
   position: absolute;
-  inset: auto 3% 0.4rem;
-  height: 0.35rem;
-  border-top: 3px solid #a18be8;
+  inset: auto -3% 0.25rem;
+  height: 0.55rem;
+  border-top: 5px solid #8d67f3;
   border-radius: 50%;
   transform: rotate(-2deg) scaleX(0);
   transform-origin: left;
@@ -91,6 +125,7 @@
   box-shadow: inset 0 1px 1px #ffffff45, 0 4px 12px #5428d626;
   font-size: calc(0.68rem + 0.56vw);
   color: white;
+  --hover-tint: #3a17b0;
 }
 
 .subscribe svg {
@@ -156,12 +191,15 @@
 
 @media (width >= 64rem) {
   .header {
-    inset: clamp(1rem, 1.5vw, 1.75rem) 4% auto;
+    --top: clamp(1rem, 1.5vw, 1.75rem);
+    --side: 4vw;
+    --py: 0.8rem;
+    --pl: 2vw;
+    --pr: 2vw;
   }
 
   .nav {
     grid-template-columns: 1fr auto 1fr;
-    padding: 0.8rem 2vw;
   }
 
   .brand {
@@ -178,7 +216,71 @@
   }
 }
 
+/*
+ * Entrada al cargar el sitio: la cápsula baja y se despliega, luego entran
+ * logo, enlaces y botón en cascada. Se anima `translate`/`scale` (no
+ * `transform`) y con fill "backwards" para no pisar los hovers existentes.
+ * Como el navbar vive en el layout raíz, solo se reproduce en cargas
+ * completas, no al navegar entre páginas.
+ */
+@keyframes nav-drop {
+  from {
+    opacity: 0;
+    translate: 0 -140%;
+  }
+}
+
+@keyframes nav-pill {
+  from {
+    opacity: 0;
+    scale: 0.82 1;
+  }
+}
+
+@keyframes nav-item {
+  from {
+    opacity: 0;
+    translate: 0 0.6rem;
+    filter: blur(4px);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .nav {
+    animation: nav-drop 700ms var(--ease) 80ms backwards;
+  }
+
+  .nav::before {
+    animation: nav-pill 900ms var(--ease) 120ms backwards;
+  }
+
+  .brand,
+  .menu li,
+  .subscribe,
+  .toggle {
+    animation: nav-item 600ms var(--ease) var(--delay, 350ms) backwards;
+  }
+
+  .menu li:nth-child(1) { --delay: 420ms; }
+  .menu li:nth-child(2) { --delay: 480ms; }
+  .menu li:nth-child(3) { --delay: 540ms; }
+  .menu li:nth-child(4) { --delay: 600ms; }
+  .subscribe, .toggle { --delay: 680ms; }
+
+  /* Paso de flotante a acoplado. */
+  .nav {
+    transition: translate 500ms var(--ease);
+  }
+
+  .nav::before {
+    transition:
+      inset 500ms var(--ease),
+      border-radius 500ms var(--ease),
+      background-color 400ms ease,
+      border-color 400ms ease,
+      box-shadow 400ms ease;
+  }
+
   .menu {
     transition: opacity 220ms ease, transform 240ms var(--ease), visibility 0s;
   }
@@ -192,11 +294,9 @@
     transition: transform 230ms var(--ease);
   }
 
-  .subscribe:hover {
-    transform: translateY(-2px);
-  }
+  /* La gota de color la da la clase global .btn-soft. */
 
-  .subscribe:hover svg {
+  .subscribe:is(:hover, :focus-visible) svg {
     transform: translate(2px, -2px);
   }
 

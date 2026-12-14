@@ -13,7 +13,7 @@ La dirección es una página educativa en tonos pastel, con violeta como color d
 | Nombre | Color | Uso |
 |--------|-------|-----|
 | Violeta de acción | `#5428d6` | Botón principal, borde del botón secundario, foco de la barra, estado activo del menú |
-| Violeta hover | `#4318b8` | Hover del botón principal |
+| Violeta de tinta | `#3a17b0` | Gota de color del hover en «Ver cursos» y «Suscríbete» |
 | Violeta claro | `#7341e8` | Inicio del degradado de «Suscríbete» |
 | Violeta de marca | `#8d67f3` | Palabra «sueños» y flecha decorativa de cursos |
 | Azul de fecha | `#156fc4` | «11 de enero» |
@@ -137,9 +137,10 @@ Clase `.hero-dreams`.
 
 ### Barra
 
-- Fija, con margen lateral de 3 % y, desde 64 rem, de 4 %.
-- Fondo blanco al 63 %, borde blanco al 85 %, desenfoque de 20 px.
-- Radio de píldora, sombra `0 8px 32px rgb(65 30 110 / 9%)`.
+- Fija, con dos estados:
+  - **Flotante** (arriba de la página): cápsula con margen lateral de 3 % y, desde 64 rem, de 4 %. Fondo blanco al 28 %, borde blanco al 55 %, desenfoque de 16 px con saturación 140 %, radio de `2.5rem` y sombra `0 8px 32px rgb(65 30 110 / 6%)`.
+  - **Acoplada** (después de 16 px de scroll): barra pegada al borde superior, de lado a lado y sin radio. Fondo blanco al 50 %, línea inferior `rgb(84 40 214 / 10%)` y sombra `0 6px 24px rgb(65 30 110 / 8%)`. Logo, menú y botón no se mueven en horizontal.
+- Al cargar el sitio la cápsula baja y se despliega; luego entran logo, enlaces y «Suscríbete» en cascada (ver Movimiento).
 - «Suscríbete» es una píldora con degradado `115deg` de `#7341e8` a `#5428d6`. Su letra es `calc(0.68rem + 0.56vw)`.
 - El menú usa Poppins 500. El tamaño es `clamp(0.875rem, 1.05vw, 1rem)`.
 - El logo mide `min(100%, 35.7vw, 10.2375rem)`. Desde 64 rem, `clamp(9.45rem, 12.6vw, 11.55rem)`.
@@ -149,7 +150,7 @@ Clase `.hero-dreams`.
 ### Footer
 
 - Compartido por todas las rutas desde el layout raíz.
-- Fondo tinta `#1b1633`, franja «Volver al inicio» en `#241c3a` y hover `#2a2144`.
+- Fondo tinta `#1b1633`, franja «Volver al inicio» en `#241c3a`; en hover se llena con una gota `#33275a` (ver Botones).
 - Logo CFA con sus colores originales; títulos blancos en Poppins 700 de 0.875 rem. Enlaces Poppins 500 de 0.875 rem en lila `#d7c6fb`.
 - Separadores lila al 16 %. Foco visible lila de 2 px y enlaces subrayados al pasar el cursor.
 - Contenido al 88 % del ancho, máximo 100 rem. Cinco columnas desde 80 rem: logo, Ayuda, Legales, Nosotros y Aceptamos.
@@ -163,9 +164,13 @@ Clase `.hero-dreams`.
 
 | Tipo | Forma | Alto mínimo | Estilo |
 |------|-------|-------------|--------|
-| Principal | Píldora | 48 px | Fondo `#5428d6`, texto blanco, hover `#4318b8` y sube 2 px |
-| Secundario | Píldora | 48 px | Borde de 2 px `#5428d6`, texto `#5428d6`, hover con fondo violeta y texto blanco |
-| Suscripción | Píldora | 44 px; 48 px en escritorio | Degradado violeta y texto blanco |
+| Principal | Píldora | 48 px | Fondo `#5428d6`, texto blanco; hover con gota `#3a17b0` y la flecha avanza 3 px |
+| Secundario | Píldora | 48 px | Borde de 2 px `#5428d6`, texto `#5428d6`; hover con gota `#5428d6` y texto blanco |
+| Suscripción | Píldora | 44 px; 48 px en escritorio | Degradado violeta y texto blanco; hover con gota `#3a17b0` y la flecha sale en diagonal |
+
+Hover fluido (clase global `.btn-soft`, con `FluidButtons`): el color entra como una gota de tinta desde el punto donde entra el cursor, se expande con borde orgánico en 700 ms y, al salir, se recoge hacia el punto de salida en 420 ms. El color se define con `--hover-tint`. Sin brillos, resplandores ni movimiento en reposo; no se levanta. Solo con mouse; con teclado la gota sale del centro al recibir foco. Con movimiento reducido, el color aparece sin animación.
+
+Las flechas del hero y de cursos no usan `.btn-soft`: conservan su propio hover.
 
 ### Tarjetas
 
@@ -191,6 +196,8 @@ Clase `.hero-dreams`.
 - Al cambiar de diapositiva, el hero se desplaza de lado. En el teléfono ese movimiento lo hace el dedo; el scroll vertical de la página se conserva. La píldora del indicador usa un resorte.
 - Las entradas de sección suben 24 px y aparecen en 0.45 s, con 0.07 s entre elementos.
 - El hero entra con el mismo criterio, en pasos de 0.08 s.
+- La barra entra al cargar: la cápsula baja (700 ms) y se despliega a lo ancho (900 ms); logo, enlaces y «Suscríbete» suben 0.6 rem y pasan de borrosos a nítidos, de 350 a 680 ms. Solo en cargas completas, no al navegar entre páginas.
+- El paso de barra flotante a acoplada dura 500 ms: el contenido sube con `translate` y el fondo se estira hasta los bordes.
 - Con `prefers-reduced-motion`, esas entradas y los hovers de desplazamiento se detienen.
 
 ## Foco

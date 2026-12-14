@@ -55,7 +55,7 @@ Estos requerimientos cubren solo la carpeta `sitio-web`. No aplican a `client/`,
 | V4 | El hero muestra la imagen completa, sin recortar las orillas. | Cumplido |
 | V9 | Desde 64 rem, la imagen ocupa todo el ancho, sin franjas a los lados, y los controles del carrusel quedan dentro de la ventana. | Cumplido |
 | V10 | Desde 64 rem, el texto del hero crece con la diapositiva y conserva la misma proporción en 1280, 1536, 1920 y 2560 px. | Cumplido |
-| V5 | La barra es translúcida y se integra con el hero. | Cumplido |
+| V5 | La barra es translúcida y se integra con el hero. Al hacer scroll se acopla al borde superior sin perder la transparencia. | Cumplido |
 | V6 | Las imágenes quedan organizadas por sección. | Cumplido |
 | V12 | El footer usa fondo oscuro y columnas en escritorio, con una distribución adaptada a tablet y móvil desde 320 px. | Cumplido |
 | V7 | La paleta, las letras y los tamaños se documentan en `design.md` y se reutilizan. | Cumplido |
@@ -70,6 +70,7 @@ Estos requerimientos cubren solo la carpeta `sitio-web`. No aplican a `client/`,
 | I3 | Cuando no caben las cinco tarjetas, la fila se recorre con el dedo, el cursor o las flechas. La barra de scroll no se muestra. Si todas las tarjetas caben, las flechas no aparecen. | Cumplido |
 | I4 | Hay un enlace para saltar al contenido principal. | Cumplido |
 | I5 | Las diapositivas del hero se pueden cambiar con controles visibles, teclado y el dedo. En el teléfono el deslizamiento horizontal cambia la diapositiva y el vertical sigue bajando la página. | Cumplido |
+| I6 | Al abrir o recargar el sitio, la página empieza arriba aunque se haya cerrado más abajo. Si la dirección trae un ancla, se respeta. | Cumplido |
 
 ## Requerimientos técnicos
 

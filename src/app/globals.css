@@ -528,9 +528,12 @@ body :focus-visible {
   }
 }
 
-.hero-cta:hover {
-  transform: translateY(-2px);
-  background: #4318b8;
+.hero-cta {
+  --hover-tint: #3a17b0;
+}
+
+.hero-cta:is(:hover, :focus-visible) .hero-icon {
+  transform: translateX(3px);
 }
 
 .hero-cta:active {
@@ -542,5 +545,79 @@ body :focus-visible {
   .hero-arrow,
   .hero-icon {
     transition: none;
+  }
+}
+
+/*
+ * Hover fluido para botones (clase .btn-soft).
+ * El color entra como una gota de tinta: nace donde entra el cursor, se
+ * expande con borde orgánico hasta cubrir el botón y, al salir, se recoge
+ * hacia el punto de salida. FluidButtons.tsx coloca --x, --y (punto de
+ * entrada o salida) y --d (diámetro necesario para cubrir el botón).
+ * Cada botón elige su color con --hover-tint. Va sobre el fondo y bajo el
+ * texto (isolation). Sin brillos ni movimiento en reposo.
+ */
+:where(.btn-soft) {
+  --hover-tint: rgb(0 0 0 / 14%);
+  --x: 50%;
+  --y: 50%;
+  --d: 300%;
+}
+
+.btn-soft {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-soft::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: var(--y);
+  left: var(--x);
+  width: var(--d);
+  aspect-ratio: 1;
+  border-radius: 43% 57% 61% 39% / 45% 41% 59% 55%;
+  background: var(--hover-tint);
+  translate: -50% -50%;
+  scale: 0;
+  pointer-events: none;
+}
+
+.btn-soft:focus-visible::before {
+  scale: 1;
+}
+
+/* Solo con mouse: en pantallas táctiles el hover se queda "pegado". */
+@media (hover: hover) {
+  .btn-soft:hover::before {
+    scale: 1;
+  }
+}
+
+/* El borde de la gota se deforma mientras crece. */
+@keyframes btn-fluid {
+  to {
+    border-radius: 58% 42% 36% 64% / 56% 62% 38% 44%;
+    rotate: 30deg;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-soft {
+    transition:
+      color 350ms ease 100ms,
+      transform 150ms ease;
+  }
+
+  .btn-soft::before {
+    animation: btn-fluid 1.4s ease-in-out infinite alternate paused;
+    transition: scale 420ms cubic-bezier(0.55, 0, 0.45, 1);
+  }
+
+  .btn-soft:is(:hover, :focus-visible)::before {
+    animation-play-state: running;
+    transition: scale 700ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 }

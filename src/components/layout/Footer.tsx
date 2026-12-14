@@ -48,7 +48,7 @@ export async function Footer() {
 
   return (
     <footer className={styles.footer}>
-      <a href="#inicio" className={styles.backToTop}>
+      <a href="#inicio" className={`${styles.backToTop} btn-soft`}>
         Volver al inicio
         <FiArrowUp aria-hidden="true" size={16} />
       </a>

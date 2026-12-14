@@ -3,7 +3,7 @@
 import { motion, MotionConfig, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import { HandwrittenLabel } from "@/components/ui/HandwrittenLabel";
 import { inView, rise, stagger } from "./reveal";
@@ -148,7 +148,8 @@ export function CoursesSection() {
           <div className="mt-7 flex w-max max-w-full items-center gap-4">
             <Link
               href="/cursos"
-              className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full border-2 border-[#5428d6] px-5 whitespace-nowrap text-[#5428d6] transition-colors duration-150 hover:bg-[#5428d6] hover:text-white"
+              className="btn-soft inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full border-2 border-[#5428d6] px-5 whitespace-nowrap text-[#5428d6] focus-visible:text-white hover:text-white"
+              style={{ "--hover-tint": "#5428d6" } as CSSProperties}
             >
               Ver todos los cursos
               <FiArrowRight aria-hidden="true" size={18} />
