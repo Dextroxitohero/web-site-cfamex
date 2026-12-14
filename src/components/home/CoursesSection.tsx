@@ -3,7 +3,7 @@
 import { motion, MotionConfig, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import { HandwrittenLabel } from "@/components/ui/HandwrittenLabel";
 import { inView, rise, stagger } from "./reveal";
@@ -51,7 +51,6 @@ export function CoursesSection() {
   const listRef = useRef<HTMLUListElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; left: number; id: number; moved: boolean } | null>(null);
-  const targetScroll = useRef<number | null>(null);
   const dragged = useRef(false);
   const [edges, setEdges] = useState({ scrollable: false, left: false, right: false });
 
@@ -88,23 +87,14 @@ export function CoursesSection() {
     };
   }, [measure]);
 
-  useLayoutEffect(() => {
-    const list = listRef.current;
-    const desired = targetScroll.current;
-    if (!list || desired == null) return;
-    const max = Math.max(0, list.scrollWidth - list.clientWidth);
-    list.scrollTo({ left: Math.min(desired, max), behavior: "auto" });
-  }, [edges]);
-
   const scrollByCard = (direction: number) => {
     const list = listRef.current;
     const card = list?.querySelector("li");
     if (!list || !card) return;
-    const gap = 20;
+    const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
     const next = list.scrollLeft + direction * (card.getBoundingClientRect().width + gap);
-    targetScroll.current = Math.max(0, next);
     list.scrollTo({
-      left: targetScroll.current,
+      left: Math.max(0, Math.min(next, list.scrollWidth - list.clientWidth)),
       behavior: reduce ? "auto" : "smooth",
     });
   };
@@ -212,15 +202,15 @@ export function CoursesSection() {
             <motion.li key={course.name} className="w-64 shrink-0 snap-start lg:w-auto lg:min-w-60 lg:flex-1" variants={rise}>
               <Link
                 href="/cursos"
-                className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_6px_24px_rgb(65_30_110/0.1)] transition-[translate,box-shadow] duration-200 ease-out hover:-translate-y-1 hover:shadow-[0_14px_32px_rgb(65_30_110/0.16)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_6px_24px_rgb(65_30_110/0.1)]"
               >
-                <div className="relative aspect-[4/3] overflow-hidden">
+                <div className="course-image relative aspect-[4/3] overflow-hidden">
                   <Image
                     src={`/images/courses/${course.image}.jpg`}
                     alt=""
                     fill
                     sizes="(min-width: 1024px) 18vw, 16rem"
-                    className="object-cover transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    className="object-cover"
                   />
                 </div>
                 <span

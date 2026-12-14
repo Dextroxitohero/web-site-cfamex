@@ -395,3 +395,12 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 - En teléfono no hubo desbordamiento horizontal de la página; las tarjetas de cursos se recorren de lado.
 - `npx tsc --noEmit` y `npx eslint src scripts/prepare-testimonials.mjs` terminaron sin errores antes de este commit.
 - Los testimonios siguen siendo contenido de muestra y no se validaron como opiniones reales.
+# 2026-12-14 — Footer compartido y animaciones de cursos
+
+- Footer adaptable a móvil con logo original, Ayuda, Legales, Nosotros y logotipos de Visa, Mastercard, PayPal y OXXO.
+- Nuevas rutas del footer creadas; su contenido definitivo sigue pendiente.
+- Derechos reservados centrados y año automático según Ciudad de México, con revalidación diaria.
+- Regreso suave al inicio y carrusel sin saltos al cambiar la visibilidad de las flechas.
+- Zoom del 40 % únicamente sobre las imágenes de cursos, con transición suave y respeto por movimiento reducido.
+- Validación: lint, TypeScript y build correctos; navegación, foco, distribución móvil y animaciones revisados en navegador durante la implementación.
+

@@ -29,6 +29,11 @@ Estos requerimientos cubren solo la carpeta `sitio-web`. No aplican a `client/`,
 | F9 | Las páginas internas tendrán su propio contenido. | Pendiente |
 | F10 | Los testimonios publicados serán reales. | Pendiente |
 | F11 | La suscripción tendrá un destino definitivo cuando exista el flujo real. | Pendiente |
+| F14 | Todas las páginas muestran el footer con logo, Ayuda, Legales, Nosotros y Aceptamos. | Cumplido |
+| F15 | El footer enlaza a Preguntas frecuentes, Contacto, Facturación, Términos y condiciones, Aviso de privacidad, Quiénes somos y Misión y visión. | Cumplido; las rutas internas siguen sin contenido propio |
+| F16 | Aceptamos muestra los logotipos de Visa, Mastercard, PayPal y OXXO. | Cumplido |
+| F17 | «Volver al inicio» regresa al principio de la página actual con desplazamiento suave, respetando la preferencia de movimiento reducido. | Cumplido |
+| F18 | El footer muestra el logo original y los derechos reservados centrados, con año automático según Ciudad de México y revalidación diaria. | Cumplido |
 
 ## Requerimientos de contenido
 
@@ -52,6 +57,7 @@ Estos requerimientos cubren solo la carpeta `sitio-web`. No aplican a `client/`,
 | V10 | Desde 64 rem, el texto del hero crece con la diapositiva y conserva la misma proporción en 1280, 1536, 1920 y 2560 px. | Cumplido |
 | V5 | La barra es translúcida y se integra con el hero. | Cumplido |
 | V6 | Las imágenes quedan organizadas por sección. | Cumplido |
+| V12 | El footer usa fondo oscuro y columnas en escritorio, con una distribución adaptada a tablet y móvil desde 320 px. | Cumplido |
 | V7 | La paleta, las letras y los tamaños se documentan en `design.md` y se reutilizan. | Cumplido |
 | V8 | Las secciones nuevas respetan esa guía. | Vigente |
 

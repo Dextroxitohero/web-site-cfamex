@@ -146,6 +146,19 @@ Clase `.hero-dreams`.
 - El enlace activo, en hover o con foco, pasa a `#5428d6` y muestra el trazo lavanda.
 - Bajo 64 rem el menú se abre como panel blanco al 92 %.
 
+### Footer
+
+- Compartido por todas las rutas desde el layout raíz.
+- Fondo tinta `#1b1633`, franja «Volver al inicio» en `#241c3a` y hover `#2a2144`.
+- Logo CFA con sus colores originales; títulos blancos en Poppins 700 de 0.875 rem. Enlaces Poppins 500 de 0.875 rem en lila `#d7c6fb`.
+- Separadores lila al 16 %. Foco visible lila de 2 px y enlaces subrayados al pasar el cursor.
+- Contenido al 88 % del ancho, máximo 100 rem. Cinco columnas desde 80 rem: logo, Ayuda, Legales, Nosotros y Aceptamos.
+- En tablet, logo arriba y tres columnas de enlaces. En móvil, dos columnas; bajo 23 rem, una columna. Los pagos ocupan una fila propia antes de 80 rem.
+- Enlaces con altura mínima de 44 px. Los cuatro logotipos de pago se sirven como SVG locales de 57 × 36 px.
+- Copyright centrado de 0.75 rem, con espacio para el área segura inferior del teléfono. Año automático según la zona de Ciudad de México, con revalidación diaria.
+- «Volver al inicio» desplaza suavemente la página hacia arriba; su flecha sube 3 px al pasar el cursor o recibir foco. Con movimiento reducido, el regreso es inmediato y la flecha queda quieta.
+- Las páginas vacías reservan 8 rem bajo la barra fija para evitar que tape el footer.
+
 ### Botones
 
 | Tipo | Forma | Alto mínimo | Estilo |
@@ -157,7 +170,7 @@ Clase `.hero-dreams`.
 ### Tarjetas
 
 - Radio `1rem` (`rounded-2xl`).
-- Cursos: sombra `0 6px 24px rgb(65 30 110 / 0.1)`; en hover suben 4 px y la sombra pasa a `0 14px 32px rgb(65 30 110 / 0.16)`.
+- Cursos: sombra `0 6px 24px rgb(65 30 110 / 0.1)` y tarjeta inmóvil. Al pasar el cursor sobre la foto, solo la imagen aumenta un 40 % (escala 1.4) dentro de su marco, con transición de 650 ms y curva `cubic-bezier(0.22, 1, 0.36, 1)`. Sin zoom con movimiento reducido.
 - Testimonios: fondo blanco, relleno de 1.25 rem, sombra `0 10px 28px rgb(45 20 110 / 0.22)`.
 - El avatar es un círculo de 3.25 rem con el color de acento de fondo.
 
@@ -166,7 +179,7 @@ Clase `.hero-dreams`.
 - El contenido deja un margen lateral de 6 %.
 - Las secciones de cursos usan relleno vertical de 4 rem, y de 6 rem en escritorio.
 - La separación entre tarjetas de cursos es de 1.25 rem.
-- Esa fila no muestra barra de scroll. Si alguna tarjeta queda fuera, la flecha queda fuera de la tarjeta, a la mitad de su altura, con un espacio de 0.4 rem solo del lado de las tarjetas. El orden es flecha, tarjetas y, si hace falta, la otra flecha.
+- Esa fila no muestra barra de scroll. Si hay desbordamiento, reserva espacio estable para ambas flechas, fuera de las tarjetas y a media altura, con un margen de 0.4 rem. Las flechas se ocultan en los extremos conservando su espacio para que el ancho no cambie durante el desplazamiento suave. Con movimiento reducido, el desplazamiento es inmediato.
 - Los radios habituales son píldora para botones y barra, y `1rem` para tarjetas.
 - El hero muestra la imagen XL a todo el ancho, sin franjas laterales y sin recorte. El texto, el botón y los controles usan `cqw`, así que crecen con esa diapositiva y guardan la misma proporción. Si la imagen es más alta que la ventana, los controles se quedan en el borde visible.
 - Los controles del hero son círculos de cristal, fondo blanco al 38 % y desenfoque. Miden 2.15 rem; desde 64 rem, `max(2.15rem, 2.05cqw)`, para quedar cerca de la píldora. El indicador activo es una píldora con degradado `#7b4ef2` → `#5428d6` que se desliza de un punto al otro.

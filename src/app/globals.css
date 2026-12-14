@@ -32,6 +32,17 @@ body {
   font-weight: 500;
 }
 
+/* Reserva espacio bajo la barra fija en las páginas aún sin contenido. */
+body > main {
+  min-height: 8rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 :focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
@@ -238,11 +249,11 @@ body :focus-visible {
   cursor: pointer;
 }
 
-.course-rail > .course-scroll:first-child:not([data-hidden="true"]) {
+.course-rail > .course-scroll:first-child {
   margin-right: 0.4rem;
 }
 
-.course-rail > .course-scroll:last-child:not([data-hidden="true"]) {
+.course-rail > .course-scroll:last-child {
   margin-left: 0.4rem;
 }
 
@@ -258,13 +269,17 @@ body :focus-visible {
 
 .course-scroll[data-hidden="true"] {
   visibility: hidden;
-  width: 0;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border-width: 0;
-  overflow: hidden;
   pointer-events: none;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .course-image img {
+    transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .course-image:hover img {
+    transform: scale(1.4);
+  }
 }
 
 .hero-frame {

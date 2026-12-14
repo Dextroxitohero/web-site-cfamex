@@ -41,7 +41,23 @@ Registro de lo hecho y de lo que sigue. Se actualiza cuando termina una activida
 - [x] Pasar el menú a Kalam y hacer que el tamaño siga el ancho de la pantalla.
 - [x] Usar el logo CFA como favicon del sitio.
 
+- [x] Integrar el footer compartido con logo, Ayuda, Legales, Nosotros y Aceptamos.
+- [x] Incorporar los SVG locales de Visa, Mastercard, PayPal y OXXO, con su licencia.
+- [x] Adaptar el footer a escritorio, tablet y móvil desde 320 px, con enlaces de al menos 44 px de altura.
+- [x] Crear las cinco rutas que faltaban para que los enlaces del footer respondan sin error 404.
+- [x] Validar el footer en siete anchos, las diez páginas, los enlaces, el regreso al inicio y el foco de teclado.
+
+- [x] Recuperar los colores originales del logo del footer, centrar los derechos reservados y conservar el año automático.
+- [x] Animar el regreso al inicio y el hover de su flecha, respetando movimiento reducido.
+
+- [x] Suavizar las flechas de cursos eliminando el reposicionamiento brusco y mantener estable el ancho del carrusel.
+- [x] Aplicar zoom suave únicamente a la imagen bajo el cursor, sin mover la tarjeta.
+
 ## Pendientes
+
+- [ ] Dar contenido a `/preguntas-frecuentes` y `/facturacion`.
+- [ ] Incorporar los textos definitivos de `/terminos-y-condiciones` y `/aviso-de-privacidad`.
+- [ ] Dar contenido a `/mision-y-vision`.
 
 - [ ] Dar contenido a `/cursos`.
 - [ ] Dar contenido a `/quienes-somos`.
