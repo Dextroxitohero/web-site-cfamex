@@ -24,7 +24,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-14 — Menú original
 
-**Commit:** pendiente
+**Commit:** c347871
 
 ### Qué se hizo
 
@@ -37,7 +37,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-14 — Puntas del trazo y sin degradado
 
-**Commit:** pendiente
+**Commit:** c347871
 
 ### Qué se hizo
 
@@ -50,7 +50,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-14 — Trazo del menú un poco más grueso
 
-**Commit:** pendiente
+**Commit:** c347871
 
 ### Qué se hizo
 
@@ -62,7 +62,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-14 — Menú más marcado
 
-**Commit:** pendiente
+**Commit:** c347871
 
 ### Qué se hizo
 
@@ -75,7 +75,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-14 — Menos espacio alrededor de la flecha de cursos
 
-**Commit:** pendiente
+**Commit:** c347871
 
 ### Qué se hizo
 
@@ -87,7 +87,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-14 — Tamaño original del menú
 
-**Commit:** pendiente
+**Commit:** c347871
 
 ### Qué se hizo
 
@@ -99,7 +99,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-14 — Menú con la letra de las descripciones
 
-**Commit:** pendiente
+**Commit:** c347871
 
 ### Qué se hizo
 
@@ -111,7 +111,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-14 — Favicon del logo
 
-**Commit:** pendiente
+**Commit:** c347871
 
 ### Qué se hizo
 
@@ -123,7 +123,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-14 — Menú Convenios y barra ajustada
 
-**Commit:** pendiente
+**Commit:** c347871
 
 ### Qué se hizo
 
@@ -139,7 +139,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-14 — Flechas fuera de las tarjetas
 
-**Commit:** pendiente
+**Commit:** c347871
 
 ### Qué se hizo
 
@@ -155,7 +155,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-14 — Menú con la letra de «Cursos de idiomas»
 
-**Commit:** pendiente
+**Commit:** c347871
 
 ### Qué se hizo
 
@@ -170,7 +170,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-14 — Fila de cursos sin barra
 
-**Commit:** pendiente
+**Commit:** c347871
 
 ### Qué se hizo
 
@@ -184,7 +184,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-14 — Deslizamiento del hero con el dedo
 
-**Commit:** pendiente
+**Commit:** c347871
 
 ### Qué se hizo
 
@@ -198,7 +198,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-14 — Fecha completa y flechas de cristal
 
-**Commit:** pendiente
+**Commit:** c347871
 
 ### Qué se hizo
 
@@ -212,7 +212,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-14 — Controles del carrusel
 
-**Commit:** pendiente
+**Commit:** c347871
 
 ### Qué se hizo
 
@@ -226,7 +226,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-14 — Fecha con la letra de «sueños»
 
-**Commit:** pendiente
+**Commit:** c347871
 
 ### Qué se hizo
 
@@ -240,7 +240,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-14 — Imágenes XL a todo el ancho
 
-**Commit:** pendiente
+**Commit:** c347871
 
 ### Qué se hizo
 
@@ -256,7 +256,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-14 — Proporción del hero entre 1080p y 2K
 
-**Commit:** pendiente
+**Commit:** c347871
 
 ### Qué se hizo
 
@@ -270,7 +270,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-14 — Iconos de idioma dentro de la imagen
 
-**Commit:** pendiente
+**Commit:** c347871
 
 ### Qué se hizo
 
@@ -284,7 +284,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-14 — Etiquetas de idioma como la referencia
 
-**Commit:** pendiente
+**Commit:** c347871
 
 ### Qué se hizo
 
@@ -298,7 +298,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-14 — Etiquetas de idioma con la letra de «sueños»
 
-**Commit:** pendiente
+**Commit:** c347871
 
 ### Qué se hizo
 
@@ -312,7 +312,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-14 — Idiomas en la diapositiva de enero
 
-**Commit:** pendiente
+**Commit:** c347871
 
 ### Qué se hizo
 
@@ -327,7 +327,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-14 — Fecha «11 de enero» en azul
 
-**Commit:** pendiente
+**Commit:** c347871
 
 ### Qué se hizo
 
@@ -341,7 +341,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-14 — Fecha «11 de enero» en cursiva
 
-**Commit:** pendiente
+**Commit:** c347871
 
 ### Qué se hizo
 
@@ -355,7 +355,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-13 — Segunda diapositiva del hero
 
-**Commit:** pendiente
+**Commit:** c347871
 
 ### Qué se hizo
 
