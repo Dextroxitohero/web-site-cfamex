@@ -22,6 +22,358 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 - Comprobación hecha y resultado.
 ```
 
+## 2026-12-14 — Menú original
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- El menú volvió a Poppins 500, a `clamp(0.875rem, 1.05vw, 1rem)` y al trazo lavanda de antes.
+- El logo y «Suscríbete» se quedaron con el tamaño que ya tenían.
+
+### Qué se validó
+
+- En 1580 px el menú mide 16 px, Poppins 500, y el trazo es lavanda de 3 px. «Suscríbete» sigue en 19.7 px y el logo en 185 px.
+
+## 2026-12-14 — Puntas del trazo y sin degradado
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- El trazo del menú quedó liso, grueso al centro y en punta en los extremos.
+- Se quitó el degradado. La letra del hover es `#5428d6` y el trazo es lavanda `#a18be8`.
+
+### Qué se validó
+
+- Pendiente de revisión en el navegador.
+
+## 2026-12-14 — Trazo del menú un poco más grueso
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- El trazo volvió a la línea redonda de antes. Solo subió de `0.2em` a `0.28em`.
+
+### Qué se validó
+
+- En hover, «Cursos» vuelve a mostrar la línea redonda y el degradado. El trazo mide 5 px, frente a los 3.6 px de antes.
+
+## 2026-12-14 — Menú más marcado
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- El menú pasó a Poppins 600 y a `max(0.9625rem, 1.155vw)`, un 10 % sobre la medida anterior y sin tope.
+- El trazo del hover subió a `0.2em`. La letra y el trazo usan degradado violeta.
+
+### Qué se validó
+
+- En 1580 px el menú mide 18.2 px, Poppins 600. En hover, «Cursos» muestra el degradado y el trazo de 0.2 em.
+
+## 2026-12-14 — Menos espacio alrededor de la flecha de cursos
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- La flecha de cursos solo deja 0.4 rem del lado de las tarjetas. El margen exterior se lo quedó la fila.
+
+### Qué se validó
+
+- La flecha queda a 6 px de las tarjetas y pegada al borde de la fila, sin montarse sobre ellas.
+
+## 2026-12-14 — Tamaño original del menú
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- La letra del menú volvió a Poppins 500 y a `clamp(0.875rem, 1.05vw, 1rem)`, el tipo y el tamaño de antes de los cambios. El botón y el logo se quedaron como estaban.
+
+### Qué se validó
+
+- En 1580 px el menú mide 16 px, Poppins 500. «Suscríbete» sigue en 19.7 px y el logo en 185 px.
+
+## 2026-12-14 — Menú con la letra de las descripciones
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- El menú usa Poppins 500, la misma letra de las descripciones. El tamaño no cambió.
+
+### Qué se validó
+
+- El menú y la descripción de cursos usan Poppins en peso 500.
+
+## 2026-12-14 — Favicon del logo
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- El sitio usa el logo CFA como favicon, en `src/app/favicon.ico` y `src/app/icon.png`.
+
+### Qué se validó
+
+- La página enlaza `/favicon.ico` y `/icon.png`. El icono es el logo CFA y la página de inicio responde.
+
+## 2026-12-14 — Menú Convenios y barra ajustada
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- «Alianzas y convenios» pasó a «Convenios». La ruta y el módulo quedaron en `/convenios`.
+- La letra del menú bajó un 10 %: `calc(0.765rem + 0.63vw)`.
+- «Suscríbete» bajó un 20 %: `calc(0.68rem + 0.56vw)`.
+- El logo subió un 5 %: `min(100%, 35.7vw, 10.2375rem)` y, desde 64 rem, `clamp(9.45rem, 12.6vw, 11.55rem)`.
+
+### Qué se validó
+
+- En 1580 px la letra del menú quedó al 90 % de la medida anterior, «Suscríbete» al 80 % y el logo al 105 %.
+- El menú dice «Convenios» y abre `/convenios`, con el título Convenios. La ruta anterior ya no existe.
+
+## 2026-12-14 — Flechas fuera de las tarjetas
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- Las flechas de cursos quedaron al lado de las tarjetas, a la mitad de su altura, con espacio propio. Ya no se montan sobre el texto.
+- «Ver todos los cursos» se mantiene en una línea. Si la columna se queda corta, esa zona crece y las tarjetas ceden espacio.
+- Las tarjetas quedaron un poco más grandes para que no se encojan tanto en pantallas medianas.
+
+### Qué se validó
+
+- Las flechas quedan fuera de las tarjetas, con espacio antes y después, y su centro coincide con el centro de la tarjeta.
+- Al avanzar, la fila no regresa al inicio. Si las cinco caben, las flechas no aparecen.
+- «Ver todos los cursos» queda en una línea en 1120 px y en 390 px. En la pantalla angosta la columna del texto crece y las tarjetas siguen en 240 px como mínimo.
+
+## 2026-12-14 — Menú con la letra de «Cursos de idiomas»
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- El menú pasó a Kalam 700, la misma letra de «Cursos de idiomas», y quedó un poco más grande.
+- El tamaño es `calc(0.85rem + 0.7vw)`. Crece con la pantalla y baja si la pantalla baja.
+
+### Qué se validó
+
+- En 1580 px la letra mide 24.7 px, es Kalam y la barra no se desborda.
+- El tamaño medido fue 16.3 px en 390, 22.6 px en 1280, 27 px en 1920 y 31.5 px en 2560.
+- En 390 px el menú abierto muestra las cuatro entradas y «Alianzas y convenios» cabe en el panel.
+
+## 2026-12-14 — Fila de cursos sin barra
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- La fila de cursos ya no muestra la barra de scroll. Si alguna tarjeta queda fuera, aparecen flechas de cristal solo de ese lado.
+- El dedo y el cursor recorren la fila sin usar esas flechas. Si las cinco tarjetas caben, las flechas no se muestran.
+
+### Qué se validó
+
+- En 1680 px las cinco tarjetas caben y no aparecen flechas. La barra de scroll no se ve.
+- En 1180 px y en 390 px sobra contenido: solo se muestra la flecha del lado que todavía se puede recorrer. La flecha mueve la fila. Arrastrar con el cursor también la mueve. La página no se desborda de lado.
+
+## 2026-12-14 — Deslizamiento del hero con el dedo
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- El hero ahora se recorre de lado con el dedo, como un scroll horizontal. Las flechas y el avance automático usan el mismo desplazamiento.
+- El dedo en vertical sigue bajando la página. Mientras el dedo está sobre el hero, el avance automático se detiene.
+
+### Qué se validó
+
+- En 390 px el hero mide el doble de ancho por dentro, así que el dedo puede pasar a la siguiente diapositiva. La página no se desborda de lado y sigue pudiendo bajar.
+- La flecha anterior regresa a la primera diapositiva.
+
+## 2026-12-14 — Fecha completa y flechas de cristal
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- «11 de enero» tiene aire a la derecha para que la última letra de Caveat no se corte con el degradado.
+- Las flechas bajaron a 2.15 rem y el cristal quedó más transparente, más cerca del tamaño de la píldora.
+
+### Qué se validó
+
+- En escritorio, «11 de enero» se lee completo y la tinta queda dentro de su caja.
+- Las flechas miden 34 px y la píldora 22 px de alto, con fondo blanco al 38 %. En 390 px la fecha no desborda.
+
+## 2026-12-14 — Controles del carrusel
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- Las flechas del hero pasaron a círculos de vidrio, con un leve levantamiento al pasar el cursor y la flecha que se adelanta hacia el lado al que van.
+- El indicador activo es una píldora que se desliza de un punto al otro. La diapositiva entra con un desplazamiento corto.
+
+### Qué se validó
+
+- Las flechas se ven como círculos de vidrio sobre la diapositiva.
+- Al pasar de «Cursos de idiomas» a «Cursos de enero», la píldora queda en el punto activo y el título cambia.
+
+## 2026-12-14 — Fecha con la letra de «sueños»
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- «11 de enero» usa Caveat 700, la misma letra de «sueños», y pasó de `1.18em` a `1.5em`.
+- El color plano se cambió por un degradado de `#2b8fe6` a `#156fc4` y `#5a3fd6`. Sigue sin trazos debajo.
+
+### Qué se validó
+
+- En escritorio, «11 de enero» se lee en Caveat, a 1.5 veces el título, con degradado de azul a violeta y sin salirse del texto.
+- En 390 px la fecha cabe en el ancho y la página no se desborda.
+
+## 2026-12-14 — Imágenes XL a todo el ancho
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- Las dos diapositivas usan `hero_1_XL.png` y `hero_2_XL.jpg`, de 3344×1882.
+- Se quitó el encogimiento que dejaba franjas a los lados en pantallas grandes. La imagen ocupa todo el ancho.
+- Los controles siguen dentro de la ventana, y el texto sigue creciendo con el ancho de la diapositiva.
+
+### Qué se validó
+
+- En una ventana de 2560×1200 las dos diapositivas usan `hero_1_XL.png` y `hero_2_XL.jpg`, arrancan en el borde izquierdo y el único hueco es la barra de desplazamiento.
+- Los controles quedan dentro de la ventana. El título de idiomas mide 3.85 % del ancho y el de enero 3.35 %.
+- En 390 px la imagen ocupa todo el ancho, el texto queda debajo y la página no se desborda.
+
+## 2026-12-14 — Proporción del hero entre 1080p y 2K
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- El texto del hero ya no se detiene en un máximo en rem. Desde 64 rem, el título, la etiqueta, el párrafo y el botón miden un porcentaje del ancho de la diapositiva, así que crecen con la pantalla.
+- Si la ventana es más baja que la imagen, la diapositiva se reduce para caber en la altura. Los controles del carrusel quedan dentro de esa diapositiva.
+- El criterio para revisarlo quedó en `spec.md`: anchos de 1280, 1536, 1920 y 2560 px, imagen completa, controles visibles y la misma proporción de título.
+
+### Qué se validó
+
+- Pendiente de revisar en el navegador.
+
+## 2026-12-14 — Iconos de idioma dentro de la imagen
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- Se quitaron las etiquetas de idioma dibujadas sobre la diapositiva de enero.
+- El fondo volvió a ser la ilustración que ya incluye inglés, chino, alemán y francés: `public/images/home/hero-enero-2027.webp`.
+
+### Qué se validó
+
+- En escritorio (1580 px) la imagen muestra el megáfono, el calendario y los cuatro iconos, y el texto queda a la izquierda sin taparlos.
+- En 390 px la misma imagen se reduce con la pantalla, el texto queda debajo y la página no se desborda.
+
+## 2026-12-14 — Etiquetas de idioma como la referencia
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- Las etiquetas de inglés, chino, alemán y francés quedaron como píldoras de vidrio, con bandera circular y el nombre en Poppins 800.
+- El tamaño de la bandera, el texto y la separación cambia con el ancho de la pantalla. En pantallas menores se apilan en una columna.
+
+### Qué se validó
+
+- En escritorio (1580 px) y a 1100 px las píldoras quedan sobre la imagen, con vidrio, bandera circular, nombre en Poppins 800 y la línea punteada entre banderas.
+- En 390 px la columna se mueve debajo del botón, las cuatro etiquetas caben sin desbordar y la línea sigue centrada en las banderas.
+
+## 2026-12-14 — Etiquetas de idioma con la letra de «sueños»
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- Se rehicieron las etiquetas de inglés, chino, alemán y francés para acercarlas a la referencia.
+- Los nombres usan Caveat, la misma letra de «sueños». El color sigue siendo `#1b1633`.
+
+### Qué se validó
+
+- En escritorio los nombres se leen en Caveat, color `#1b1633`, con la línea punteada entre las banderas.
+- A 390 px las cuatro etiquetas caben en dos columnas y la página no se desborda.
+
+## 2026-12-14 — Idiomas en la diapositiva de enero
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- Se cambió el fondo de enero por la imagen del megáfono sin idiomas.
+- Se agregaron las etiquetas de inglés, chino, alemán y francés, a la derecha en escritorio y debajo del botón en pantallas angostas.
+
+### Qué se validó
+
+- Las cuatro etiquetas se ven en escritorio, a 1100 px y a 390 px.
+- En escritorio quedan a la derecha del megáfono. En teléfono quedan debajo del botón y no tapan el título.
+- La página no se desborda en esos anchos.
+
+## 2026-12-14 — Fecha «11 de enero» en azul
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- Se cambió «11 de enero» a azul `#156fc4` y se quitaron los trazos de abajo.
+- El azul parte de la muestra enviada y se oscureció para que se lea sobre el fondo claro.
+
+### Qué se validó
+
+- En escritorio y a 390 px, «11 de enero» se ve azul, sin trazos debajo, y la página no se desborda.
+- `npx tsc --noEmit` y el lint de los archivos tocados terminaron sin errores.
+
+## 2026-12-14 — Fecha «11 de enero» en cursiva
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- Se cambió «11 de enero» para acercarlo a la referencia: Poppins 800 en cursiva, violeta `#7a3aef` y dos trazos rosas debajo.
+
+### Qué se validó
+
+- «11 de enero» se ve en cursiva, más grande y con dos trazos rosas, en escritorio y a 390 px.
+- En teléfono la fecha cabe en el ancho y la página no se desborda.
+- `npx tsc --noEmit` y el lint de los archivos tocados terminaron sin errores.
+
+## 2026-12-13 — Segunda diapositiva del hero
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- Se agregó al hero una segunda diapositiva con la apertura de cursos del 11 de enero.
+- El texto superior usa `HandwrittenLabel` con «Inscripciones enero 2027».
+- Se creó `HeroDate` para destacar «11 de enero».
+- El fondo quedó en `public/images/home/cursos-enero-2027.webp`, con el original en `assets-source/home/cursos-enero-2027.jpg`.
+- Las diapositivas se cambian con flechas, indicadores, teclado y deslizamiento, y avanzan solas cada 7 segundos.
+
+### Qué se validó
+
+- La diapositiva de enero se revisó en escritorio, cerca de 1580 px, a 1100 px y a 390 px.
+- El texto no tapa el megáfono ni las etiquetas de idioma en esos anchos.
+- En teléfono la imagen se ve completa y el texto queda debajo, sin desbordar la página.
+- Las flechas y los indicadores cambian de diapositiva, y la primera diapositiva sigue mostrando su contenido.
+- «Ver cursos» de la diapositiva de enero abre `/cursos`.
+- `npx tsc --noEmit` y el lint de los archivos nuevos terminaron sin errores.
+
 ## 2026-12-13 — Inicio público con barra, hero, cursos y testimonios
 
 **Commit:** este cambio. El repositorio partía del commit inicial de Create Next App, `f8ea17e`.

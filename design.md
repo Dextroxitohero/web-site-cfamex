@@ -16,6 +16,7 @@ La dirección es una página educativa en tonos pastel, con violeta como color d
 | Violeta hover | `#4318b8` | Hover del botón principal |
 | Violeta claro | `#7341e8` | Inicio del degradado de «Suscríbete» |
 | Violeta de marca | `#8d67f3` | Palabra «sueños» y flecha decorativa de cursos |
+| Azul de fecha | `#156fc4` | «11 de enero» |
 | Lavanda de trazo | `#a18be8` | Subrayado manuscrito y trazo del menú |
 | Rosa de marcador | `#f3a7d3` | Subrayado de «sueños» |
 
@@ -36,6 +37,7 @@ La dirección es una página educativa en tonos pastel, con violeta como color d
 | Nombre | Color | Uso |
 |--------|-------|-----|
 | Rosa del hero | `#fdecf7` | Fondo detrás de la foto de inicio |
+| Azul de enero | `#e9f1fc` | Fondo de la diapositiva del 11 de enero |
 | Lila de cursos | `#fdf9ff` | Fondo de la sección de cursos y de la curva de testimonios |
 | Violeta de banda | `#8457ec` → `#9a74f3` | Degradado de izquierda a derecha en testimonios |
 | Blanco de tarjeta | `#ffffff` | Tarjetas de cursos y de testimonios |
@@ -70,28 +72,30 @@ Estos tokens viven en `globals.css` y vienen del logo. La interfaz actual se apo
 
 | Familia | Peso | Variable | Uso |
 |---------|------|----------|-----|
-| Poppins | 500 | `--font-poppins` | Todo el texto de cuerpo, menú, botones, párrafos y citas |
+| Poppins | 500 | `--font-poppins` | Texto de cuerpo, menú, botones, párrafos y citas |
 | Poppins | 700 | `--font-poppins` | Nombres de curso y nombres de las tarjetas de testimonio |
 | Poppins | 800 | `--font-poppins` | Títulos `h1` y `h2` |
-| Caveat | 700 | `--font-cfa-dreams` | Solo la palabra destacada «sueños» |
+| Caveat | 700 | `--font-cfa-dreams` | «sueños» y la fecha «11 de enero» |
 | Kalam | 700 | clase local | Etiquetas y notas escritas a mano |
 
-Regla: el texto corrido usa Poppins 500. Los títulos usan Poppins 800. Los nombres dentro de tarjetas usan Poppins 700. Caveat y Kalam quedan para marcas especiales.
+Regla: el texto corrido y el menú usan Poppins 500. Los títulos usan Poppins 800. Los nombres dentro de tarjetas usan Poppins 700. Caveat queda para «sueños» y la fecha. Kalam queda para las marcas manuscritas.
 
 ## Tamaños
 
 | Rol | Tamaño | Interlineado | Peso | Color |
 |-----|--------|--------------|------|-------|
-| Título del hero | `clamp(1.8rem, 8.5vw, 3rem)`; en escritorio `min(4vw, 3.75rem)` | 1.08 | 800 | `#1b1633` |
-| Palabra «sueños» | `clamp(2.6rem, 5vw, 4.8rem)` | 0.95 | 700 | `#8d67f3` |
+| Título del hero | En teléfono `clamp(1.8rem, 8.5vw, 3rem)`. Desde 64 rem, `3.85cqw` del ancho de la diapositiva | 1.08 | 800 | `#1b1633` |
+| Título de enero | Igual en teléfono. Desde 64 rem, `3.35cqw` | 1.08 | 800 | `#1b1633` |
+| Fecha «11 de enero» | `1.5em` del título, con aire a la derecha para que Caveat no se corte | 1 | 700 | Degradado `#2b8fe6` → `#156fc4` → `#5a3fd6` |
+| Palabra «sueños» | En teléfono `clamp(2.6rem, 5vw, 4.8rem)`. Desde 64 rem, `4.9cqw` | 0.95 | 700 | `#8d67f3` |
 | Título de sección | `clamp(1.75rem, 7vw, 2.5rem)`; en escritorio `clamp(1.9rem, 2.4vw, 2.5rem)` | 1.12 | 800 | `#1b1633`, o blanco sobre la banda violeta |
 | Nombre de curso | `1.125rem` (`text-lg`) | ajustado | 700 | `#1b1633` |
 | Nombre en testimonio | `0.875rem` (`text-sm`) | normal | 700 | `#1b1633` |
-| Párrafo del hero | `1rem`; desde `xl`, `1.125rem` | holgado | 500 | `#514b63` |
+| Párrafo del hero | `1rem` en teléfono. Desde 64 rem, `1.14cqw` | holgado | 500 | `#514b63` |
 | Párrafo de sección | tamaño base | holgado | 500 | `#514b63` |
 | Texto de tarjeta | `0.875rem` | holgado | 500 | `#514b63` |
 | Etiqueta de idioma | `0.75rem` (`text-xs`) | normal | 500 | `#2a2144` |
-| Menú | `clamp(0.875rem, 1.05vw, 1rem)` | 1.4 | 500 | `#241c3a` |
+| Menú | `clamp(0.875rem, 1.05vw, 1rem)` | 1.4 | 500 | `#241c3a`; en hover, `#5428d6` |
 | Etiqueta manuscrita | `clamp(1.25rem, 2vw, 2rem)` | 1.3 | 700 | `#242132` |
 | Nota manuscrita | `clamp(1.25rem, 1.9vw, 1.75rem)` | 1.15 | 700 | `#ffffff` |
 
@@ -114,6 +118,14 @@ Clase `.handwritten-note`, componente `HandwrittenNote`.
 - Kalam 700, color blanco, rotación de `-8deg`.
 - Sirve para una nota corta sobre un fondo de color.
 
+### Fecha destacada
+
+Clase `.hero-date`, componente `HeroDate`.
+
+- Caveat 700, la misma letra de «sueños», a `1.5em` del título y con rotación de `-2deg`.
+- Degradado de `#2b8fe6` a `#156fc4` y luego a `#5a3fd6`.
+- Sin trazos debajo.
+
 ### Palabra destacada
 
 Clase `.hero-dreams`.
@@ -128,7 +140,9 @@ Clase `.hero-dreams`.
 - Fija, con margen lateral de 3 % y, desde 64 rem, de 4 %.
 - Fondo blanco al 63 %, borde blanco al 85 %, desenfoque de 20 px.
 - Radio de píldora, sombra `0 8px 32px rgb(65 30 110 / 9%)`.
-- «Suscríbete» es una píldora con degradado `115deg` de `#7341e8` a `#5428d6`.
+- «Suscríbete» es una píldora con degradado `115deg` de `#7341e8` a `#5428d6`. Su letra es `calc(0.68rem + 0.56vw)`.
+- El menú usa Poppins 500. El tamaño es `clamp(0.875rem, 1.05vw, 1rem)`.
+- El logo mide `min(100%, 35.7vw, 10.2375rem)`. Desde 64 rem, `clamp(9.45rem, 12.6vw, 11.55rem)`.
 - El enlace activo, en hover o con foco, pasa a `#5428d6` y muestra el trazo lavanda.
 - Bajo 64 rem el menú se abre como panel blanco al 92 %.
 
@@ -152,12 +166,16 @@ Clase `.hero-dreams`.
 - El contenido deja un margen lateral de 6 %.
 - Las secciones de cursos usan relleno vertical de 4 rem, y de 6 rem en escritorio.
 - La separación entre tarjetas de cursos es de 1.25 rem.
+- Esa fila no muestra barra de scroll. Si alguna tarjeta queda fuera, la flecha queda fuera de la tarjeta, a la mitad de su altura, con un espacio de 0.4 rem solo del lado de las tarjetas. El orden es flecha, tarjetas y, si hace falta, la otra flecha.
 - Los radios habituales son píldora para botones y barra, y `1rem` para tarjetas.
-- El hero ocupa el ancho completo. La foto conserva su proporción.
+- El hero muestra la imagen XL a todo el ancho, sin franjas laterales y sin recorte. El texto, el botón y los controles usan `cqw`, así que crecen con esa diapositiva y guardan la misma proporción. Si la imagen es más alta que la ventana, los controles se quedan en el borde visible.
+- Los controles del hero son círculos de cristal, fondo blanco al 38 % y desenfoque. Miden 2.15 rem; desde 64 rem, `max(2.15rem, 2.05cqw)`, para quedar cerca de la píldora. El indicador activo es una píldora con degradado `#7b4ef2` → `#5428d6` que se desliza de un punto al otro.
+- Inglés, chino, alemán y francés de la diapositiva de enero van dentro de la imagen de fondo. Cambian de tamaño con la imagen.
 
 ## Movimiento
 
 - La curva habitual es `cubic-bezier(0.23, 1, 0.32, 1)`.
+- Al cambiar de diapositiva, el hero se desplaza de lado. En el teléfono ese movimiento lo hace el dedo; el scroll vertical de la página se conserva. La píldora del indicador usa un resorte.
 - Las entradas de sección suben 24 px y aparecen en 0.45 s, con 0.07 s entre elementos.
 - El hero entra con el mismo criterio, en pasos de 0.08 s.
 - Con `prefers-reduced-motion`, esas entradas y los hovers de desplazamiento se detienen.
@@ -172,5 +190,5 @@ Clase `.hero-dreams`.
 
 1. Reutilizar los colores de esta paleta antes de agregar uno nuevo.
 2. Mantener Poppins 500 en el texto corrido.
-3. Usar Caveat solo para una palabra destacada y Kalam solo para una marca manuscrita.
+3. Usar Caveat para «sueños» y para «11 de enero», y Kalam solo para una marca manuscrita.
 4. Si un color, una letra o un tamaño cambia, actualizar este archivo en el mismo trabajo.

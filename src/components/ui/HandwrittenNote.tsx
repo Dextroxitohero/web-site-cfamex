@@ -1,11 +1,5 @@
-import { Kalam } from "next/font/google";
 import type { ReactNode } from "react";
-
-const kalam = Kalam({
-  subsets: ["latin"],
-  weight: "700",
-  display: "swap",
-});
+import { kalam } from "./kalam";
 
 interface HandwrittenNoteProps {
   children: ReactNode;

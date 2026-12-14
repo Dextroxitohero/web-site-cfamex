@@ -1,7 +1,7 @@
 export const NAV_LINKS = [
   { href: "/cursos", label: "Cursos" },
   { href: "/quienes-somos", label: "Quiénes somos" },
-  { href: "/alianzas-y-convenios", label: "Alianzas y convenios" },
+  { href: "/convenios", label: "Convenios" },
   { href: "/contacto", label: "Contacto" },
 ] as const;
 

@@ -2,7 +2,7 @@
 
 Alcance: solo la carpeta `sitio-web`.
 
-Sitio público del Centro de Formación Académica. Muestra la oferta de idiomas y lleva a las páginas de cursos, quiénes somos, alianzas y contacto.
+Sitio público del Centro de Formación Académica. Muestra la oferta de idiomas y lleva a las páginas de cursos, quiénes somos, convenios y contacto.
 
 La guía visual está en [design.md](./design.md). Los requerimientos están en [spec.md](./spec.md). El avance está en [task.md](./task.md). Lo que se hace y se valida en cada commit queda en [history.md](./history.md).
 
@@ -10,18 +10,18 @@ La guía visual está en [design.md](./design.md). Los requerimientos están en 
 
 La página de inicio, `/`, arma tres bloques:
 
-1. **Hero.** Foto de una estudiante a todo el ancho, con el mensaje «Aprende un idioma, abre tus sueños» y el botón «Ver cursos», que lleva a `/cursos`.
-2. **Cursos.** Cinco idiomas: inglés, alemán, francés, italiano y chino mandarín. Cada tarjeta lleva a `/cursos`. En pantallas angostas las tarjetas se recorren de lado.
+1. **Hero.** Dos diapositivas. La primera usa la foto de una estudiante y el mensaje «Aprende un idioma, abre tus sueños». La segunda anuncia que los nuevos cursos abren el 11 de enero. La imagen ya incluye el megáfono, el calendario y los iconos de inglés, chino, alemán y francés. Desde escritorio, la imagen XL ocupa todo el ancho, el texto crece con ella y los controles siguen dentro de la ventana. Ambas llevan el botón «Ver cursos» a `/cursos`. Se cambian con las flechas, los indicadores, las teclas izquierda y derecha, o deslizando el dedo de lado. En el teléfono la página sigue bajando si el dedo va en vertical. También avanzan solas cada 7 segundos, y se detienen al pasar el cursor o al enfocar un control.
+2. **Cursos.** Cinco idiomas: inglés, alemán, francés, italiano y chino mandarín. Cada tarjeta lleva a `/cursos`. Si no caben, la fila se recorre con el dedo, arrastrando el cursor o con las flechas. La barra de scroll no se ve. Si las cinco caben, las flechas no aparecen.
 3. **Testimonios.** Banda violeta con la foto de una estudiante y tres tarjetas de muestra. Esos nombres, citas y estrellas no son opiniones reales; hay que sustituirlos antes de publicar.
 
-La barra superior queda fija. Tiene el logo, que vuelve al inicio, el menú y el botón «Suscríbete».
+La barra superior queda fija. Tiene el logo, que vuelve al inicio, el menú y el botón «Suscríbete». El menú usa Poppins 500 en `clamp(0.875rem, 1.05vw, 1rem)`.
 
 | Ruta | Estado |
 |------|--------|
 | `/` | Inicio con hero, cursos y testimonios |
 | `/cursos` | Página vacía, solo el título |
 | `/quienes-somos` | Página vacía, solo el título |
-| `/alianzas-y-convenios` | Página vacía, solo el título |
+| `/convenios` | Página vacía, solo el título |
 | `/contacto` | Página vacía, solo el título |
 
 «Suscríbete» abre el correo con un mensaje preparado hacia `controlescolar@cfamex.com`. No envía nada solo. Todavía no hay un formulario de suscripción.
@@ -50,16 +50,16 @@ sitio-web/
 │   ├── globals.css         # colores base, tipografía y marcas reutilizables
 │   ├── cursos/
 │   ├── quienes-somos/
-│   ├── alianzas-y-convenios/
+│   ├── convenios/
 │   └── contacto/
 ├── src/components/
 │   ├── layout/             # Navbar, estilos y enlaces
 │   ├── home/               # Hero, cursos, testimonios y animación de entrada
-│   └── ui/                 # HandwrittenLabel y HandwrittenNote
+│   └── ui/                 # HandwrittenLabel, HandwrittenNote y HeroDate
 ├── public/
 │   ├── brand/logo-cfa.png
 │   └── images/
-│       ├── home/           # foto del hero
+│       ├── home/           # fotos de las diapositivas del hero
 │       ├── courses/        # una imagen por idioma
 │       └── testimonials/   # foto grande y retratos
 ├── assets-source/          # originales antes de recortar
@@ -70,7 +70,7 @@ El layout carga Poppins en pesos 500, 700 y 800, y Caveat en 700. Kalam 700 lo c
 
 `HomeHero`, `CoursesSection`, `TestimonialsSection` y `Navbar` son componentes de cliente porque usan animación o estado. Las páginas vacías son componentes de servidor.
 
-Las imágenes del sitio se sirven desde `public/`. Los originales de testimonios están en `assets-source/testimonials/`.
+Las imágenes del sitio se sirven desde `public/`. Los originales de testimonios están en `assets-source/testimonials/`. Las diapositivas XL están en `public/images/home/hero_1_XL.png` y `public/images/home/hero_2_XL.jpg`. Los iconos de idioma forman parte de la segunda imagen.
 
 ## Desarrollo
 

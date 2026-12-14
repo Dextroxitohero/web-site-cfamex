@@ -17,11 +17,13 @@ Estos requerimientos cubren solo la carpeta `sitio-web`. No aplican a `client/`,
 | ID | Requerimiento | Estado |
 |----|----------------|--------|
 | F1 | El inicio muestra una barra con logo, menú y botón de suscripción. | Cumplido |
-| F2 | El menú lleva a Cursos, Quiénes somos, Alianzas y convenios, y Contacto. | Cumplido |
+| F2 | El menú lleva a Cursos, Quiénes somos, Convenios y Contacto. | Cumplido |
 | F3 | Esas cuatro rutas responden y no dan error 404. | Cumplido, sin contenido propio |
 | F4 | El logo lleva al inicio. | Cumplido |
 | F5 | «Suscríbete» prepara un correo a `controlescolar@cfamex.com` y no envía nada por su cuenta. | Cumplido |
 | F6 | El hero presenta los cursos de idiomas y un acceso a `/cursos`. | Cumplido |
+| F12 | El hero tiene una segunda diapositiva con la apertura de cursos del 11 de enero y la imagen de fondo entregada. | Cumplido |
+| F13 | La diapositiva de enero muestra inglés, chino, alemán y francés dentro de la imagen de fondo. | Cumplido |
 | F7 | La sección de cursos muestra los cinco idiomas y enlaza a `/cursos`. | Cumplido |
 | F8 | La sección de testimonios usa las fotos entregadas y el estilo de la referencia violeta. | Cumplido, con contenido de muestra |
 | F9 | Las páginas internas tendrán su propio contenido. | Pendiente |
@@ -42,9 +44,12 @@ Estos requerimientos cubren solo la carpeta `sitio-web`. No aplican a `client/`,
 | ID | Requerimiento | Estado |
 |----|----------------|--------|
 | V1 | La dirección visual sigue las referencias pastel de educación que se entregaron. | Cumplido |
-| V2 | El texto de cuerpo y de interfaz usa Poppins Medium, peso 500. | Cumplido |
+| V2 | El texto de cuerpo, las descripciones y el menú usan Poppins Medium, peso 500. | Cumplido |
+| V11 | El menú usa Poppins 500 y `clamp(0.875rem, 1.05vw, 1rem)`. | Cumplido |
 | V3 | Los títulos y las marcas especiales pueden usar un peso o una familia distinta. | Cumplido |
-| V4 | El hero muestra la foto al 100 % del ancho, sin recortar las orillas. | Cumplido |
+| V4 | El hero muestra la imagen completa, sin recortar las orillas. | Cumplido |
+| V9 | Desde 64 rem, la imagen ocupa todo el ancho, sin franjas a los lados, y los controles del carrusel quedan dentro de la ventana. | Cumplido |
+| V10 | Desde 64 rem, el texto del hero crece con la diapositiva y conserva la misma proporción en 1280, 1536, 1920 y 2560 px. | Cumplido |
 | V5 | La barra es translúcida y se integra con el hero. | Cumplido |
 | V6 | Las imágenes quedan organizadas por sección. | Cumplido |
 | V7 | La paleta, las letras y los tamaños se documentan en `design.md` y se reutilizan. | Cumplido |
@@ -56,8 +61,9 @@ Estos requerimientos cubren solo la carpeta `sitio-web`. No aplican a `client/`,
 |----|----------------|--------|
 | I1 | Las entradas al hacer scroll usan Motion y respetan `prefers-reduced-motion`. | Cumplido |
 | I2 | En pantallas angostas el menú se abre y se cierra con el botón, Escape, un clic fuera o un cambio a escritorio. | Cumplido |
-| I3 | El menú de cursos se puede recorrer de lado cuando no caben las cinco tarjetas. | Cumplido |
+| I3 | Cuando no caben las cinco tarjetas, la fila se recorre con el dedo, el cursor o las flechas. La barra de scroll no se muestra. Si todas las tarjetas caben, las flechas no aparecen. | Cumplido |
 | I4 | Hay un enlace para saltar al contenido principal. | Cumplido |
+| I5 | Las diapositivas del hero se pueden cambiar con controles visibles, teclado y el dedo. En el teléfono el deslizamiento horizontal cambia la diapositiva y el vertical sigue bajando la página. | Cumplido |
 
 ## Requerimientos técnicos
 
@@ -68,6 +74,15 @@ Estos requerimientos cubren solo la carpeta `sitio-web`. No aplican a `client/`,
 | T3 | El sitio se puede levantar con `npm run dev`. | Cumplido |
 | T4 | `npm run lint` y `npm run typecheck` deben pasar antes de dar un cambio por terminado. | Cumplido en el estado actual |
 | T5 | Los cambios de interfaz se revisan en el navegador, en escritorio y en un ancho de teléfono. | Vigente |
+
+## Criterios de aceptación del hero
+
+Se revisan en el navegador, con la ventana en lo alto de la página, en estos anchos: 1280, 1536, 1920 y 2560 px. En cada uno se prueba al menos una altura de 900 px y la altura 16:9 de ese ancho.
+
+1. La imagen ocupa todo el ancho de la ventana. No quedan franjas a los lados. No se recorta con `object-fit`.
+2. Los controles del carrusel quedan dentro de la ventana. Su borde inferior es menor que la altura visible.
+3. El título mide cerca del 3.85 % del ancho de la diapositiva. En la diapositiva de enero, cerca del 3.35 %. La diferencia entre anchos no pasa de 0.15 puntos porcentuales.
+4. Al agrandar la ventana, el título, la etiqueta, el párrafo y el botón crecen en la misma proporción que la diapositiva.
 
 ## Fuera de alcance por ahora
 

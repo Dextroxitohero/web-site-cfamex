@@ -40,7 +40,7 @@
 .brand {
   display: flex;
   align-items: center;
-  width: min(100%, 34vw, 9.75rem);
+  width: min(100%, 35.7vw, 10.2375rem);
   min-height: 44px;
   border-radius: 0.4rem;
 }
@@ -83,13 +83,19 @@
   display: inline-flex;
   align-items: center;
   justify-self: end;
-  gap: 0.4rem;
-  min-height: 44px;
-  padding-inline: clamp(0.8rem, 1.6vw, 1.65rem);
+  gap: 0.35em;
+  min-height: 2.6em;
+  padding-inline: 0.95em;
   border-radius: 999px;
   background: linear-gradient(115deg, #7341e8, var(--violet));
   box-shadow: inset 0 1px 1px #ffffff45, 0 4px 12px #5428d626;
+  font-size: calc(0.68rem + 0.56vw);
   color: white;
+}
+
+.subscribe svg {
+  width: 1.05em;
+  height: 1.05em;
 }
 
 .toggle {
@@ -159,7 +165,7 @@
   }
 
   .brand {
-    width: clamp(9rem, 12vw, 11rem);
+    width: clamp(9.45rem, 12.6vw, 11.55rem);
   }
 
   .toggle {
@@ -169,10 +175,6 @@
   .menu {
     display: flex;
     gap: clamp(1.5rem, 2.6vw, 3rem);
-  }
-
-  .subscribe {
-    min-height: 3rem;
   }
 }
 
