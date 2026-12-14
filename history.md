@@ -24,7 +24,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-14 — Barra que se acopla, inicio arriba y hover fluido
 
-**Commit:** pendiente
+**Commit:** 90a7a05
 
 ### Qué se hizo
 
