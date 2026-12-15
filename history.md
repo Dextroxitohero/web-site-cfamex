@@ -42,7 +42,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-15 — Limpieza de imágenes y de la cursiva
 
-**Commit:** pendiente
+**Commit:** 611bb0c
 
 ### Qué se hizo
 
@@ -55,7 +55,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-15 — Hero de la tableta vertical
 
-**Commit:** pendiente
+**Commit:** 611bb0c
 
 ### Qué se hizo
 
@@ -68,7 +68,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-15 — Hero del teléfono en horizontal
 
-**Commit:** pendiente
+**Commit:** 611bb0c
 
 ### Qué se hizo
 
@@ -81,7 +81,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-15 — Hero de tableta con la proporción web
 
-**Commit:** pendiente
+**Commit:** 611bb0c
 
 ### Qué se hizo
 
@@ -96,7 +96,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-15 — Rutas de las fotos del hero
 
-**Commit:** pendiente
+**Commit:** 611bb0c
 
 ### Qué se hizo
 
@@ -108,7 +108,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-15 — Marco del hero y suscripción en el menú
 
-**Commit:** pendiente
+**Commit:** 611bb0c
 
 ### Qué se hizo
 
@@ -122,7 +122,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-14 — Hero de teléfono y tableta
 
-**Commit:** pendiente
+**Commit:** 611bb0c
 
 ### Qué se hizo
 
