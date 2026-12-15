@@ -35,6 +35,7 @@ Registro de lo hecho y de lo que sigue. Se actualiza cuando termina una activida
 - [x] Quitar esas etiquetas dibujadas y usar la imagen que ya trae los iconos de inglés, chino, alemán y francés.
 - [x] Hacer que el hero conserve la proporción entre 1080p y 2K: el texto crece con la diapositiva y los controles siguen visibles.
 - [x] Usar las imágenes XL a todo el ancho, sin franjas a los lados.
+- [x] Armar el hero de teléfono y tableta con las imágenes sm y md, y el texto encima como en la referencia.
 - [x] Poner «11 de enero» en Caveat, un poco más grande y con degradado.
 - [x] Modernizar los controles del carrusel y animar el paso de una diapositiva a otra.
 - [x] Permitir que el dedo deslice el hero en el teléfono, sin quitar el scroll vertical de la página.

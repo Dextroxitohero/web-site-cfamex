@@ -40,6 +40,101 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 - `npm run lint`, `npm run typecheck` y `next build` pasan.
 - Pendiente de revisión en el navegador.
 
+## 2026-12-15 — Limpieza de imágenes y de la cursiva
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- Se quitaron los tres JPG viejos de enero en `assets-source/home`. El sitio no los usaba.
+- Poppins ya no carga la cursiva. Ningún texto la usa.
+
+### Qué se validó
+
+- `npm run typecheck` pasa.
+
+## 2026-12-15 — Hero de la tableta vertical
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- En tableta vertical, desde 48 rem, el hero usa la foto ancha de la web y el texto a esa escala. El teléfono vertical sigue en 390×844.
+
+### Qué se validó
+
+- En 768×1024 las dos diapositivas usan la foto L, miden 768×432 y el título queda en 30 px. El botón queda separado de los controles.
+- El teléfono vertical no cambia.
+
+## 2026-12-15 — Hero del teléfono en horizontal
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- Si el teléfono está horizontal, el hero usa la foto ancha de la web y el mismo texto a escala. En vertical sigue el marco 390×844.
+
+### Qué se validó
+
+- En 852×393 se ve `hero_1_L.png` a todo el ancho, con el título en 29 px y el botón separado de los controles.
+- En vertical sigue `hero_1_sm.webp` a 390×844. En 1024 px sigue la foto md y en 1440 px la XL.
+
+## 2026-12-15 — Hero de tableta con la proporción web
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- El teléfono se quedó en 390×844.
+- Desde 64 rem la tableta muestra la foto apaisada completa y usa los mismos tamaños proporcionales del hero web. La imagen XL sigue desde 90 rem.
+
+### Qué se validó
+
+- En 390 px el teléfono sigue en 390×844 con `hero_1_sm.webp`.
+- En 1024 px las dos diapositivas miden 1024×768 con las fotos md, sin recorte. En 1366 px miden 1366×1025 y el título queda en 53 px, cerca de los 55 px de la web.
+- En 1440 px sigue `hero_1_XL.png` y el título mide 55 px.
+
+## 2026-12-15 — Rutas de las fotos del hero
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- La foto móvil de idiomas apunta a `hero_1_sm.webp`. La de enero apunta a `hero_2_sm.png`.
+
+### Qué se validó
+
+- Los dos archivos existen en `public/images/home` y miden 853×1844.
+
+## 2026-12-15 — Marco del hero y suscripción en el menú
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- El hero usa el mismo marco en las dos diapositivas: 390×844, 1024×1366 y 1366×1024.
+- En teléfono «Suscríbete» sale de la barra y queda dentro del menú. Desde tableta sigue en la barra.
+
+### Qué se validó
+
+- En 390 px las dos diapositivas miden 390×844 y «Suscríbete» está dentro del menú.
+- En 1024 px miden 1024×1366 y el botón está en la barra. En 1366 px miden 1366×1024.
+
+## 2026-12-14 — Hero de teléfono y tableta
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- El hero usa `hero_*_sm` hasta 48 rem y `hero_*_md` hasta 80 rem. El texto, «Ver cursos» y los controles quedan encima de la imagen, como en la referencia.
+- Desde 80 rem se conserva la imagen XL a todo el ancho.
+
+### Qué se validó
+
+- En 390 px se ven `hero_1_sm` y `hero_2_sm`: el texto arriba, el botón de enero centrado abajo y los controles al pie de la foto.
+- En 1024 px se ven `hero_1_md` y `hero_2_md`: texto y botón a la izquierda, sin tapar a la estudiante ni al megáfono.
+- En 1440 px sigue la imagen XL y el título mide 55 px.
+
 ## 2026-12-14 — Menú original
 
 **Commit:** c347871

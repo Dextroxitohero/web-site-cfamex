@@ -81,7 +81,7 @@
   height: auto;
 }
 
-.menu a {
+.menu a:not(.subscribe) {
   position: relative;
   display: flex;
   align-items: center;
@@ -94,7 +94,7 @@
 }
 
 /* Trazo de marcador, como en el título de inicio. */
-.menu a::after {
+.menu a:not(.subscribe)::after {
   content: "";
   position: absolute;
   inset: auto -3% 0.25rem;
@@ -105,11 +105,11 @@
   transform-origin: left;
 }
 
-.menu a:is(:hover, :focus-visible, [aria-current]) {
+.menu a:not(.subscribe):is(:hover, :focus-visible, [aria-current]) {
   color: var(--violet);
 }
 
-.menu a:is(:hover, :focus-visible, [aria-current])::after {
+.menu a:not(.subscribe):is(:hover, :focus-visible, [aria-current])::after {
   transform: rotate(-2deg) scaleX(1);
 }
 
@@ -131,6 +131,10 @@
 .subscribe svg {
   width: 1.05em;
   height: 1.05em;
+}
+
+.subscribeItem {
+  display: none;
 }
 
 .toggle {
@@ -161,9 +165,21 @@
   transform: translateY(-3.5px) rotate(-45deg);
 }
 
-@media (width < 24rem) {
-  .subscribe svg {
+@media (width < 64rem) {
+  .nav > .subscribe {
     display: none;
+  }
+
+  .subscribeItem {
+    display: block;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgb(84 40 214 / 12%);
+  }
+
+  .subscribeItem .subscribe {
+    width: 100%;
+    justify-content: center;
   }
 }
 

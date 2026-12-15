@@ -53,8 +53,9 @@ Estos requerimientos cubren solo la carpeta `sitio-web`. No aplican a `client/`,
 | V11 | El menú usa Poppins 500 y `clamp(0.875rem, 1.05vw, 1rem)`. | Cumplido |
 | V3 | Los títulos y las marcas especiales pueden usar un peso o una familia distinta. | Cumplido |
 | V4 | El hero muestra la imagen completa, sin recortar las orillas. | Cumplido |
-| V9 | Desde 64 rem, la imagen ocupa todo el ancho, sin franjas a los lados, y los controles del carrusel quedan dentro de la ventana. | Cumplido |
-| V10 | Desde 64 rem, el texto del hero crece con la diapositiva y conserva la misma proporción en 1280, 1536, 1920 y 2560 px. | Cumplido |
+| V9 | Desde 90 rem, la imagen XL ocupa todo el ancho, sin franjas a los lados, y los controles del carrusel quedan dentro de la ventana. | Cumplido |
+| V10 | Desde 64 rem, el texto del hero crece con la diapositiva y conserva la proporción de la web. | Cumplido |
+| V13 | En teléfono vertical el hero usa las imágenes sm dentro del marco 390×844. En horizontal, y en tableta vertical desde 48 rem, usa las L con la proporción web. Desde 64 rem la tableta usa las md completas. | Cumplido |
 | V5 | La barra es translúcida y se integra con el hero. Al hacer scroll se acopla al borde superior sin perder la transparencia. | Cumplido |
 | V6 | Las imágenes quedan organizadas por sección. | Cumplido |
 | V12 | El footer usa fondo oscuro y columnas en escritorio, con una distribución adaptada a tablet y móvil desde 320 px. | Cumplido |

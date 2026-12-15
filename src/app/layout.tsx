@@ -9,7 +9,6 @@ import "./globals.css";
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["500", "600", "700", "800"],
-  style: ["normal", "italic"],
   variable: "--font-poppins",
 });
 

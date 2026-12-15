@@ -84,14 +84,14 @@ Regla: el texto corrido y el menú usan Poppins 500. Los títulos usan Poppins 8
 
 | Rol | Tamaño | Interlineado | Peso | Color |
 |-----|--------|--------------|------|-------|
-| Título del hero | En teléfono `clamp(1.8rem, 8.5vw, 3rem)`. Desde 64 rem, `3.85cqw` del ancho de la diapositiva | 1.08 | 800 | `#1b1633` |
-| Título de enero | Igual en teléfono. Desde 64 rem, `3.35cqw` | 1.08 | 800 | `#1b1633` |
+| Título del hero | En teléfono `clamp(1.7rem, 7.6vw, 2.45rem)`. Desde 64 rem, `3.85cqw` | 1.02 en teléfono; 1.08 desde 64 rem | 800 | `#1b1633` |
+| Título de enero | En teléfono `clamp(1.55rem, 6.8vw, 2.05rem)`. Desde 64 rem, `3.35cqw` | 1.02 / 1.08 | 800 | `#1b1633` |
 | Fecha «11 de enero» | `1.5em` del título, con aire a la derecha para que Caveat no se corte | 1 | 700 | Degradado `#2b8fe6` → `#156fc4` → `#5a3fd6` |
-| Palabra «sueños» | En teléfono `clamp(2.6rem, 5vw, 4.8rem)`. Desde 64 rem, `4.9cqw` | 0.95 | 700 | `#8d67f3` |
+| Palabra «sueños» | En teléfono `1.08em` del título. Desde 64 rem, `4.9cqw` | 0.95 | 700 | `#8d67f3` |
 | Título de sección | `clamp(1.75rem, 7vw, 2.5rem)`; en escritorio `clamp(1.9rem, 2.4vw, 2.5rem)` | 1.12 | 800 | `#1b1633`, o blanco sobre la banda violeta |
 | Nombre de curso | `1.125rem` (`text-lg`) | ajustado | 700 | `#1b1633` |
 | Nombre en testimonio | `0.875rem` (`text-sm`) | normal | 700 | `#1b1633` |
-| Párrafo del hero | `1rem` en teléfono. Desde 64 rem, `1.14cqw` | holgado | 500 | `#514b63` |
+| Párrafo del hero | `0.92rem` en teléfono. Desde 64 rem, `1.14cqw` | holgado | 500 | `#514b63` |
 | Párrafo de sección | tamaño base | holgado | 500 | `#514b63` |
 | Texto de tarjeta | `0.875rem` | holgado | 500 | `#514b63` |
 | Etiqueta de idioma | `0.75rem` (`text-xs`) | normal | 500 | `#2a2144` |
@@ -186,7 +186,11 @@ Las flechas del hero y de cursos no usan `.btn-soft`: conservan su propio hover.
 - La separación entre tarjetas de cursos es de 1.25 rem.
 - Esa fila no muestra barra de scroll. Si hay desbordamiento, reserva espacio estable para ambas flechas, fuera de las tarjetas y a media altura, con un margen de 0.4 rem. Las flechas se ocultan en los extremos conservando su espacio para que el ancho no cambie durante el desplazamiento suave. Con movimiento reducido, el desplazamiento es inmediato.
 - Los radios habituales son píldora para botones y barra, y `1rem` para tarjetas.
-- El hero muestra la imagen XL a todo el ancho, sin franjas laterales y sin recorte. El texto, el botón y los controles usan `cqw`, así que crecen con esa diapositiva y guardan la misma proporción. Si la imagen es más alta que la ventana, los controles se quedan en el borde visible.
+- En teléfono vertical el marco del hero es 390×844 en las dos diapositivas.
+- En teléfono horizontal se usa la foto ancha de la web (`hero_*_L`) y el texto crece con `cqw`, en la misma proporción.
+- En tableta vertical, desde 48 rem, también se usa esa foto ancha completa y el texto en la misma proporción. Desde 64 rem la tableta horizontal usa la foto md, y desde 90 rem entra la XL.
+- En teléfono «Suscríbete» no está en la barra. Aparece dentro del menú. Desde 64 rem vuelve a la barra.
+- Si la imagen es más alta que la ventana, los controles se quedan en el borde visible.
 - Los controles del hero son círculos de cristal, fondo blanco al 38 % y desenfoque. Miden 2.15 rem; desde 64 rem, `max(2.15rem, 2.05cqw)`, para quedar cerca de la píldora. El indicador activo es una píldora con degradado `#7b4ef2` → `#5428d6` que se desliza de un punto al otro.
 - Inglés, chino, alemán y francés de la diapositiva de enero van dentro de la imagen de fondo. Cambian de tamaño con la imagen.
 

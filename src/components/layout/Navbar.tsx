@@ -94,6 +94,17 @@ export function Navbar() {
               </Link>
             </li>
           ))}
+          <li className={styles.subscribeItem}>
+            <a
+              className={`${styles.subscribe} btn-soft`}
+              href={SUBSCRIBE_URL}
+              aria-label="Suscríbete por correo electrónico"
+              onClick={() => setOpen(false)}
+            >
+              Suscríbete
+              <FiArrowUpRight aria-hidden="true" size={19} />
+            </a>
+          </li>
         </ul>
         <a
           className={`${styles.subscribe} btn-soft`}

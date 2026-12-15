@@ -1,7 +1,6 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type PointerEvent, type UIEvent } from "react";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
@@ -16,19 +15,25 @@ const SLIDES = [
     id: "idiomas",
     label: "Cursos de idiomas",
     background: "bg-[#fdecf7]",
-    image: "/images/home/hero_1_XL.png",
     alt: "Estudiante con audífonos sostiene una tableta frente a su escritorio.",
-    width: 3344,
-    height: 1882,
+    images: {
+      sm: { src: "/images/home/hero_1_sm.webp", width: 853, height: 1844 },
+      l: { src: "/images/home/hero_1_L.png" },
+      md: { src: "/images/home/hero_1_md.png" },
+      xl: { src: "/images/home/hero_1_XL.png" },
+    },
   },
   {
     id: "enero",
     label: "Cursos de enero",
     background: "bg-[#e9f1fc]",
-    image: "/images/home/hero_2_XL.jpg",
     alt: "Megáfono, calendario del 11 de enero de 2027 e idiomas: inglés, chino, alemán y francés.",
-    width: 3344,
-    height: 1882,
+    images: {
+      sm: { src: "/images/home/hero_2_sm.png", width: 853, height: 1844 },
+      l: { src: "/images/home/hero_2_L.webp" },
+      md: { src: "/images/home/hero_2_md.png" },
+      xl: { src: "/images/home/hero_2_XL.jpg" },
+    },
   },
 ] as const;
 
@@ -92,7 +97,7 @@ export function HomeHero() {
 
   return (
     <section
-      className={`relative w-full ${slide.background} pt-10 sm:pt-6 lg:pt-0`}
+      className={`relative w-full ${slide.background}`}
       aria-roledescription="carrusel"
       aria-label="Presentación del inicio"
       onMouseEnter={() => setPaused(true)}
@@ -122,19 +127,26 @@ export function HomeHero() {
               return (
                 <div
                   key={item.id}
-                  className={`hero-slide ${item.background}`}
+                  className={`hero-slide hero-slide--${item.id} ${item.background}`}
                   aria-hidden={selected ? undefined : true}
                   inert={selected ? undefined : true}
                 >
-                  <Image
-                    src={item.image}
-                    alt={item.alt}
-                    width={item.width}
-                    height={item.height}
-                    priority={itemIndex === 0}
-                    sizes="100vw"
-                    className="block h-auto w-full"
-                  />
+                  <div className="hero-art">
+                  <picture>
+                    <source media="(min-width: 90rem)" srcSet={item.images.xl.src} />
+                    <source media="(min-width: 64rem)" srcSet={item.images.md.src} />
+                    <source media="(orientation: landscape)" srcSet={item.images.l.src} />
+                    <source media="(min-width: 48rem)" srcSet={item.images.l.src} />
+                    <img
+                      src={item.images.sm.src}
+                      alt={selected ? item.alt : ""}
+                      width={item.images.sm.width}
+                      height={item.images.sm.height}
+                      className="hero-photo"
+                      fetchPriority={itemIndex === 0 ? "high" : "low"}
+                      decoding="async"
+                    />
+                  </picture>
                   <div className="hero-copy">
                     <motion.div {...rise(0)}>
                       <HandwrittenLabel>
@@ -159,8 +171,7 @@ export function HomeHero() {
                         className="hero-title"
                         {...rise(0.08)}
                       >
-                        Aprende un idioma,
-                        <br />
+                        Aprende un idioma, <br className="hero-break" />
                         abre tus <span className="hero-dreams">sueños</span>
                       </motion.h1>
                     )}
@@ -176,57 +187,59 @@ export function HomeHero() {
                       </Link>
                     </motion.div>
                   </div>
+                  {selected ? (
+                    <div className="hero-controls">
+                      <button
+                        type="button"
+                        className="hero-arrow hero-arrow--prev"
+                        aria-label="Diapositiva anterior"
+                        onClick={() => go(index - 1)}
+                      >
+                        <FiArrowLeft aria-hidden="true" className="hero-icon" />
+                      </button>
+                      <div className="hero-dots" role="tablist" aria-label="Diapositivas del inicio">
+                        {SLIDES.map((dot, dotIndex) => {
+                          const dotSelected = dotIndex === index;
+                          return (
+                            <button
+                              key={dot.id}
+                              type="button"
+                              role="tab"
+                              aria-selected={dotSelected}
+                              aria-label={dot.label}
+                              className="hero-dot"
+                              onClick={() => go(dotIndex)}
+                            >
+                              {dotSelected ? (
+                                <motion.span
+                                  layoutId={reduce ? undefined : "hero-dot-pill"}
+                                  className="hero-dot-pill"
+                                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                                />
+                              ) : (
+                                <span className="hero-dot-mark" />
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      <button
+                        type="button"
+                        className="hero-arrow hero-arrow--next"
+                        aria-label="Diapositiva siguiente"
+                        onClick={() => go(index + 1)}
+                      >
+                        <FiArrowRight aria-hidden="true" className="hero-icon" />
+                      </button>
+                      <p className="sr-only" aria-live="polite">
+                        {slide.label}
+                      </p>
+                    </div>
+                  ) : null}
+                  </div>
                 </div>
               );
             })}
-          </div>
-
-          <div className="hero-controls">
-            <button
-              type="button"
-              className="hero-arrow hero-arrow--prev"
-              aria-label="Diapositiva anterior"
-              onClick={() => go(index - 1)}
-            >
-              <FiArrowLeft aria-hidden="true" className="hero-icon" />
-            </button>
-            <div className="hero-dots" role="tablist" aria-label="Diapositivas del inicio">
-              {SLIDES.map((item, itemIndex) => {
-                const selected = itemIndex === index;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={selected}
-                    aria-label={item.label}
-                    className="hero-dot"
-                    onClick={() => go(itemIndex)}
-                  >
-                    {selected ? (
-                      <motion.span
-                        layoutId={reduce ? undefined : "hero-dot-pill"}
-                        className="hero-dot-pill"
-                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                      />
-                    ) : (
-                      <span className="hero-dot-mark" />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-            <button
-              type="button"
-              className="hero-arrow hero-arrow--next"
-              aria-label="Diapositiva siguiente"
-              onClick={() => go(index + 1)}
-            >
-              <FiArrowRight aria-hidden="true" className="hero-icon" />
-            </button>
-            <p className="sr-only" aria-live="polite">
-              {slide.label}
-            </p>
           </div>
         </div>
       </div>

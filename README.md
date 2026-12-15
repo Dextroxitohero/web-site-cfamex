@@ -10,7 +10,7 @@ La guía visual está en [design.md](./design.md). Los requerimientos están en 
 
 La página de inicio, `/`, arma tres bloques:
 
-1. **Hero.** Dos diapositivas. La primera usa la foto de una estudiante y el mensaje «Aprende un idioma, abre tus sueños». La segunda anuncia que los nuevos cursos abren el 11 de enero. La imagen ya incluye el megáfono, el calendario y los iconos de inglés, chino, alemán y francés. Desde escritorio, la imagen XL ocupa todo el ancho, el texto crece con ella y los controles siguen dentro de la ventana. Ambas llevan el botón «Ver cursos» a `/cursos`. Se cambian con las flechas, los indicadores, las teclas izquierda y derecha, o deslizando el dedo de lado. En el teléfono la página sigue bajando si el dedo va en vertical. También avanzan solas cada 7 segundos, y se detienen al pasar el cursor o al enfocar un control.
+1. **Hero.** Dos diapositivas. La primera usa la foto de una estudiante y el mensaje «Aprende un idioma, abre tus sueños». La segunda anuncia que los nuevos cursos abren el 11 de enero. La imagen ya incluye el megáfono, el calendario y los iconos de inglés, chino, alemán y francés. En teléfono vertical usa las imágenes `sm`, con el texto encima del marco 390×844. En horizontal, y en tableta vertical desde 48 rem, usa las `L`, la misma composición de la web a escala. Desde 64 rem la tableta usa las `md` a todo el ancho, sin recorte, y el texto crece con la misma proporción de la web. Desde 90 rem entra la imagen XL y los controles siguen dentro de la ventana. Ambas llevan el botón «Ver cursos» a `/cursos`. Se cambian con las flechas, los indicadores, las teclas izquierda y derecha, o deslizando el dedo de lado. En el teléfono la página sigue bajando si el dedo va en vertical. También avanzan solas cada 7 segundos, y se detienen al pasar el cursor o al enfocar un control.
 2. **Cursos.** Cinco idiomas: inglés, alemán, francés, italiano y chino mandarín. Cada tarjeta lleva a `/cursos`. Si no caben, la fila se recorre con el dedo, arrastrando el cursor o con las flechas. La barra de scroll no se ve. Si las cinco caben, las flechas no aparecen.
 3. **Testimonios.** Banda violeta con la foto de una estudiante y tres tarjetas de muestra. Esos nombres, citas y estrellas no son opiniones reales; hay que sustituirlos antes de publicar.
 
@@ -62,7 +62,7 @@ sitio-web/
 │       ├── home/           # fotos de las diapositivas del hero
 │       ├── courses/        # una imagen por idioma
 │       └── testimonials/   # foto grande y retratos
-├── assets-source/          # originales antes de recortar
+├── assets-source/          # originales de los testimonios, antes de recortar
 └── scripts/                # preparación de imágenes
 ```
 
