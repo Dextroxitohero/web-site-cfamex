@@ -90,3 +90,5 @@ Una actividad de interfaz queda completa cuando el cambio está en el código, s
 - Validaci?n visual con Chromium en escritorio, tablet y m?vil, incluidos 360?800, 390?844, 430?932, 768?1024, 1024?1365/1366, 1366?1024, 1440?900 y 1920?1024/1080, adem?s de tama?os extremos.
 - Verificados gestos t?ctiles, flechas, indicadores, teclado, autoplay, men? m?vil y movimiento reducido. Comprobado en desarrollo que FutureSection ya no emite la advertencia de claves.
 - Compilaci?n de producci?n, TypeScript y ESLint correctos.
+
+- [x] Eliminar once im?genes antiguas sin referencias y corregir la documentaci?n de recursos activos.

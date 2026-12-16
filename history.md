@@ -560,3 +560,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 - Validaci?n visual con Chromium en escritorio, tablet y m?vil, incluidos 360?800, 390?844, 430?932, 768?1024, 1024?1365/1366, 1366?1024, 1440?900 y 1920?1024/1080, adem?s de tama?os extremos.
 - Verificados gestos t?ctiles, flechas, indicadores, teclado, autoplay, men? m?vil y movimiento reducido. Comprobado en desarrollo que FutureSection ya no emite la advertencia de claves.
 - Compilaci?n de producci?n, TypeScript y ESLint correctos.
+
+## Limpieza de recursos sin uso
+
+Se eliminaron los ocho banners hero_1 y hero_2 en sus variantes L, md, sm y XL, las dos im?genes compuestas invite_sm.jpg e invite_web.jpg y future_portrait.webp de public/images/home. Los componentes usan originales importados y fondos CSS. Se conservan los originales de testimonios y scripts/prepare-testimonials.mjs como recursos de mantenimiento. La carpeta public/images/home deja de contener recursos activos.

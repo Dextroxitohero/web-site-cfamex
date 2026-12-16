@@ -67,11 +67,6 @@ for (const name of ["valeria", "carlos", "daniela"]) {
   console.log(name, { side, cropLeft, cropTop, personW, personH });
 }
 
-for (const old of ["testimonio-1.webp", "testimonio-2.webp", "testimonio-3.webp"]) {
-  fs.rmSync(path.join("public/images/testimonials", old), { force: true });
-}
-fs.rmSync("public/images/home/estudiante-laptop.webp", { force: true });
-
 const preview = [];
 for (const name of ["estudiante-laptop", "valeria", "carlos", "daniela"]) {
   preview.push(
