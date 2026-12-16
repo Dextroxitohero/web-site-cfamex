@@ -18,7 +18,7 @@ Registro de lo hecho y de lo que sigue. Se actualiza cuando termina una activida
 - [x] Crear la sección de cursos con los cinco idiomas, tarjetas y entrada al hacer scroll.
 - [x] Dejar el recorrido horizontal de las tarjetas de cursos en pantallas angostas.
 - [x] Ocultar la barra de esa fila y mostrar flechas solo cuando alguna tarjeta queda fuera. El dedo y el cursor también la recorren.
-- [x] Usar Poppins Medium, peso 500, en el texto de cuerpo e interfaz.
+- [x] Usar Plus Jakarta Sans Medium, peso 500, en el texto de cuerpo e interfaz.
 - [x] Crear la sección de testimonios con la banda violeta, la foto de la estudiante y tres tarjetas.
 - [x] Organizar las imágenes por sección y guardar los originales de testimonios con nombres claros.
 - [x] Revisar el inicio en el navegador, en escritorio y en un ancho de teléfono.
@@ -58,6 +58,9 @@ Registro de lo hecho y de lo que sigue. Se actualiza cuando termina una activida
 - [x] Abrir el sitio siempre en la parte superior, aunque se haya cerrado más abajo.
 - [x] Dar a los botones un hover fluido sin levantarlos; las flechas conservan el suyo.
 
+- [x] Agregar el banner «Invierte en ti» después de los testimonios, con las fotos de móvil y web y el botón a `/cursos`.
+- [x] Agregar la sección «Impulsa tu futuro» entre los testimonios y el banner, con el retrato, tres datos y cuatro ayudas.
+
 ## Pendientes
 
 - [ ] Dar contenido a `/preguntas-frecuentes` y `/facturacion`.
@@ -74,3 +77,16 @@ Registro de lo hecho y de lo que sigue. Se actualiza cuando termina una activida
 ## Criterio para marcar una actividad
 
 Una actividad de interfaz queda completa cuando el cambio está en el código, se revisó en el navegador y, si toca estilo, `design.md` refleja los colores, las letras o los tamaños nuevos.
+
+
+## Actualizaci?n del 15 de diciembre de 2026
+
+- Sistema tipogr?fico Plus Jakarta Sans variable con display swap, --font-jakarta y font-sans. Tokens --type-hero, --type-section, --type-subtitle, --type-card-title, --type-lead, --type-card, --type-button, --type-nav, --type-label y --type-footer. Interlineado de lectura 1.55.
+- Hero reconstruido por capas. hero.css define fondos, recortes y responsive. HeroArtwork genera banderas SVG con brillo y volumen CSS. Entradas escalonadas, flotaci?n del meg?fono y banderas animadas.
+- MarkerUnderline comparte el ray?n SVG entre el hero y el navbar. Enlaces de navegaci?n m?s grandes y Bold, con subrayado para hover, foco y p?gina activa.
+- FutureSection adaptada a las referencias web y m?vil, aprovechando 90 % del ancho. Retrato original optimizado, tres tarjetas y cuatro beneficios. Espaciado vertical de 48 a 80 px en el bloque Aprende. Practica. Correcci?n de las claves React en ambas listas.
+- NextCourseSection reconstruida con invite.css. Foto course-desk.png independiente, textos editables, nota y chincheta CSS, ondas y tres beneficios tambi?n en m?vil.
+- Conservadas las tipograf?as Caveat y Kalam y las rutas existentes. Las p?ginas internas siguen pendientes de contenido definitivo.
+- Validaci?n visual con Chromium en escritorio, tablet y m?vil, incluidos 360?800, 390?844, 430?932, 768?1024, 1024?1365/1366, 1366?1024, 1440?900 y 1920?1024/1080, adem?s de tama?os extremos.
+- Verificados gestos t?ctiles, flechas, indicadores, teclado, autoplay, men? m?vil y movimiento reducido. Comprobado en desarrollo que FutureSection ya no emite la advertencia de claves.
+- Compilaci?n de producci?n, TypeScript y ESLint correctos.

@@ -72,13 +72,13 @@ Estos tokens viven en `globals.css` y vienen del logo. La interfaz actual se apo
 
 | Familia | Peso | Variable | Uso |
 |---------|------|----------|-----|
-| Poppins | 500 | `--font-poppins` | Texto de cuerpo, menú, botones, párrafos y citas |
-| Poppins | 700 | `--font-poppins` | Nombres de curso y nombres de las tarjetas de testimonio |
-| Poppins | 800 | `--font-poppins` | Títulos `h1` y `h2` |
+| Plus Jakarta Sans | 500 | `--font-jakarta` | Texto de cuerpo, menú, botones, párrafos y citas |
+| Plus Jakarta Sans | 700 | `--font-jakarta` | Nombres de curso y nombres de las tarjetas de testimonio |
+| Plus Jakarta Sans | 800 | `--font-jakarta` | Títulos `h1` y `h2` |
 | Caveat | 700 | `--font-cfa-dreams` | «sueños» y la fecha «11 de enero» |
 | Kalam | 700 | clase local | Etiquetas y notas escritas a mano |
 
-Regla: el texto corrido y el menú usan Poppins 500. Los títulos usan Poppins 800. Los nombres dentro de tarjetas usan Poppins 700. Caveat queda para «sueños» y la fecha. Kalam queda para las marcas manuscritas.
+El cuerpo usa Jakarta 400, etiquetas 500, botones 600, navegaci?n y tarjetas 700, encabezados 800. La navegaci?n mide 16 px y 17 px desde 80 rem. Caveat y Kalam se conservan.
 
 ## Tamaños
 
@@ -142,7 +142,7 @@ Clase `.hero-dreams`.
   - **Acoplada** (después de 16 px de scroll): barra pegada al borde superior, de lado a lado y sin radio. Fondo blanco al 50 %, línea inferior `rgb(84 40 214 / 10%)` y sombra `0 6px 24px rgb(65 30 110 / 8%)`. Logo, menú y botón no se mueven en horizontal.
 - Al cargar el sitio la cápsula baja y se despliega; luego entran logo, enlaces y «Suscríbete» en cascada (ver Movimiento).
 - «Suscríbete» es una píldora con degradado `115deg` de `#7341e8` a `#5428d6`. Su letra es `calc(0.68rem + 0.56vw)`.
-- El menú usa Poppins 500. El tamaño es `clamp(0.875rem, 1.05vw, 1rem)`.
+- El menú usa Plus Jakarta Sans 500. El tamaño es `clamp(0.875rem, 1.05vw, 1rem)`.
 - El logo mide `min(100%, 35.7vw, 10.2375rem)`. Desde 64 rem, `clamp(9.45rem, 12.6vw, 11.55rem)`.
 - El enlace activo, en hover o con foco, pasa a `#5428d6` y muestra el trazo lavanda.
 - Bajo 64 rem el menú se abre como panel blanco al 92 %.
@@ -151,7 +151,7 @@ Clase `.hero-dreams`.
 
 - Compartido por todas las rutas desde el layout raíz.
 - Fondo tinta `#1b1633`, franja «Volver al inicio» en `#241c3a`; en hover se llena con una gota `#33275a` (ver Botones).
-- Logo CFA con sus colores originales; títulos blancos en Poppins 700 de 0.875 rem. Enlaces Poppins 500 de 0.875 rem en lila `#d7c6fb`.
+- Logo CFA con sus colores originales; títulos blancos en Plus Jakarta Sans 700 de 0.875 rem. Enlaces Plus Jakarta Sans 500 de 0.875 rem en lila `#d7c6fb`.
 - Separadores lila al 16 %. Foco visible lila de 2 px y enlaces subrayados al pasar el cursor.
 - Contenido al 88 % del ancho, máximo 100 rem. Cinco columnas desde 80 rem: logo, Ayuda, Legales, Nosotros y Aceptamos.
 - En tablet, logo arriba y tres columnas de enlaces. En móvil, dos columnas; bajo 23 rem, una columna. Los pagos ocupan una fila propia antes de 80 rem.
@@ -193,6 +193,8 @@ Las flechas del hero y de cursos no usan `.btn-soft`: conservan su propio hover.
 - Si la imagen es más alta que la ventana, los controles se quedan en el borde visible.
 - Los controles del hero son círculos de cristal, fondo blanco al 38 % y desenfoque. Miden 2.15 rem; desde 64 rem, `max(2.15rem, 2.05cqw)`, para quedar cerca de la píldora. El indicador activo es una píldora con degradado `#7b4ef2` → `#5428d6` que se desliza de un punto al otro.
 - Inglés, chino, alemán y francés de la diapositiva de enero van dentro de la imagen de fondo. Cambian de tamaño con la imagen.
+- La sección «Impulsa tu futuro» va entre los testimonios y el banner. El fondo baja de azul claro a blanco, con manchas azul y lila detrás del retrato. «Impulsa tu futuro.», los iconos y el botón usan `#2563eb`. El botón «Ver cursos» es un rectángulo redondeado con el hover fluido. El retrato es `future_portrait.webp` (839×1024). En teléfono las tres tarjetas se montan sobre la foto; desde 64 rem quedan a la derecha, pegadas al retrato. Debajo, el título y una onda lila van juntos. Cada ayuda lleva un icono de trazo azul sobre un cuadro con degradado claro. Van en 2×2 y, desde 64 rem, en una fila con una línea entre cada una.
+- El banner «Invierte en ti» va después de esa sección. La frase «Tu próximo curso empieza aquí» y la foto del escritorio van dentro de la imagen: `invite_sm.jpg` (473×1024) en teléfono vertical, e `invite_web.jpg` (1024×341) desde 48 rem y en horizontal. El título, el párrafo y el botón van en HTML, centrados en el hueco. Desde 48 rem, y en horizontal, se suman tres datos en dos líneas bajo el botón. En teléfono vertical no se muestran. «ti» usa Caveat en `#2b8fe6`. El botón es la píldora violeta del hero.
 
 ## Movimiento
 
@@ -213,6 +215,19 @@ Las flechas del hero y de cursos no usan `.btn-soft`: conservan su propio hover.
 ## Cómo seguir esta guía
 
 1. Reutilizar los colores de esta paleta antes de agregar uno nuevo.
-2. Mantener Poppins 500 en el texto corrido.
+2. Mantener Plus Jakarta Sans variable como fuente principal, con cuerpo 400.
 3. Usar Caveat para «sueños» y para «11 de enero», y Kalam solo para una marca manuscrita.
 4. Si un color, una letra o un tamaño cambia, actualizar este archivo en el mismo trabajo.
+
+
+## Actualizaci?n del 15 de diciembre de 2026
+
+- Sistema tipogr?fico Plus Jakarta Sans variable con display swap, --font-jakarta y font-sans. Tokens --type-hero, --type-section, --type-subtitle, --type-card-title, --type-lead, --type-card, --type-button, --type-nav, --type-label y --type-footer. Interlineado de lectura 1.55.
+- Hero reconstruido por capas. hero.css define fondos, recortes y responsive. HeroArtwork genera banderas SVG con brillo y volumen CSS. Entradas escalonadas, flotaci?n del meg?fono y banderas animadas.
+- MarkerUnderline comparte el ray?n SVG entre el hero y el navbar. Enlaces de navegaci?n m?s grandes y Bold, con subrayado para hover, foco y p?gina activa.
+- FutureSection adaptada a las referencias web y m?vil, aprovechando 90 % del ancho. Retrato original optimizado, tres tarjetas y cuatro beneficios. Espaciado vertical de 48 a 80 px en el bloque Aprende. Practica. Correcci?n de las claves React en ambas listas.
+- NextCourseSection reconstruida con invite.css. Foto course-desk.png independiente, textos editables, nota y chincheta CSS, ondas y tres beneficios tambi?n en m?vil.
+- Conservadas las tipograf?as Caveat y Kalam y las rutas existentes. Las p?ginas internas siguen pendientes de contenido definitivo.
+- Validaci?n visual con Chromium en escritorio, tablet y m?vil, incluidos 360?800, 390?844, 430?932, 768?1024, 1024?1365/1366, 1366?1024, 1440?900 y 1920?1024/1080, adem?s de tama?os extremos.
+- Verificados gestos t?ctiles, flechas, indicadores, teclado, autoplay, men? m?vil y movimiento reducido. Comprobado en desarrollo que FutureSection ya no emite la advertencia de claves.
+- Compilaci?n de producci?n, TypeScript y ESLint correctos.

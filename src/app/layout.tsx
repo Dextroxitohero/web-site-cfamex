@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
-import { Caveat, Poppins } from "next/font/google";
+import { Caveat, Plus_Jakarta_Sans } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FluidButtons } from "@/components/ui/FluidButtons";
 import "./globals.css";
 
-// 500 para el texto, 600 para navegación y 700/800 para títulos.
-const poppins = Poppins({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-poppins",
+  display: "swap",
+  variable: "--font-jakarta",
 });
 
 const dreams = Caveat({
@@ -37,8 +36,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-MX" data-scroll-behavior="smooth" className={`${poppins.variable} ${dreams.variable} h-full antialiased`}>
-      <body id="inicio" className="flex min-h-full flex-col">
+    <html lang="es-MX" data-scroll-behavior="smooth" className={`${jakarta.variable} ${dreams.variable} h-full antialiased`}>
+      <body id="inicio" className="flex min-h-full flex-col font-sans">
         {/* Al abrir o recargar el sitio siempre se empieza arriba: el navegador
             no restaura la posición de scroll anterior. Va en línea para correr
             antes del primer pintado y evitar el salto. */}

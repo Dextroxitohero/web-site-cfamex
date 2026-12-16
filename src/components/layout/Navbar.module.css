@@ -21,7 +21,8 @@
   padding: var(--top) var(--side) 0;
   pointer-events: none;
   color: var(--ink);
-  font-size: clamp(0.875rem, 1.05vw, 1rem);
+  font-size: var(--type-nav);
+  font-weight: 600;
   line-height: 1.4;
 }
 
@@ -88,29 +89,35 @@
   width: fit-content;
   min-height: 3rem;
   border-radius: 0.25rem;
-  font-size: clamp(1rem, 1.25vw, 1.125rem);
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-weight: 700;
 }
 
-/* Trazo de marcador, como en el título de inicio. */
-.menu a:not(.subscribe)::after {
-  content: "";
+.marker {
   position: absolute;
-  inset: auto -3% 0.25rem;
+  bottom: 0.25rem;
+  left: -4%;
+  width: 108%;
   height: 0.55rem;
-  border-top: 5px solid #8d67f3;
-  border-radius: 50%;
-  transform: rotate(-2deg) scaleX(0);
-  transform-origin: left;
+  transform: rotate(-3deg);
+  fill: none;
+  stroke: #8d67f3;
+  stroke-width: 6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.marker path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
 }
 
 .menu a:not(.subscribe):is(:hover, :focus-visible, [aria-current]) {
   color: var(--violet);
 }
 
-.menu a:not(.subscribe):is(:hover, :focus-visible, [aria-current])::after {
-  transform: rotate(-2deg) scaleX(1);
+.menu a:is(:hover, :focus-visible, [aria-current]) .marker path {
+  stroke-dashoffset: 0;
 }
 
 .subscribe {
@@ -123,7 +130,7 @@
   border-radius: 999px;
   background: linear-gradient(115deg, #7341e8, var(--violet));
   box-shadow: inset 0 1px 1px #ffffff45, 0 4px 12px #5428d626;
-  font-size: calc(0.68rem + 0.56vw);
+  font-size: var(--type-button);
   color: white;
   --hover-tint: #3a17b0;
 }
@@ -165,7 +172,25 @@
   transform: translateY(-3.5px) rotate(-45deg);
 }
 
-@media (width < 64rem) {
+@media (40rem <= width <= 68rem) and (orientation: portrait) {
+  .header {
+    --top: 2vw;
+    --py: 1.8vw;
+    --pl: 3vw;
+    --pr: 3vw;
+  }
+
+  .brand {
+    width: 25vw;
+  }
+
+  .toggle::before,
+  .toggle::after {
+    width: 3.6vw;
+  }
+}
+
+@media (width < 64rem), (width <= 68rem) and (orientation: portrait) {
   .nav > .subscribe {
     display: none;
   }
@@ -181,9 +206,7 @@
     width: 100%;
     justify-content: center;
   }
-}
 
-@media (width < 64rem) {
   .menu {
     position: absolute;
     inset: calc(100% + 0.5rem) 0 auto auto;
@@ -205,7 +228,7 @@
   }
 }
 
-@media (width >= 64rem) {
+@media (width > 68rem), (width >= 64rem) and (orientation: landscape) {
   .header {
     --top: clamp(1rem, 1.5vw, 1.75rem);
     --side: 4vw;
@@ -306,7 +329,15 @@
     transition-delay: 0s, 0s, 150ms;
   }
 
-  .brand, .subscribe, .subscribe svg, .menu a::after, .toggle::before, .toggle::after {
+  .marker path {
+    transition: stroke-dashoffset 180ms ease-out;
+  }
+
+  .menu a:is(:hover, :focus-visible, [aria-current]) .marker path {
+    transition-duration: 460ms;
+  }
+
+  .brand, .subscribe, .subscribe svg, .toggle::before, .toggle::after {
     transition: transform 230ms var(--ease);
   }
 

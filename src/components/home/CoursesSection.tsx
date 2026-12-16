@@ -138,11 +138,11 @@ export function CoursesSection() {
           <HandwrittenLabel>Nuestros cursos</HandwrittenLabel>
           <h2
             id="cursos-titulo"
-            className="mt-5 text-[clamp(1.75rem,7vw,2.5rem)] leading-[1.12] font-extrabold tracking-[-0.03em] text-balance text-[#1b1633] lg:text-[clamp(1.9rem,2.4vw,2.5rem)]"
+            className="mt-5 text-balance text-[#1b1633]"
           >
             Empieza con el idioma que te inspira
           </h2>
-          <p className="mt-5 max-w-[34ch] leading-relaxed text-[#514b63]">
+          <p className="mt-5 max-w-[34ch] type-lead text-[#514b63]">
             Elige entre cinco idiomas y encuentra el curso que va con tus metas.
           </p>
           <div className="mt-7 flex w-max max-w-full items-center gap-4">
@@ -215,13 +215,13 @@ export function CoursesSection() {
                   />
                 </div>
                 <span
-                  className={`relative -mt-3.5 ml-4 w-fit rounded-lg px-3 py-1 text-xs text-[#2a2144] ${course.tone}`}
+                  className={`relative -mt-3.5 ml-4 w-fit rounded-lg px-3 py-1 type-label text-[#2a2144] ${course.tone}`}
                   lang={course.native === "中文" ? "zh" : undefined}
                 >
                   {course.native}
                 </span>
-                <h3 className="mt-3 px-4 text-lg leading-snug font-bold text-[#1b1633]">{course.name}</h3>
-                <p className="mt-1.5 px-4 pb-5 text-sm leading-relaxed text-[#514b63]">{course.text}</p>
+                <h3 className="mt-3 px-4 type-card-title text-[#1b1633]">{course.name}</h3>
+                <p className="mt-1.5 px-4 pb-5 type-card text-[#514b63]">{course.text}</p>
               </Link>
             </motion.li>
           ))}

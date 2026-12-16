@@ -60,7 +60,7 @@ export function TestimonialsSection() {
         <div className="pt-[clamp(4.5rem,9vw,7.5rem)] pb-10 lg:col-start-2 lg:self-center lg:pb-20">
           <h2
             id="testimonios-titulo"
-            className="max-w-[16ch] text-[clamp(1.75rem,7vw,2.5rem)] leading-[1.12] font-extrabold tracking-[-0.03em] lg:text-[clamp(1.9rem,2.4vw,2.5rem)]"
+            className="max-w-[16ch]"
           >
             Lo que dicen nuestros estudiantes
           </h2>
@@ -78,7 +78,7 @@ export function TestimonialsSection() {
                       className={`size-13 shrink-0 rounded-full object-cover object-top ${item.tone}`}
                     />
                     <div>
-                      <p className="text-sm font-bold">{item.name}</p>
+                      <p className="type-card font-bold">{item.name}</p>
                       <p className="mt-1 flex gap-0.5 text-[#f5b323]" role="img" aria-label="5 de 5 estrellas">
                         {STARS.map((star) => (
                           <FaStar key={star} aria-hidden="true" size={13} />
@@ -86,7 +86,7 @@ export function TestimonialsSection() {
                       </p>
                     </div>
                   </figcaption>
-                  <blockquote className="mt-4 text-sm leading-relaxed text-[#514b63]">“{item.quote}”</blockquote>
+                  <blockquote className="mt-4 type-card text-[#514b63]">“{item.quote}”</blockquote>
                 </figure>
               </motion.li>
             ))}

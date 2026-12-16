@@ -8,13 +8,15 @@ La guía visual está en [design.md](./design.md). Los requerimientos están en 
 
 ## Cómo funciona
 
-La página de inicio, `/`, arma tres bloques:
+La página de inicio, `/`, arma cinco bloques:
 
-1. **Hero.** Dos diapositivas. La primera usa la foto de una estudiante y el mensaje «Aprende un idioma, abre tus sueños». La segunda anuncia que los nuevos cursos abren el 11 de enero. La imagen ya incluye el megáfono, el calendario y los iconos de inglés, chino, alemán y francés. En teléfono vertical usa las imágenes `sm`, con el texto encima del marco 390×844. En horizontal, y en tableta vertical desde 48 rem, usa las `L`, la misma composición de la web a escala. Desde 64 rem la tableta usa las `md` a todo el ancho, sin recorte, y el texto crece con la misma proporción de la web. Desde 90 rem entra la imagen XL y los controles siguen dentro de la ventana. Ambas llevan el botón «Ver cursos» a `/cursos`. Se cambian con las flechas, los indicadores, las teclas izquierda y derecha, o deslizando el dedo de lado. En el teléfono la página sigue bajando si el dedo va en vertical. También avanzan solas cada 7 segundos, y se detienen al pasar el cursor o al enfocar un control.
+1. **Hero.** Dos slides con fondos CSS, recortes transparentes optimizados por Next Image y banderas SVG. Distribuci?n independiente para escritorio, tablet vertical y m?vil. Flechas, indicadores, teclado, gestos y avance cada siete segundos. Se pausa con foco o cursor y respeta movimiento reducido.
 2. **Cursos.** Cinco idiomas: inglés, alemán, francés, italiano y chino mandarín. Cada tarjeta lleva a `/cursos`. Si no caben, la fila se recorre con el dedo, arrastrando el cursor o con las flechas. La barra de scroll no se ve. Si las cinco caben, las flechas no aparecen.
 3. **Testimonios.** Banda violeta con la foto de una estudiante y tres tarjetas de muestra. Esos nombres, citas y estrellas no son opiniones reales; hay que sustituirlos antes de publicar.
+4. **Impulsa tu futuro.** Texto «Aprende. Practica. Impulsa tu futuro.», botón «Ver cursos», el retrato del estudiante, tres datos flotantes y un bloque de cuatro ayudas: videos, chat, tareas y clases en vivo. En teléfono el retrato va debajo del texto y las tarjetas se montan sobre la foto. Desde 64 rem el texto, la foto y las tarjetas van en tres columnas.
+5. **Siguiente curso.** ?Invierte en ti? se construye con HTML y CSS, con textos editables, nota adhesiva, chincheta, ondas y tres beneficios visibles tambi?n en m?vil. Solo la fotograf?a del escritorio es un recurso rasterizado. Distribuci?n de tres columnas desde 60 rem.
 
-La barra superior queda fija. Tiene el logo, que vuelve al inicio, el menú y el botón «Suscríbete». El menú usa Poppins 500 en `clamp(0.875rem, 1.05vw, 1rem)`.
+La barra superior queda fija. Tiene el logo, que vuelve al inicio, el menú y el botón «Suscríbete». El menú usa Plus Jakarta Sans 500 en `clamp(0.875rem, 1.05vw, 1rem)`.
 
 | Ruta | Estado |
 |------|--------|
@@ -62,15 +64,15 @@ sitio-web/
 │       ├── home/           # fotos de las diapositivas del hero
 │       ├── courses/        # una imagen por idioma
 │       └── testimonials/   # foto grande y retratos
-├── assets-source/          # originales de los testimonios, antes de recortar
+├── assets-source/          # originales de testimonios y del retrato de «Impulsa tu futuro»
 └── scripts/                # preparación de imágenes
 ```
 
-El layout carga Poppins en pesos 500, 700 y 800, y Caveat en 700. Kalam 700 lo carga cada marca manuscrita.
+El layout carga Plus Jakarta Sans variable con display swap y --font-jakarta, integrada como font-sans. Caveat y Kalam conservan sus usos manuscritos.
 
 `HomeHero`, `CoursesSection`, `TestimonialsSection`, `Navbar` y `FluidButtons` son componentes de cliente porque usan animación o estado. `FluidButtons` no pinta nada: coloca el punto de entrada del cursor para el hover fluido de `.btn-soft`. Las páginas vacías son componentes de servidor.
 
-Las imágenes del sitio se sirven desde `public/`. Los originales de testimonios están en `assets-source/testimonials/`. Las diapositivas XL están en `public/images/home/hero_1_XL.png` y `public/images/home/hero_2_XL.jpg`. Los iconos de idioma forman parte de la segunda imagen.
+Las imágenes del sitio se sirven desde `public/`. Los originales de testimonios están en `assets-source/testimonials/`. El retrato de «Impulsa tu futuro» está en `assets-source/home/future_portrait.png` y se sirve como `public/images/home/future_portrait.webp`. Las diapositivas XL están en `public/images/home/hero_1_XL.png` y `public/images/home/hero_2_XL.jpg`. Los iconos de idioma forman parte de la segunda imagen.
 
 ## Desarrollo
 
@@ -102,3 +104,16 @@ Estos archivos describen solo `sitio-web`. Antes de cada commit de esta carpeta 
 | `task.md` | Actividades completadas y pendientes |
 | `design.md` | Paleta, letras, tamaños y guía de diseño |
 | `history.md` | Qué se hizo y qué se validó en cada commit |
+
+
+## Actualizaci?n del 15 de diciembre de 2026
+
+- Sistema tipogr?fico Plus Jakarta Sans variable con display swap, --font-jakarta y font-sans. Tokens --type-hero, --type-section, --type-subtitle, --type-card-title, --type-lead, --type-card, --type-button, --type-nav, --type-label y --type-footer. Interlineado de lectura 1.55.
+- Hero reconstruido por capas. hero.css define fondos, recortes y responsive. HeroArtwork genera banderas SVG con brillo y volumen CSS. Entradas escalonadas, flotaci?n del meg?fono y banderas animadas.
+- MarkerUnderline comparte el ray?n SVG entre el hero y el navbar. Enlaces de navegaci?n m?s grandes y Bold, con subrayado para hover, foco y p?gina activa.
+- FutureSection adaptada a las referencias web y m?vil, aprovechando 90 % del ancho. Retrato original optimizado, tres tarjetas y cuatro beneficios. Espaciado vertical de 48 a 80 px en el bloque Aprende. Practica. Correcci?n de las claves React en ambas listas.
+- NextCourseSection reconstruida con invite.css. Foto course-desk.png independiente, textos editables, nota y chincheta CSS, ondas y tres beneficios tambi?n en m?vil.
+- Conservadas las tipograf?as Caveat y Kalam y las rutas existentes. Las p?ginas internas siguen pendientes de contenido definitivo.
+- Validaci?n visual con Chromium en escritorio, tablet y m?vil, incluidos 360?800, 390?844, 430?932, 768?1024, 1024?1365/1366, 1366?1024, 1440?900 y 1920?1024/1080, adem?s de tama?os extremos.
+- Verificados gestos t?ctiles, flechas, indicadores, teclado, autoplay, men? m?vil y movimiento reducido. Comprobado en desarrollo que FutureSection ya no emite la advertencia de claves.
+- Compilaci?n de producci?n, TypeScript y ESLint correctos.

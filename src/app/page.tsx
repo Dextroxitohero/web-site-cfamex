@@ -1,5 +1,7 @@
 import { CoursesSection } from "@/components/home/CoursesSection";
+import { FutureSection } from "@/components/home/FutureSection";
 import { HomeHero } from "@/components/home/HomeHero";
+import { NextCourseSection } from "@/components/home/NextCourseSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 
 export default function HomePage() {
@@ -8,6 +10,8 @@ export default function HomePage() {
       <HomeHero />
       <CoursesSection />
       <TestimonialsSection />
+      <FutureSection />
+      <NextCourseSection />
     </main>
   );
 }

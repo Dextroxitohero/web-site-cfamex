@@ -1,5 +1,6 @@
 "use client";
 
+import { MarkerUnderline } from "@/components/ui/MarkerUnderline";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -46,7 +47,7 @@ export function Navbar() {
         toggle.current?.focus();
       }
     };
-    const desktop = window.matchMedia("(min-width: 64rem)");
+    const desktop = window.matchMedia("(width > 68rem), (min-width: 64rem) and (orientation: landscape)");
     desktop.addEventListener("change", close);
     document.addEventListener("pointerdown", onOutside);
     document.addEventListener("focusin", onOutside);
@@ -91,6 +92,7 @@ export function Navbar() {
                 onClick={() => setOpen(false)}
               >
                 {label}
+                <MarkerUnderline className={styles.marker} />
               </Link>
             </li>
           ))}

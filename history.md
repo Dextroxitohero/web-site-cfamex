@@ -40,6 +40,36 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 - `npm run lint`, `npm run typecheck` y `next build` pasan.
 - Pendiente de revisión en el navegador.
 
+## 2026-12-15 — Sección Impulsa tu futuro
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- Entre los testimonios y el banner se agregó «Aprende. Practica. Impulsa tu futuro.» con el retrato, tres datos, el botón a `/cursos` y cuatro ayudas.
+- El retrato se guardó como `future_portrait.webp` sin el fondo negro.
+
+### Qué se validó
+
+- En 1440 px la sección queda entre testimonios y el banner: texto, retrato y tres datos en tres columnas; abajo, cuatro ayudas en una fila.
+- En 390 px el texto va arriba, el retrato al centro y las tarjetas se montan sobre la foto; las cuatro ayudas van en 2×2. El botón lleva a `/cursos`.
+- El fondo baja de azul a blanco, con manchas detrás del retrato. El título de las ayudas y la onda van juntos, y entre cada ayuda hay una sola línea.
+- Las cuatro ayudas usan iconos de trazo propios, sobre cuadros con degradado azul, como en la referencia.
+
+## 2026-12-15 — Banner Invierte en ti
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- Después de los testimonios se agregó el banner con las fotos de móvil y web. El título, el párrafo, «Ver todos los cursos» y los tres datos van encima del hueco de la imagen.
+
+### Qué se validó
+
+- En 1440 px se ve `invite_web.jpg`: el texto al centro, la frase a la izquierda y la foto a la derecha.
+- En 390 px se ve `invite_sm.jpg`: el texto queda entre la frase y la foto, sin taparlas. El botón lleva a `/cursos`. Los tres datos no se muestran en teléfono vertical.
+- En escritorio los tres datos van en dos líneas iguales para que iconos y textos coincidan.
+
 ## 2026-12-15 — Limpieza de imágenes y de la cursiva
 
 **Commit:** 611bb0c
@@ -517,3 +547,16 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 - Zoom del 40 % únicamente sobre las imágenes de cursos, con transición suave y respeto por movimiento reducido.
 - Validación: lint, TypeScript y build correctos; navegación, foco, distribución móvil y animaciones revisados en navegador durante la implementación.
 
+
+
+## Actualizaci?n del 15 de diciembre de 2026
+
+- Sistema tipogr?fico Plus Jakarta Sans variable con display swap, --font-jakarta y font-sans. Tokens --type-hero, --type-section, --type-subtitle, --type-card-title, --type-lead, --type-card, --type-button, --type-nav, --type-label y --type-footer. Interlineado de lectura 1.55.
+- Hero reconstruido por capas. hero.css define fondos, recortes y responsive. HeroArtwork genera banderas SVG con brillo y volumen CSS. Entradas escalonadas, flotaci?n del meg?fono y banderas animadas.
+- MarkerUnderline comparte el ray?n SVG entre el hero y el navbar. Enlaces de navegaci?n m?s grandes y Bold, con subrayado para hover, foco y p?gina activa.
+- FutureSection adaptada a las referencias web y m?vil, aprovechando 90 % del ancho. Retrato original optimizado, tres tarjetas y cuatro beneficios. Espaciado vertical de 48 a 80 px en el bloque Aprende. Practica. Correcci?n de las claves React en ambas listas.
+- NextCourseSection reconstruida con invite.css. Foto course-desk.png independiente, textos editables, nota y chincheta CSS, ondas y tres beneficios tambi?n en m?vil.
+- Conservadas las tipograf?as Caveat y Kalam y las rutas existentes. Las p?ginas internas siguen pendientes de contenido definitivo.
+- Validaci?n visual con Chromium en escritorio, tablet y m?vil, incluidos 360?800, 390?844, 430?932, 768?1024, 1024?1365/1366, 1366?1024, 1440?900 y 1920?1024/1080, adem?s de tama?os extremos.
+- Verificados gestos t?ctiles, flechas, indicadores, teclado, autoplay, men? m?vil y movimiento reducido. Comprobado en desarrollo que FutureSection ya no emite la advertencia de claves.
+- Compilaci?n de producci?n, TypeScript y ESLint correctos.
