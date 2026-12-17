@@ -64,7 +64,7 @@ export function Navbar() {
 
   return (
     <header className={styles.header} data-scrolled={scrolled}>
-      <nav ref={nav} className={styles.nav} aria-label="Principal">
+      <nav ref={nav} className={styles.nav} aria-label="Principal" data-photo={pathname === "/cursos"}>
         <Link href="/" className={styles.brand} aria-label="CFA MEX, inicio" onClick={() => setOpen(false)}>
           <Image
             src="/brand/logo-cfa.png"

@@ -63,6 +63,10 @@
   box-shadow: 0 6px 24px rgb(65 30 110 / 8%);
 }
 
+.header .nav[data-photo="true"]::before {
+  background: rgb(255 255 255 / 78%);
+}
+
 .nav :focus-visible {
   outline: 3px solid var(--violet);
   outline-offset: 3px;

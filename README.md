@@ -20,9 +20,9 @@ La barra superior queda fija. Tiene el logo, que vuelve al inicio, el menú y el
 
 | Ruta | Estado |
 |------|--------|
-| `/` | Inicio con hero, cursos y testimonios |
-| `/cursos` | Página vacía, solo el título |
-| `/quienes-somos` | Página vacía, solo el título |
+| `/` | Inicio con hero, cursos, testimonios, «Impulsa tu futuro» y el banner |
+| `/cursos` | Carrusel de cinco idiomas, con foto de ciudad, tarjetas y un diálogo para pedir información |
+| `/quienes-somos` | Sección institucional |
 | `/convenios` | Página vacía, solo el título |
 | `/contacto` | Página vacía, solo el título |
 
@@ -62,7 +62,7 @@ sitio-web/
 │   ├── brand/logo-cfa.png
 │   └── images/
 │       ├── home/           # fotos de las diapositivas del hero
-│       ├── courses/        # una imagen por idioma
+│       ├── courses/        # fotos de ciudad, tarjetas y las imágenes del inicio
 │       └── testimonials/   # foto grande y retratos
 ├── assets-source/          # originales de testimonios y del retrato de «Impulsa tu futuro»
 └── scripts/                # preparación de imágenes
@@ -71,6 +71,8 @@ sitio-web/
 El layout carga Plus Jakarta Sans variable con display swap y --font-jakarta, integrada como font-sans. Caveat y Kalam conservan sus usos manuscritos.
 
 `HomeHero`, `CoursesSection`, `TestimonialsSection`, `Navbar` y `FluidButtons` son componentes de cliente porque usan animación o estado. `FluidButtons` no pinta nada: coloca el punto de entrada del cursor para el hover fluido de `.btn-soft`. Las páginas vacías son componentes de servidor.
+
+`/cursos` muestra un carrusel a pantalla completa. Cada idioma trae una foto de ciudad, una tarjeta y un diálogo con una frase de ejemplo. «Pedir información» abre el correo a `controlescolar@cfamex.com`. En `/cursos` la barra se ve más blanca para leerse sobre la foto. Los créditos de las fotos están en [src/app/cursos/fotografias.md](./src/app/cursos/fotografias.md).
 
 Las imágenes del sitio se sirven desde `public/`. Los originales de testimonios están en `assets-source/testimonials/`. El retrato de «Impulsa tu futuro» está en `assets-source/home/future_portrait.png` y se sirve como `public/images/home/future_portrait.webp`. Las diapositivas XL están en `public/images/home/hero_1_XL.png` y `public/images/home/hero_2_XL.jpg`. Los iconos de idioma forman parte de la segunda imagen.
 

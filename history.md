@@ -6,6 +6,21 @@ Cada commit de esta carpeta agrega una entrada con lo que se hizo y lo que se va
 
 Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.md` y este archivo, y se actualizan si el cambio los afecta.
 
+## 2026-12-16 — Carrusel de cursos
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- `/cursos` dejó de estar vacía. Muestra los cinco idiomas con foto de ciudad, tarjetas y un diálogo para pedir información por correo.
+- En esa ruta la barra se aclara para leerse sobre la fotografía.
+- Se quitaron la ciudad y el país, que no se mostraban, y el scroll de las tarjetas, que la fila ya no usa.
+
+### Qué se validó
+
+- `npm run typecheck`, `npm run lint` y `npm run build` pasan.
+- En `/cursos` el carrusel pasa de inglés a francés, el diálogo abre «Pedir información» hacia `controlescolar@cfamex.com` y las fotos cargan.
+
 ## Cómo anotar un commit
 
 ```md
