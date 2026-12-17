@@ -8,7 +8,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-16 — Carrusel de cursos
 
-**Commit:** pendiente
+**Commit:** 08c727b
 
 ### Qué se hizo
 
