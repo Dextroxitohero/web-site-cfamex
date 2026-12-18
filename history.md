@@ -8,7 +8,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-17 — Cursos, contacto y barra de vidrio
 
-**Commit:** pendiente
+**Commit:** 9cf308f
 
 ### Qué se hizo
 
@@ -25,7 +25,7 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-16 — Carga diferida de las fotos de cursos
 
-**Commit:** pendiente
+**Commit:** 9cf308f
 
 ### Qué se hizo
 
