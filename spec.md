@@ -18,7 +18,7 @@ Estos requerimientos cubren solo la carpeta `sitio-web`. No aplican a `client/`,
 |----|----------------|--------|
 | F1 | El inicio muestra una barra con logo, menú y botón de suscripción. | Cumplido |
 | F2 | El menú lleva a Cursos, Quiénes somos, Convenios y Contacto. | Cumplido |
-| F3 | Esas cuatro rutas responden y no dan error 404. | Cumplido. `/cursos` y `/quienes-somos` ya tienen contenido; Convenios y Contacto siguen vacíos |
+| F3 | Esas cuatro rutas responden y no dan error 404. | Cumplido. Convenios sigue vacío; Cursos, Quiénes somos y Contacto ya tienen contenido |
 | F4 | El logo lleva al inicio. | Cumplido |
 | F5 | «Suscríbete» prepara un correo a `controlescolar@cfamex.com` y no envía nada por su cuenta. | Cumplido |
 | F6 | El hero presenta los cursos de idiomas y un acceso a `/cursos`. | Cumplido |
@@ -28,7 +28,8 @@ Estos requerimientos cubren solo la carpeta `sitio-web`. No aplican a `client/`,
 | F8 | La sección de testimonios usa las fotos entregadas y el estilo de la referencia violeta. | Cumplido, con contenido de muestra |
 | F19 | Invierte en ti usa HTML y CSS, foto independiente y beneficios visibles en m?vil. | Cumplido |
 | F20 | Entre los testimonios y el banner «Invierte en ti», el inicio muestra «Aprende. Practica. Impulsa tu futuro.» con acceso a `/cursos`, el retrato, tres datos y cuatro ayudas. | Cumplido |
-| F21 | `/cursos` presenta los cinco idiomas en un carrusel, con foto, tarjeta y un correo para pedir información. | Cumplido |
+| F21 | `/cursos` presenta los cinco idiomas en un carrusel, con foto, tarjeta y un correo para pedir información, y después el equipo docente, la plataforma y las inscripciones. | Cumplido |
+| F22 | `/contacto` muestra canales de contacto y los métodos de pago de inscripciones y colegiaturas. | Cumplido |
 | F9 | Las páginas internas tendrán su propio contenido. | Pendiente |
 | F10 | Los testimonios publicados serán reales. | Pendiente |
 | F11 | La suscripción tendrá un destino definitivo cuando exista el flujo real. | Pendiente |

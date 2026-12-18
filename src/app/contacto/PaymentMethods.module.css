@@ -1,0 +1,113 @@
+.section {
+  padding: clamp(3.5rem, 7vw, 7rem) 5% clamp(4rem, 7vw, 7rem);
+  color: #1b1633;
+  background: #fdf9ff;
+}
+.header { max-width: 48rem; margin-inline: auto; text-align: center; }
+.header h2 { margin: .65em 0 .85em; font-size: clamp(2rem, 4.15vw, 4rem); line-height: 1.1; }
+.header h2 :global(.hero-dreams) { font-size: 1.2em; white-space: nowrap; }
+.header h2 :global(.hero-marker) { stroke: #f3a7d3; bottom: -.2em; }
+.header p { color: #514b63; font-size: var(--type-lead); }
+.content { max-width: 86rem; margin: clamp(2rem, 4.5vw, 4rem) auto 0; }
+.switcher {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  width: min(100%, 29rem);
+  margin: 0 auto clamp(1.5rem, 3vw, 2.75rem);
+  padding: .4rem;
+  border-radius: 999px;
+  background: #eae2fc;
+  gap: .3rem;
+}
+.switcher button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  min-height: 3rem;
+  padding: .6em .9em;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #5428d6;
+  cursor: pointer;
+  transition: background-color .2s, color .2s;
+}
+.switcher button[aria-pressed="true"] { background: linear-gradient(130deg,#7b4ef2,#5428d6); color: #fff; box-shadow: 0 4px 10px #5428d633; }
+.switcher button:focus-visible, .copyButton:focus-visible, .stores + a:focus-visible { outline-color: #5428d6; }
+.cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(.85rem, 2vw, 1.6rem); }
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 1.45rem;
+  padding: clamp(1.2rem, 2.4vw, 2.25rem);
+  border: 1px solid #e6def0;
+  box-shadow: 0 9px 26px #54418c0b;
+  background: white;
+}
+.cardHeading { display: flex; align-items: center; gap: .85rem; margin-bottom: 1.5rem; }
+.icon { display: grid; flex-shrink: 0; place-items: center; width: clamp(2.5rem, 3.5vw, 3.6rem); aspect-ratio: 1; border-radius: .9rem; background: #efe7ff; color: #5428d6; font-size: clamp(1.3rem, 2vw, 1.8rem); }
+.card h3 { font-size: clamp(1.05rem, 1.45vw, 1.35rem); font-weight: 800; line-height: 1.18; }
+.cardDescription, .accountLabel { font-size: .82rem; color: #514b63; font-weight: 600; }
+.cardDescription { margin-bottom: .75rem; }
+.bankName { display: block; font-size: clamp(1.15rem, 1.6vw, 1.45rem); font-weight: 800; letter-spacing: -.035em; color: #06518b; margin-bottom: .35rem; }
+.bankName[data-bank="Santander"] { color: #d61028; font-size: 1.05rem; }
+.accountList { display: grid; gap: .65rem; }
+.account { min-width: 0; }
+.numberRow { display: flex; align-items: center; justify-content: space-between; gap: .3rem; background: #f6f4fb; border: 1px solid #eee9f5; border-radius: .7rem; padding-left: .65rem; min-height: 2.75rem; margin-top: .25rem; }
+.number { min-width: 0; font-size: clamp(.82rem, 1.1vw, 1rem); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.025em; color: #24213d; user-select: all; overflow-wrap: anywhere; }
+.copyButton { display: grid; flex-shrink: 0; place-items: center; width: 2.65rem; height: 2.65rem; color: #5428d6; border-radius: .65rem; cursor: pointer; }
+.copyButton:hover { background: #e6dbfc; }
+.copyButton svg { width: 1.05rem; height: 1.05rem; }
+.oxxo { width: 4.4rem; height: auto; margin: -.35rem 0 .85rem; }
+.paypal { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; gap: 1.5rem; background: linear-gradient(110deg,#fff,#f3f0ff); }
+.paypalBrand { display: flex; align-items: center; gap: 1.1rem; }
+.paypalBrand img { width: clamp(4.5rem, 7vw, 6.5rem); height: auto; }
+.paypalBrand p { color: #514b63; font-size: var(--type-card); margin-top: .35rem; }
+.paypal :global(.hero-cta) { font-size: var(--type-button); white-space: nowrap; }
+.feedback { color: #5428d6; min-height: 1.65rem; font-size: .85rem; text-align: center; margin-top: .5rem; }
+.installments {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: stretch;
+  margin-top: 1rem;
+  padding: clamp(1.5rem, 3.5vw, 3.5rem);
+  border-radius: 1.75rem;
+  background: radial-gradient(ellipse at 85% 0%,#c7e4ff,transparent 65%), linear-gradient(130deg,#eee7ff,#e4f0ff);
+}
+.installmentCopy { align-self: center; }
+.installmentIcon, .storeIcon { display: grid; place-items: center; width: 3.35rem; aspect-ratio: 1; background: #fff; border-radius: 1rem; color: #0954fa; font-size: 1.7rem; margin-bottom: .65rem; }
+.installmentCopy h3 { font-size: clamp(1.7rem, 3.25vw, 3rem); font-weight: 800; line-height: 1.12; text-wrap: balance; }
+.installmentCopy h3 span { color: #5428d6; }
+.installmentCopy p, .storePanel p { color: #514b63; font-size: var(--type-card); margin: .85rem 0 1.2rem; line-height: 1.55; }
+.providers { display: flex; align-items: center; flex-wrap: wrap; gap: .9rem; }
+.openpay { position: relative; color: #07538d; font-weight: 800; font-size: clamp(1.35rem, 2vw, 2rem); letter-spacing: -.04em; line-height: .9; padding-bottom: .4rem; }
+.openpay > span { color: #13aeb7; }
+.openpay small { position: absolute; right: 0; bottom: -.2rem; font-size: .5rem; letter-spacing: normal; }
+.clip { color: white; padding: .35rem .55rem; font-weight: 800; background: #fa610f; border-radius: .4rem; font-size: 1.2rem; }
+.providers img { width: 3.5rem; height: auto; }
+.storePanel { background: #ffffffc9; border: 1px solid white; border-radius: 1.25rem; padding: clamp(1rem, 2vw, 1.9rem); }
+.storeIcon { background: #e5efff; width: 2.65rem; font-size: 1.4rem; }
+.storePanel h3 { font-size: clamp(1.2rem, 1.75vw, 1.65rem); line-height: 1.2; }
+.stores { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; margin-bottom: 1.15rem; }
+.pharmacy { color: #1b3077; display: grid; font-size: .77rem; font-weight: 700; line-height: 1.1; }
+.pharmacy strong { font-style: italic; font-size: 1.4rem; border-left: 4px solid #d71932; padding-left: .35rem; }
+.walmart { color: #0071ce; font-size: 1.35rem; font-weight: 800; letter-spacing: -.04em; }
+.walmart b { color: #f5b323; }
+.storePanel a { display: inline-flex; gap: .4em; align-items: center; color: #5428d6; font-size: .88rem; font-weight: 700; text-underline-offset: 3px; }
+.storePanel a:hover { text-decoration: underline; }
+@media (width <= 64rem) { .cards { grid-template-columns: repeat(2,minmax(0,1fr)); } .paypal { grid-column: auto; flex-direction: column; align-items: flex-start; justify-content: center; } }
+@media (width <= 42rem) {
+  .cards, .installments { grid-template-columns: 1fr; }
+  .card { padding: 1.2rem; }
+  .cardHeading { margin-bottom: 1rem; }
+  .number { font-size: .95rem; }
+  .paypal { align-items: stretch; }
+  .paypal :global(.hero-cta) { justify-content: center; }
+  .installments { padding: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header, .header > *, .installments, .cards { opacity: 1 !important; transform: none !important; }
+  .switcher button { transition: none; }
+}

@@ -1,0 +1,129 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  color: #0b1640;
+  background: radial-gradient(ellipse at 74% 56%, #d6eaff 0, transparent 54%), linear-gradient(125deg,#edf7ff,#e9f2ff 58%,#d9e7fa);
+}
+.hero::before, .hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  z-index: -1;
+}
+.hero::before { width: 40%; aspect-ratio: 1; top: -26%; left: -25%; background: linear-gradient(145deg,#c4eaff,#6bb7ff); }
+.hero::after { width: 38%; aspect-ratio: 1; bottom: -28%; right: -22%; background: linear-gradient(145deg,#b8d9ff,#8aaffa); }
+.layout {
+  width: min(90%, 96rem);
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  align-items: center;
+  gap: 3%;
+  min-height: min(100svh, 58rem);
+  padding: clamp(8rem, 12vw, 11rem) 0 clamp(5.5rem, 8vw, 8rem);
+}
+.copy { position: relative; z-index: 1; }
+.copy h1 {
+  max-width: 100%;
+  font-size: clamp(3rem, 5.15vw, 5.8rem);
+  line-height: 1.06;
+  margin: .55em 0 .6em;
+  text-shadow: 0 .035em .055em #1565c01a, 0 .08em .2em #0954fa1c;
+}
+.titleLine { display: inline-block; white-space: nowrap; }
+.copy h1 :global(.hero-dreams) { display: inline-block; width: fit-content; font-size: 1.15em; letter-spacing: normal; color: #0954fa; }
+.copy h1 :global(.hero-marker) { stroke: #0caafa; height: .27em; bottom: -.25em; }
+.lead { font-size: clamp(1rem, 1.55vw, 1.4rem); color: #455b78; max-width: 35ch; line-height: 1.55; }
+.contact { margin-top: 1.65rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; }
+.contact :global(.hero-cta) { font-size: clamp(1rem, 1.45vw, 1.35rem); }
+.ctaIcon { font-size: 1.25em; }
+.visual { position: relative; min-width: 0; }
+.art { position: relative; isolation: isolate; aspect-ratio: 1.05; }
+.circle {
+  position: absolute;
+  inset: 13% 14% 6% 15%;
+  border-radius: 50%;
+  overflow: hidden;
+  clip-path: ellipse(50% 50%);
+  background: radial-gradient(circle at 36% 20%, #f3fbff 0%, #cce9ff 38%, #83baff 78%, #639dec 100%);
+  box-shadow: inset 0 0 0 2px #ffffff80;
+}
+.orbit, .orbitInner { position: absolute; border: 1.5px dashed #729bd4; border-radius: 50%; transform: rotate(-15deg); }
+.orbit { inset: 4% 1% 0% 3%; }
+.orbitInner { inset: 13% 10% 10%; border-color: #a1c4ed; }
+.portrait {
+  position: absolute;
+  inset: -7% 6% 2% 7%;
+  clip-path: shape(from 0 0, line to 100% 0, line to 100% 75%, line to 86% 75%, curve to 50% 96% with 79% 89% / 65% 96%, curve to 14% 75% with 35% 96% / 21% 89%, line to 0 75%, close);
+}
+.portrait img { object-fit: contain; object-position: center bottom; }
+.spark { position: absolute; color: #0954fa; font-size: clamp(2rem, 4vw, 4rem); top: 1%; right: 15%; transform: rotate(16deg); }
+.dot { position: absolute; bottom: 12%; left: 10%; width: clamp(.7rem, 1.2vw, 1.2rem); aspect-ratio: 1; border-radius: 50%; background: #f6d56b; }
+.channels { position: absolute; inset: 0; pointer-events: none; }
+.channels li { position: absolute; width: max-content; max-width: 48%; pointer-events: auto; }
+.channels li[data-channel="facebook"] { top: 17%; left: 0; --channel-color: #1877f2; --channel-bg: #e7f0ff; }
+.channels li[data-channel="instagram"] { top: 30%; right: 0; --channel-color: #d64388; --channel-bg: #ffe7f4; }
+.channels li[data-channel="whatsapp"] { bottom: 13%; left: -1%; --channel-color: #148a53; --channel-bg: #dff8e9; }
+.channels li[data-channel="email"] { bottom: 3%; right: 0; --channel-color: #1565c0; --channel-bg: #e4efff; }
+.channel { display: flex; align-items: center; gap: .7rem; padding: .7rem .85rem; border-radius: 1.1rem; background: #ffffffed; border: 1px solid white; box-shadow: 0 12px 30px #4931731e; transition: transform .2s, box-shadow .2s; }
+.channel:hover { transform: translateY(-4px); box-shadow: 0 16px 34px #49317333; }
+.channel:focus-visible { outline-color: #5428d6; }
+.channelIcon { display: grid; place-items: center; width: clamp(2.35rem, 3.2vw, 3.3rem); aspect-ratio: 1; flex-shrink: 0; border-radius: .8rem; background: var(--channel-bg); color: var(--channel-color); font-size: clamp(1.2rem, 1.8vw, 1.7rem); }
+.channelText { display: grid; gap: .2rem; white-space: nowrap; }
+.channelText strong { font-size: clamp(.86rem, 1.1vw, 1.05rem); font-weight: 800; }
+.channelText small { color: #514b63; font-size: clamp(.68rem, .85vw, .82rem); font-weight: 500; }
+.channelArrow { color: var(--channel-color); width: .95rem; height: .95rem; flex-shrink: 0; }
+.wave { position: absolute; bottom: -1px; width: 100%; height: clamp(2rem, 6vw, 6rem); pointer-events: none; }
+@media (width <= 56rem) {
+  .layout { grid-template-columns: 1fr; width: min(88%, 42rem); gap: 1.75rem; padding-top: 7rem; min-height: auto; }
+  .copy h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); }
+  .art { aspect-ratio: 1.15; }
+  .portrait { inset: -4% 5% 1%; }
+  .channels { position: relative; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; margin-top: -.3rem; }
+  .channels li { position: static; width: 100%; max-width: none; }
+  .channel { gap: .5rem; padding: .65rem; height: 100%; }
+  .channelText { min-width: 0; white-space: normal; }
+  .channelArrow { margin-left: auto; width: .8rem; }
+}
+@media (width <= 25rem) {
+  .layout { width: 92%; }
+  .channel { padding: .55rem; gap: .4rem; border-radius: .8rem; }
+  .channelIcon { width: 2rem; font-size: 1rem; }
+  .channelText strong { font-size: .78rem; }
+  .channelText small { font-size: .65rem; }
+  .copy h1 { font-size: clamp(2.05rem, 9vw, 2.5rem); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spark { animation: contactSpark 4s ease-in-out infinite alternate; }
+  .dot { animation: contactDot 4.5s ease-in-out infinite alternate; }
+}
+@media (width > 56rem) and (prefers-reduced-motion: no-preference) {
+  .channels li[data-channel] {
+    --arc-radius: clamp(9rem, 17vw, 22rem);
+    translate:
+      calc(var(--arc-radius) * (cos(var(--arc-start) + var(--contact-arc-angle)) - cos(var(--arc-start))))
+      calc(var(--arc-radius) * (sin(var(--arc-start) + var(--contact-arc-angle)) - sin(var(--arc-start))));
+    animation: contactArc 4.8s ease-in-out infinite alternate;
+  }
+  .channels li[data-channel="facebook"] { --arc-start: 225deg; }
+  .channels li[data-channel="instagram"] { --arc-start: 330deg; animation-delay: -.6s; }
+  .channels li[data-channel="whatsapp"] { --arc-start: 145deg; animation-delay: -1.2s; }
+  .channels li[data-channel="email"] { --arc-start: 45deg; animation-delay: -1.8s; }
+  .channels:hover li, .channels:focus-within li { animation-play-state: paused; }
+}
+@property --contact-arc-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes contactArc {
+  from { --contact-arc-angle: 0deg; }
+  to { --contact-arc-angle: 8deg; }
+}
+@keyframes contactSpark { to { transform: translateY(-8px) rotate(-10deg); } }
+@keyframes contactDot { to { translate: 0 -8px; } }
+@media (prefers-reduced-motion: reduce) {
+  .copy > *, .portrait, .channels li { opacity: 1 !important; transform: none !important; }
+  .channel { transition: none; }
+}

@@ -41,11 +41,18 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  border: 1px solid rgb(255 255 255 / 55%);
+  border: 1px solid rgb(255 255 255 / 42%);
+  border-top-color: rgb(255 255 255 / 88%);
   border-radius: 2.5rem;
-  background: rgb(255 255 255 / 28%);
-  backdrop-filter: blur(16px) saturate(140%);
-  box-shadow: 0 8px 32px rgb(65 30 110 / 6%);
+  background:
+    linear-gradient(115deg, transparent 12%, #ffffff30 24%, transparent 34% 68%, #ffffff24 78%, transparent 88%),
+    linear-gradient(180deg, #ffffff38, #ffffff0a 48%, #ffffff1c);
+  backdrop-filter: blur(9px) saturate(145%) brightness(1.08);
+  box-shadow:
+    inset 0 2px 3px #ffffff55,
+    inset 0 -2px 4px #ffffff40,
+    inset 0 -1px 1px #36265722,
+    0 6px 20px #241c3a1c;
 }
 
 .header[data-scrolled="true"] .nav {
@@ -59,12 +66,24 @@
     calc(var(--py) * 0.4);
   border-color: transparent transparent rgb(84 40 214 / 10%);
   border-radius: 0;
-  background: rgb(255 255 255 / 50%);
+  background-color: rgb(255 255 255 / 45%);
   box-shadow: 0 6px 24px rgb(65 30 110 / 8%);
 }
 
-.header .nav[data-photo="true"]::before {
-  background: rgb(255 255 255 / 78%);
+.header[data-scrolled="false"] .nav[data-photo="true"]::before {
+  background-color: rgb(255 255 255 / 12%);
+  backdrop-filter: blur(9px) saturate(135%) contrast(72%) brightness(1.28);
+}
+
+.header[data-scrolled="false"] .nav[data-photo="true"] {
+  --violet: #4019b3;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .header .nav::before,
+  .header[data-scrolled="false"] .nav[data-photo="true"]::before {
+    background-color: rgb(255 255 255 / 84%);
+  }
 }
 
 .nav :focus-visible {

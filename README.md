@@ -21,10 +21,10 @@ La barra superior queda fija. Tiene el logo, que vuelve al inicio, el menú y el
 | Ruta | Estado |
 |------|--------|
 | `/` | Inicio con hero, cursos, testimonios, «Impulsa tu futuro» y el banner |
-| `/cursos` | Carrusel de cinco idiomas, con foto de ciudad, tarjetas y un diálogo para pedir información |
+| `/cursos` | Carrusel de idiomas, equipo docente, plataforma e inscripciones |
 | `/quienes-somos` | Sección institucional |
 | `/convenios` | Página vacía, solo el título |
-| `/contacto` | Página vacía, solo el título |
+| `/contacto` | Canales de contacto y métodos de pago |
 
 «Suscríbete» abre el correo con un mensaje preparado hacia `controlescolar@cfamex.com`. No envía nada solo. Todavía no hay un formulario de suscripción.
 
@@ -72,7 +72,9 @@ El layout carga Plus Jakarta Sans variable con display swap y --font-jakarta, in
 
 `HomeHero`, `CoursesSection`, `TestimonialsSection`, `Navbar` y `FluidButtons` son componentes de cliente porque usan animación o estado. `FluidButtons` no pinta nada: coloca el punto de entrada del cursor para el hover fluido de `.btn-soft`. Las páginas vacías son componentes de servidor.
 
-`/cursos` muestra un carrusel a pantalla completa. Cada idioma trae una foto de ciudad, una tarjeta y un diálogo con una frase de ejemplo. «Pedir información» abre el correo a `controlescolar@cfamex.com`. En `/cursos` la barra se ve más blanca para leerse sobre la foto. Los créditos de las fotos están en [src/app/cursos/fotografias.md](./src/app/cursos/fotografias.md).
+`/cursos` abre con un carrusel a pantalla completa. Cada idioma trae una foto de ciudad, una tarjeta y un diálogo con una frase de ejemplo. Al entrar solo se pide la foto de la ciudad visible; la anterior y la siguiente se piden después, cuando el navegador está libre. Las otras esperan a que el carrusel se acerque. Después van el equipo docente, la plataforma en línea y el aviso de inscripciones del 7 de enero, que enlaza a `https://cfamex-plataforma.com/pre-registro`. «Pedir información» abre el correo a `controlescolar@cfamex.com`. Sobre una foto, la barra flota más transparente. Los créditos de las fotos están en [src/app/cursos/fotografias.md](./src/app/cursos/fotografias.md).
+
+`/contacto` muestra los canales de Facebook, Instagram, WhatsApp y correo, y los métodos de pago de inscripciones y colegiaturas. Los números se pueden copiar. PayPal abre `https://paypal.me/cfamexico`.
 
 Las imágenes del sitio se sirven desde `public/`. Los originales de testimonios están en `assets-source/testimonials/`. El retrato de «Impulsa tu futuro» está en `assets-source/home/future_portrait.png` y se sirve como `public/images/home/future_portrait.webp`. Las diapositivas XL están en `public/images/home/hero_1_XL.png` y `public/images/home/hero_2_XL.jpg`. Los iconos de idioma forman parte de la segunda imagen.
 

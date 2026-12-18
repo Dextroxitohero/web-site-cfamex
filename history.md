@@ -6,6 +6,36 @@ Cada commit de esta carpeta agrega una entrada con lo que se hizo y lo que se va
 
 Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.md` y este archivo, y se actualizan si el cambio los afecta.
 
+## 2026-12-17 — Cursos, contacto y barra de vidrio
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- `/cursos` suma el equipo docente, la vista de la plataforma y el aviso de inscripciones del 7 de enero. Los textos del carrusel ahora hablan de una situación concreta por idioma.
+- `/contacto` deja de estar vacía: canales de Facebook, Instagram, WhatsApp y correo, y métodos de pago con copia al portapapeles.
+- Los controles del hero de inicio pasan a un componente compartido. Sobre una foto, la barra flota más transparente.
+- La foto de ciudad visible en `/cursos` se pide al entrar. La anterior y la siguiente se piden cuando el navegador está libre.
+
+### Qué se validó
+
+- `npm run typecheck`, `npm run lint` y `npm run build` pasan.
+- En `/cursos` el carrusel pasa a francés, la plataforma cambia a «Mis clases» y se ve el aviso del 7 de enero.
+- En `/contacto` aparecen los canales y, al elegir colegiaturas, cambian las cuentas.
+
+## 2026-12-16 — Carga diferida de las fotos de cursos
+
+**Commit:** pendiente
+
+### Qué se hizo
+
+- En `/cursos` la foto de ciudad visible se pide al entrar. La anterior y la siguiente se piden cuando el navegador está libre. El resto espera a que el carrusel se acerque.
+- Las tarjetas que quedan a más de un lugar del centro usan carga perezosa.
+
+### Qué se validó
+
+- Al abrir `/cursos` se piden Nueva York, y enseguida París y Roma. Berlín y Shanghái no entran. Al pasar a francés aparece Berlín; al llegar a alemán, Shanghái. El título cambia con la foto.
+
 ## 2026-12-16 — Carrusel de cursos
 
 **Commit:** 08c727b

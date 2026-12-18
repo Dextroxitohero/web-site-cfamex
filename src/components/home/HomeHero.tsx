@@ -3,7 +3,8 @@
 import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type PointerEvent, type UIEvent } from "react";
-import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
+import { FiArrowRight } from "react-icons/fi";
+import { HeroControls } from "@/components/ui/HeroControls";
 import { HandwrittenLabel } from "@/components/ui/HandwrittenLabel";
 import { MarkerUnderline } from "@/components/ui/MarkerUnderline";
 import { HeroDate } from "@/components/ui/HeroDate";
@@ -151,7 +152,7 @@ export function HomeHero() {
                 </motion.p>
                 {enero && <AnnouncementArtwork />}
                 <motion.div className="hero-cta-wrap" {...rise(0.24)}>
-                  <Link href="/cursos" className="hero-cta btn-soft">
+                  <Link href="/cursos" className="hero-cta hero-cta-primary btn-soft">
                     Ver cursos
                     <FiArrowRight aria-hidden="true" className="hero-icon" />
                   </Link>
@@ -162,53 +163,17 @@ export function HomeHero() {
           );
         })}
       </div>
-      <div className="hero-controls">
-        <button
-          type="button"
-          className="hero-arrow hero-arrow--prev"
-          aria-label="Diapositiva anterior"
-          onClick={() => go(index - 1)}
-        >
-          <FiArrowLeft aria-hidden="true" className="hero-icon" />
-        </button>
-        <div className="hero-dots" role="tablist" aria-label="Diapositivas del inicio">
-          {SLIDES.map((dot, dotIndex) => {
-            const dotSelected = dotIndex === index;
-            return (
-              <button
-                key={dot.id}
-                type="button"
-                role="tab"
-                aria-selected={dotSelected}
-                aria-label={dot.label}
-                className="hero-dot"
-                onClick={() => go(dotIndex)}
-              >
-                {dotSelected ? (
-                  <motion.span
-                    layoutId={reduce ? undefined : "hero-dot-pill"}
-                    className="hero-dot-pill"
-                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                  />
-                ) : (
-                  <span className="hero-dot-mark" />
-                )}
-              </button>
-            );
-          })}
-        </div>
-        <button
-          type="button"
-          className="hero-arrow hero-arrow--next"
-          aria-label="Diapositiva siguiente"
-          onClick={() => go(index + 1)}
-        >
-          <FiArrowRight aria-hidden="true" className="hero-icon" />
-        </button>
-        <p className="sr-only" aria-live="polite">
-          {slide.label}
-        </p>
-      </div>
+      <HeroControls
+        labels={SLIDES.map((item) => item.label)}
+        index={index}
+        onSelect={go}
+        groupLabel="Diapositivas del inicio"
+        previousLabel="Diapositiva anterior"
+        nextLabel="Diapositiva siguiente"
+      />
+      <p className="sr-only" aria-live="polite">
+        {slide.label}
+      </p>
     </section>
   );
 }

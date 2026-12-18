@@ -61,6 +61,8 @@ Registro de lo hecho y de lo que sigue. Se actualiza cuando termina una activida
 - [x] Agregar el banner «Invierte en ti» después de los testimonios, con las fotos de móvil y web y el botón a `/cursos`.
 - [x] Agregar la sección «Impulsa tu futuro» entre los testimonios y el banner, con el retrato, tres datos y cuatro ayudas.
 - [x] Dar a `/cursos` el carrusel de cinco idiomas, con fotos de ciudad, tarjetas y diálogo de información.
+- [x] Agregar en `/cursos` el equipo docente, la plataforma y el aviso de inscripciones del 7 de enero.
+- [x] Dar a `/contacto` los canales de contacto y los métodos de pago.
 
 ## Pendientes
 
@@ -69,7 +71,6 @@ Registro de lo hecho y de lo que sigue. Se actualiza cuando termina una activida
 - [ ] Dar contenido a `/mision-y-vision`.
 
 - [ ] Dar contenido a `/convenios`.
-- [ ] Dar contenido a `/contacto`.
 - [ ] Sustituir los testimonios de muestra por testimonios reales antes de publicar.
 - [ ] Definir el flujo real de suscripción cuando exista.
 
