@@ -93,6 +93,9 @@ export function FutureSection() {
         <span className="future-bg-b" />
         <span className="future-bg-c" />
       </div>
+      <svg className="future-divider" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#fdf9ff" d="M0 0H1440V50C1150 -48 875 110 550 88S165 3 0 41Z" />
+      </svg>
       <div className="future-shell">
         <motion.div className="future-top" {...motionProps}>
           <motion.div className="future-copy" {...item}>

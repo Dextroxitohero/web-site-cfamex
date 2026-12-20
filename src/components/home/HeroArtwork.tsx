@@ -7,6 +7,7 @@ const LANGUAGES = [
   ["cn", "Chino"],
   ["de", "Alemán"],
   ["fr", "Francés"],
+  ["it", "Italiano"],
 ] as const;
 
 const STAR = "M0 -10 2.25 -3.1 9.51 -3.1 3.64 1.18 5.88 8.09 0 3.82 -5.88 8.09 -3.64 1.18 -9.51 -3.1 -2.25 -3.1Z";
@@ -46,11 +47,11 @@ function Flag({ country }: { country: (typeof LANGUAGES)[number][0] }) {
           <rect y="66.67" width="100" height="33.33" fill="#ffce00" />
         </>
       )}
-      {country === "fr" && (
+      {(country === "fr" || country === "it") && (
         <>
           <rect width="100" height="100" fill="white" />
-          <rect width="33.33" height="100" fill="#002b92" />
-          <rect x="66.67" width="33.33" height="100" fill="#ed0028" />
+          <rect width="33.33" height="100" fill={country === "it" ? "#009246" : "#002b92"} />
+          <rect x="66.67" width="33.33" height="100" fill={country === "it" ? "#ce2b37" : "#ed0028"} />
         </>
       )}
     </svg>

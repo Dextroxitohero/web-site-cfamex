@@ -1,0 +1,61 @@
+.section {
+  padding: clamp(3.5rem, 7vw, 7rem) 5%;
+  scroll-margin-top: 5rem;
+  background: white;
+  color: #1b1633;
+}
+
+.section h2 {
+  text-align: center;
+  font-size: clamp(2rem, 4.15vw, 4rem);
+  line-height: 1.1;
+}
+
+.section h2 :global(.hero-dreams) {
+  font-size: 1.2em;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 3.5rem) clamp(2rem, 6vw, 6rem);
+  max-width: 76rem;
+  margin: clamp(3rem, 6vw, 5.5rem) auto 0;
+}
+
+.list li {
+  display: flex;
+  gap: clamp(.8rem, 1.4vw, 1.25rem);
+}
+
+.badge {
+  flex: none;
+  width: clamp(2.5rem, 4.5vw, 3.75rem);
+  height: auto;
+  align-self: flex-start;
+  padding: .55em;
+  border-radius: 50%;
+  color: white;
+  background: linear-gradient(130deg, #7b4ef2, #5428d6);
+}
+
+.list h3 {
+  color: #5428d6;
+  font-size: var(--type-card-title);
+  text-wrap: balance;
+}
+
+.list p {
+  margin-top: .45rem;
+  color: #514b63;
+  font-size: var(--type-card);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+@media (width <= 52rem) {
+  .list {
+    grid-template-columns: 1fr;
+    max-width: 36rem;
+  }
+}

@@ -2,18 +2,12 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-import { FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa";
-import { FiArrowUpRight, FiMail } from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
+import { FiArrowUpRight } from "react-icons/fi";
 import { HandwrittenLabel } from "@/components/ui/HandwrittenLabel";
 import { MarkerUnderline } from "@/components/ui/MarkerUnderline";
+import { contactChannels } from "@/components/layout/contactChannels";
 import styles from "./ContactHero.module.css";
-
-const channels = [
-  { id: "facebook", name: "Facebook", text: "Síguenos", icon: FaFacebookF, href: "https://www.facebook.com/centrodeformacionacademica" },
-  { id: "instagram", name: "Instagram", text: "Síguenos", icon: FaInstagram, href: "https://www.instagram.com/centroformacionacademica/" },
-  { id: "whatsapp", name: "WhatsApp", text: "Envíanos un mensaje", icon: FaWhatsapp, href: "https://wa.me/524441939206" },
-  { id: "email", name: "Correo electrónico", text: "Control escolar", icon: FiMail, href: "mailto:controlescolar@cfamex.com" },
-] as const;
 
 export function ContactHero() {
   const reduce = useReducedMotion();
@@ -36,7 +30,7 @@ export function ContactHero() {
             ¿Tienes dudas sobre nuestros cursos, inscripciones o la plataforma? Ponte en contacto con nuestro equipo y elige el canal que más te convenga.
           </motion.p>
           <motion.div className={styles.contact} {...appear(.3)}>
-            <a className="hero-cta hero-cta-primary btn-soft" href="https://wa.me/524441939206" target="_blank" rel="noopener noreferrer">
+            <a className="hero-cta hero-cta-primary btn-soft" href={contactChannels.whatsapp.href} target="_blank" rel="noopener noreferrer">
               <FaWhatsapp aria-hidden="true" className={styles.ctaIcon} /> Escríbenos <FiArrowUpRight aria-hidden="true" className="hero-icon" />
             </a>
           </motion.div>
@@ -53,7 +47,7 @@ export function ContactHero() {
             </motion.div>
           </div>
           <ul className={styles.channels} aria-label="Redes y canales de contacto">
-            {channels.map(({id, name, text, icon: Icon, href}, index) => (
+            {Object.values(contactChannels).map(({id, name, text, icon: Icon, href}, index) => (
               <motion.li key={id} data-channel={id} {...appear(.28 + index * .09)}>
                 <a href={href} target={id === "email" ? undefined : "_blank"} rel={id === "email" ? undefined : "noopener noreferrer"} className={styles.channel}>
                   <span className={styles.channelIcon}><Icon aria-hidden="true" /></span>

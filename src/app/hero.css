@@ -228,10 +228,13 @@
 .hero-languages {
   display: grid;
   width: 100%;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.65rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  background: #ffffff9c;
+  border: 1px solid white;
+  border-radius: 6vw;
+  box-shadow: 0 0.5em 1em #5039bd1f;
   margin-top: 0.5rem;
-  font-size: clamp(1rem, 4.85vw, 1.35rem);
+  font-size: clamp(.6875rem, 3.3vw, 1.125rem);
   font-weight: 800;
   letter-spacing: -0.03em;
 }
@@ -239,12 +242,10 @@
 .hero-languages li {
   display: flex;
   align-items: center;
-  gap: 0.6em;
-  padding: 0.35em 0.55em;
-  background: linear-gradient(125deg, #fffffffa, #ffffffad);
+  flex-direction: column;
+  gap: .35em;
+  padding: .75em 0;
   border-radius: 999px;
-  border: 1px solid #fff;
-  box-shadow: 0 0.4em 0.8em #5039bd30;
 }
 
 .hero-flag {
@@ -311,7 +312,6 @@
   .hero-frame .hero-cta { font-size: 1rem; }
   .hero-student { min-height: 57vw; }
   .hero-announcement { min-height: 42vw; }
-  .hero-languages { font-size: 1rem; }
 }
 
 @media (width >= 40rem), (width >= 34rem) and (orientation: landscape) {
@@ -397,21 +397,7 @@
     width: 89%;
     left: 5.5%;
     bottom: 15vw;
-    grid-template-columns: repeat(4, 1fr);
-    background: #ffffff9c;
-    border: 1px solid white;
-    border-radius: 6vw;
-    box-shadow: 0 0.5em 1em #5039bd1f;
-    font-size: 3.35vw;
-  }
-
-  .hero-languages li {
-    flex-direction: column;
-    padding: 0.45em 0;
-    gap: 0.1em;
-    background: none;
-    border: 0;
-    box-shadow: none;
+    font-size: 3vw;
   }
 
   .hero-frame .hero-controls {
@@ -494,9 +480,9 @@
     inset: 54% 3.5% auto auto;
     translate: 0 -50%;
     grid-template-columns: 1fr;
-    gap: 2vw;
+    gap: 1.3vw;
     margin: 0;
-    font-size: 2.25vw;
+    font-size: 2.1vw;
     border: 0;
     background: none;
     box-shadow: none;
@@ -548,7 +534,7 @@
 
 @media (34rem <= width < 64rem) and (orientation: landscape) {
   .hero-slide {
-    min-height: max(100svh, 22rem);
+    min-height: max(100svh, 22rem, 44vw);
   }
 
   .hero-copy, .hero-slide--enero .hero-copy {
@@ -586,7 +572,7 @@
   .hero-frame .hero-controls { bottom: 0.4rem; }
   .hero-frame .hero-arrow { width: 2rem; height: 2rem; }
   .hero-announcement { top: 55%; width: min(38%, 79svh); right: 22%; }
-  .hero-languages { top: 56%; gap: 1.4vw; }
+  .hero-languages { top: 57%; gap: 1vw; font-size: 2vw; }
 }
 
 @media (34rem <= width < 64rem) and (height <= 22.5rem) and (orientation: landscape) {
@@ -653,6 +639,7 @@
   .hero-languages li:nth-child(2) { --step: 1; }
   .hero-languages li:nth-child(3) { --step: 2; }
   .hero-languages li:nth-child(4) { --step: 3; }
+  .hero-languages li:nth-child(5) { --step: 4; }
 
   .hero-slide:not([inert]) .hero-languages li {
     --entry: calc(320ms + var(--step, 0) * 180ms);

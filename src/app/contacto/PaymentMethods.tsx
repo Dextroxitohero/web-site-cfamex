@@ -43,8 +43,16 @@ const billing = [
 const paypalUrl = "https://paypal.me/cfamexico?country.x=MX&locale.x=es_XC";
 type PaymentType = keyof typeof accounts;
 
-function BankName({ name }: { name: string }) {
-  return <span className={styles.bankName} data-bank={name}>{name}</span>;
+function BankName({ name }: { name: "BBVA" | "Santander" }) {
+  return (
+    <Image
+      className={styles.bankLogo}
+      src={`/images/payments/${name.toLowerCase()}.svg`}
+      alt={name}
+      width={name === "BBVA" ? 73 : 121}
+      height={22}
+    />
+  );
 }
 
 export function PaymentMethods() {

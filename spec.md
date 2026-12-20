@@ -17,8 +17,8 @@ Estos requerimientos cubren solo la carpeta `sitio-web`. No aplican a `client/`,
 | ID | Requerimiento | Estado |
 |----|----------------|--------|
 | F1 | El inicio muestra una barra con logo, menú y botón de suscripción. | Cumplido |
-| F2 | El menú lleva a Cursos, Quiénes somos, Convenios y Contacto. | Cumplido |
-| F3 | Esas cuatro rutas responden y no dan error 404. | Cumplido. Convenios sigue vacío; Cursos, Quiénes somos y Contacto ya tienen contenido |
+| F2 | El menú lleva a Inicio, Cursos, Quiénes somos, Convenios y Contacto. | Cumplido |
+| F3 | Las rutas del menú responden y no dan error 404. | Cumplido. Convenios sigue vacío; Cursos, Quiénes somos y Contacto ya tienen contenido |
 | F4 | El logo lleva al inicio. | Cumplido |
 | F5 | «Suscríbete» prepara un correo a `controlescolar@cfamex.com` y no envía nada por su cuenta. | Cumplido |
 | F6 | El hero presenta los cursos de idiomas y un acceso a `/cursos`. | Cumplido |
@@ -26,15 +26,16 @@ Estos requerimientos cubren solo la carpeta `sitio-web`. No aplican a `client/`,
 | F13 | Las banderas SVG y etiquetas HTML se animan en secuencia. | Cumplido |
 | F7 | La sección de cursos muestra los cinco idiomas y enlaza a `/cursos`. | Cumplido |
 | F8 | La sección de testimonios usa las fotos entregadas y el estilo de la referencia violeta. | Cumplido, con contenido de muestra |
-| F19 | Invierte en ti usa HTML y CSS, foto independiente y beneficios visibles en m?vil. | Cumplido |
-| F20 | Entre los testimonios y el banner «Invierte en ti», el inicio muestra «Aprende. Practica. Impulsa tu futuro.» con acceso a `/cursos`, el retrato, tres datos y cuatro ayudas. | Cumplido |
+| F19 | Invierte en ti usa HTML y CSS, foto independiente y tres beneficios. En teléfono vertical esos beneficios no se muestran. | Cumplido |
+| F20 | Entre los planes de pago y el banner «Invierte en ti», el inicio muestra «Aprende. Practica. Impulsa tu futuro.» con acceso a `/cursos`, el retrato, tres datos y cuatro ayudas. | Cumplido |
+| F23 | Entre los testimonios y «Impulsa tu futuro», el inicio compara los planes de pago con y sin beca. | Cumplido |
 | F21 | `/cursos` presenta los cinco idiomas en un carrusel, con foto, tarjeta y un correo para pedir información, y después el equipo docente, la plataforma y las inscripciones. | Cumplido |
-| F22 | `/contacto` muestra canales de contacto y los métodos de pago de inscripciones y colegiaturas. | Cumplido |
+| F22 | `/contacto` muestra canales de contacto, los métodos de pago de inscripciones y colegiaturas, un formulario que prepara un correo y las preguntas frecuentes. | Cumplido |
 | F9 | Las páginas internas tendrán su propio contenido. | Pendiente |
 | F10 | Los testimonios publicados serán reales. | Pendiente |
 | F11 | La suscripción tendrá un destino definitivo cuando exista el flujo real. | Pendiente |
 | F14 | Todas las páginas muestran el footer con logo, Ayuda, Legales, Nosotros y Aceptamos. | Cumplido |
-| F15 | El footer enlaza a Preguntas frecuentes, Contacto, Facturación, Términos y condiciones, Aviso de privacidad, Quiénes somos y Misión y visión. | Cumplido; las rutas internas siguen sin contenido propio |
+| F15 | El footer enlaza a Preguntas frecuentes, el teléfono, el correo, Términos y condiciones, Aviso de privacidad, Quiénes somos, Misión y visión y Contacto. También muestra las redes. | Cumplido; las páginas legales siguen sin contenido propio |
 | F16 | Aceptamos muestra los logotipos de Visa, Mastercard, PayPal y OXXO. | Cumplido |
 | F17 | «Volver al inicio» regresa al principio de la página actual con desplazamiento suave, respetando la preferencia de movimiento reducido. | Cumplido |
 | F18 | El footer muestra el logo original y los derechos reservados centrados, con año automático según Ciudad de México y revalidación diaria. | Cumplido |
@@ -44,9 +45,9 @@ Estos requerimientos cubren solo la carpeta `sitio-web`. No aplican a `client/`,
 | ID | Requerimiento | Estado |
 |----|----------------|--------|
 | C1 | El texto visible está en español. | Cumplido |
-| C2 | No se inventan precios, fechas ni cupos. | Cumplido |
+| C2 | No se inventan precios, fechas ni cupos. Los planes de pago usan los montos publicados en el inicio. | Cumplido |
 | C3 | Los testimonios de muestra quedan identificados como tales y se reemplazan antes de publicar. | Cumplido en código; el reemplazo sigue pendiente |
-| C4 | No se agregan datos de contacto distintos de los ya conocidos. | Cumplido |
+| C4 | No se agregan datos de contacto distintos de los ya conocidos. El footer muestra `444 193 7398` y `controlescolar@cfamex.com`. | Cumplido |
 
 ## Requerimientos visuales
 
@@ -98,8 +99,7 @@ Se revisan en el navegador, con la ventana en lo alto de la página, en estos an
 
 ## Fuera de alcance por ahora
 
-- Contenido de las páginas internas.
-- Precios, inscripción y pagos.
+- Contenido de Convenios, Facturación y las páginas legales.
 - Formulario real de suscripción.
 - Publicación de testimonios como si fueran reales.
 

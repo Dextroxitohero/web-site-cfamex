@@ -6,6 +6,20 @@ Cada commit de esta carpeta agrega una entrada con lo que se hizo y lo que se va
 
 Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.md` y este archivo, y se actualizan si el cambio los afecta.
 
+## 2026-12-20 — Planes, contacto y limpieza
+
+### Qué se hizo
+
+- El inicio suma los planes de pago entre los testimonios e «Impulsa tu futuro». La diapositiva de enero incluye italiano. El menú agrega Inicio.
+- `/contacto` suma el formulario que prepara un correo y las preguntas frecuentes. Los bancos se muestran con logotipo.
+- El footer enlaza el teléfono, el correo y las redes. Preguntas frecuentes y Misión y visión bajan a la sección correspondiente.
+- Se quitó el estilo sin uso de Quiénes somos y se dejó el logotipo de Santander solo con el dibujo visible. En teléfono vertical, el banner «Invierte en ti» vuelve a ocultar los tres beneficios.
+
+### Qué se validó
+
+- `npm run typecheck`, `npm run lint` y `npm run build` pasan. La compilación genera 14 rutas.
+- En escritorio y en 390 px se revisaron el inicio, los planes, el menú, el footer y `/contacto`. Colegiaturas cambia las cuentas. `/preguntas-frecuentes` y `/mision-y-vision` llegan a su sección.
+
 ## 2026-12-17 — Cursos, contacto y barra de vidrio
 
 **Commit:** 9cf308f

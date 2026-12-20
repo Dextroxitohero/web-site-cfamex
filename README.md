@@ -8,23 +8,27 @@ La guía visual está en [design.md](./design.md). Los requerimientos están en 
 
 ## Cómo funciona
 
-La página de inicio, `/`, arma cinco bloques:
+La página de inicio, `/`, arma seis bloques:
 
-1. **Hero.** Dos slides con fondos CSS, recortes transparentes optimizados por Next Image y banderas SVG. Distribuci?n independiente para escritorio, tablet vertical y m?vil. Flechas, indicadores, teclado, gestos y avance cada siete segundos. Se pausa con foco o cursor y respeta movimiento reducido.
+1. **Hero.** Dos slides con fondos CSS, recortes transparentes optimizados por Next Image y banderas SVG. La diapositiva de enero muestra inglés, chino, alemán, francés e italiano. Distribución independiente para escritorio, tablet vertical y móvil. Flechas, indicadores, teclado, gestos y avance cada siete segundos. Se pausa con foco o cursor y respeta movimiento reducido.
 2. **Cursos.** Cinco idiomas: inglés, alemán, francés, italiano y chino mandarín. Cada tarjeta lleva a `/cursos`. Si no caben, la fila se recorre con el dedo, arrastrando el cursor o con las flechas. La barra de scroll no se ve. Si las cinco caben, las flechas no aparecen.
 3. **Testimonios.** Banda violeta con la foto de una estudiante y tres tarjetas de muestra. Esos nombres, citas y estrellas no son opiniones reales; hay que sustituirlos antes de publicar.
-4. **Impulsa tu futuro.** Texto «Aprende. Practica. Impulsa tu futuro.», botón «Ver cursos», el retrato del estudiante, tres datos flotantes y un bloque de cuatro ayudas: videos, chat, tareas y clases en vivo. En teléfono el retrato va debajo del texto y las tarjetas se montan sobre la foto. Desde 64 rem el texto, la foto y las tarjetas van en tres columnas.
-5. **Siguiente curso.** ?Invierte en ti? se construye con HTML y CSS, con textos editables, nota adhesiva, chincheta, ondas y tres beneficios visibles tambi?n en m?vil. Solo la fotograf?a del escritorio es un recurso rasterizado. Distribuci?n de tres columnas desde 60 rem.
+4. **Planes de pago.** Compara el plan sin beca y el plan con beca: pago semanal, inscripción, examen de ubicación, diploma y material. Cada tarjeta lleva a `https://cfamex-plataforma.com/pre-registro`.
+5. **Impulsa tu futuro.** Texto «Aprende. Practica. Impulsa tu futuro.», botón «Ver cursos», el retrato del estudiante, tres datos flotantes y un bloque de cuatro ayudas: videos, chat, tareas y clases en vivo. En teléfono el retrato va debajo del texto y las tarjetas se montan sobre la foto. Desde 64 rem el texto, la foto y las tarjetas van en tres columnas.
+6. **Siguiente curso.** «Invierte en ti» se construye con HTML y CSS, con textos editables, nota adhesiva, chincheta, ondas y tres beneficios. Solo la fotografía del escritorio es un recurso rasterizado. Distribución de tres columnas desde 60 rem. En teléfono vertical no se muestran los tres beneficios.
 
-La barra superior queda fija. Tiene el logo, que vuelve al inicio, el menú y el botón «Suscríbete». El menú usa Plus Jakarta Sans 500 en `clamp(0.875rem, 1.05vw, 1rem)`.
+La barra superior queda fija. Tiene el logo, que vuelve al inicio, el menú y el botón «Suscríbete». El menú incluye Inicio, Cursos, Quiénes somos, Convenios y Contacto. Usa Plus Jakarta Sans 500 en `clamp(0.875rem, 1.05vw, 1rem)`.
 
 | Ruta | Estado |
 |------|--------|
-| `/` | Inicio con hero, cursos, testimonios, «Impulsa tu futuro» y el banner |
+| `/` | Inicio con hero, cursos, testimonios, planes de pago, «Impulsa tu futuro» y el banner |
 | `/cursos` | Carrusel de idiomas, equipo docente, plataforma e inscripciones |
-| `/quienes-somos` | Sección institucional |
+| `/quienes-somos` | Sección institucional, con misión y visión |
 | `/convenios` | Página vacía, solo el título |
-| `/contacto` | Canales de contacto y métodos de pago |
+| `/contacto` | Canales, métodos de pago, formulario de correo y preguntas frecuentes |
+| `/preguntas-frecuentes` | Redirige a `/contacto#preguntas-frecuentes` |
+| `/mision-y-vision` | Redirige a `/quienes-somos#mision` |
+| `/facturacion` | Página vacía, solo el título |
 
 «Suscríbete» abre el correo con un mensaje preparado hacia `controlescolar@cfamex.com`. No envía nada solo. Todavía no hay un formulario de suscripción.
 
@@ -56,27 +60,31 @@ sitio-web/
 │   └── contacto/
 ├── src/components/
 │   ├── layout/             # Navbar, estilos y enlaces
-│   ├── home/               # Hero, cursos, testimonios y animación de entrada
+│   ├── home/               # Hero, cursos, testimonios, planes, futuro, banner y animación de entrada
 │   └── ui/                 # HandwrittenLabel, HandwrittenNote, HeroDate y FluidButtons
 ├── public/
 │   ├── brand/logo-cfa.png
 │   └── images/
-│       ├── home/           # fotos de las diapositivas del hero
+│       ├── contact/        # retratos de la página de contacto
 │       ├── courses/        # fotos de ciudad, tarjetas y las imágenes del inicio
+│       ├── payments/       # logotipos de pago y de bancos
+│       ├── social/         # iconos de redes
 │       └── testimonials/   # foto grande y retratos
-├── assets-source/          # originales de testimonios y del retrato de «Impulsa tu futuro»
+├── assets-source/          # originales del hero, testimonios, retrato y escritorio
 └── scripts/                # preparación de imágenes
 ```
 
 El layout carga Plus Jakarta Sans variable con display swap y --font-jakarta, integrada como font-sans. Caveat y Kalam conservan sus usos manuscritos.
 
-`HomeHero`, `CoursesSection`, `TestimonialsSection`, `Navbar` y `FluidButtons` son componentes de cliente porque usan animación o estado. `FluidButtons` no pinta nada: coloca el punto de entrada del cursor para el hover fluido de `.btn-soft`. Las páginas vacías son componentes de servidor.
+`HomeHero`, `CoursesSection`, `TestimonialsSection`, `FutureSection`, `Navbar`, `FluidButtons`, `SectionLink`, `PaymentMethods` y `ContactForm` son componentes de cliente porque usan animación o estado. `FluidButtons` no pinta nada: coloca el punto de entrada del cursor para el hover fluido de `.btn-soft`. `PricingSection` y las preguntas frecuentes son componentes de servidor. Las páginas vacías también.
 
 `/cursos` abre con un carrusel a pantalla completa. Cada idioma trae una foto de ciudad, una tarjeta y un diálogo con una frase de ejemplo. Al entrar solo se pide la foto de la ciudad visible; la anterior y la siguiente se piden después, cuando el navegador está libre. Las otras esperan a que el carrusel se acerque. Después van el equipo docente, la plataforma en línea y el aviso de inscripciones del 7 de enero, que enlaza a `https://cfamex-plataforma.com/pre-registro`. «Pedir información» abre el correo a `controlescolar@cfamex.com`. Sobre una foto, la barra flota más transparente. Los créditos de las fotos están en [src/app/cursos/fotografias.md](./src/app/cursos/fotografias.md).
 
-`/contacto` muestra los canales de Facebook, Instagram, WhatsApp y correo, y los métodos de pago de inscripciones y colegiaturas. Los números se pueden copiar. PayPal abre `https://paypal.me/cfamexico`.
+`/contacto` muestra los canales de Facebook, Instagram, WhatsApp y correo, y los métodos de pago de inscripciones y colegiaturas. Los números se pueden copiar. PayPal abre `https://paypal.me/cfamexico`. Debajo hay un formulario que prepara un correo a `controlescolar@cfamex.com` y las preguntas frecuentes.
 
-Las imágenes del sitio se sirven desde `public/`. Los originales de testimonios están en `assets-source/testimonials/`. El retrato de «Impulsa tu futuro» está en `assets-source/home/future_portrait.png` y se sirve como `public/images/home/future_portrait.webp`. Las diapositivas XL están en `public/images/home/hero_1_XL.png` y `public/images/home/hero_2_XL.jpg`. Los iconos de idioma forman parte de la segunda imagen.
+El footer muestra el teléfono `444 193 7398`, el correo de control escolar, las redes y los logotipos de pago. «Preguntas frecuentes» baja a la sección de contacto. «Misión y visión» baja a la misión en Quiénes somos.
+
+Las imágenes del sitio se sirven desde `public/`, salvo los recortes del hero, el retrato de «Impulsa tu futuro» y la foto del escritorio, que se importan desde `assets-source/`. Los originales de testimonios están en `assets-source/testimonials/`. Los iconos de redes están en `public/images/social/`. Los logotipos de BBVA y Santander están en `public/images/payments/`.
 
 ## Desarrollo
 

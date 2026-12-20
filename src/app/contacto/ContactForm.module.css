@@ -1,0 +1,81 @@
+.section { position: relative; isolation: isolate; background: #fdf9ff; scroll-margin-top: 5rem; overflow: clip; }
+.waves, .edge { position: absolute; inset: auto 0 -1px; width: 100%; pointer-events: none; }
+.waves { height: 100%; z-index: -1; }
+@media (prefers-reduced-motion: no-preference) {
+  .waves path {
+    transform-origin: center bottom;
+    animation: drift 9s ease-in-out infinite alternate;
+  }
+  .waves path:nth-child(2) { animation-duration: 7s; animation-delay: -5s; }
+  .waves path:nth-child(3) { animation-duration: 11s; animation-direction: alternate-reverse; }
+  .waves path:nth-child(4) { animation-duration: 6s; animation-delay: -2s; }
+  .topic svg { transition: transform .2s; }
+}
+@keyframes drift {
+  from { transform: translateX(-9%) scale(1.22, .96); }
+  to { transform: translateX(9%) scale(1.22, 1.04); }
+}
+.edge { height: 6rem; }
+.layout { width: min(90%, 78rem); margin: auto; display: grid; grid-template-columns: 44% 56%; align-items: end; }
+.art { position: relative; display: flex; justify-content: center; }
+.art img { width: min(98%, 30rem); height: auto; }
+.art span { position: absolute; top: 12%; left: 6%; color: #0954fa; font-size: clamp(2rem, 4vw, 4rem); transform: rotate(15deg); }
+.form { display: grid; gap: 1.1rem; margin: 4rem 0 6rem; padding: clamp(1.4rem, 3vw, 3rem); border-radius: 2rem; background: white; box-shadow: 0 20px 60px #123e9524; }
+.form h2 { font-size: clamp(1.8rem, 3.25vw, 3.2rem); color: #0b1640; margin-bottom: .5em; }
+.form h2 :global(.hero-dreams) { font-size: 1.18em; color: #0954fa; }
+.form h2 :global(.hero-marker) { stroke: #0caafa; }
+.note { font-size: .88rem; color: #455b78; }
+.row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.field { display: grid; gap: .55rem; min-width: 0; }
+.field label { color: #112856; font-size: .95rem; font-weight: 800; }
+.field input, .field select, .field textarea { width: 100%; min-width: 0; border: 1px solid #cadcf3; border-radius: .85rem; padding: .85rem 1rem; background: #f5f9ff; color: #1b1633; font: inherit; font-size: 1rem; outline: none; transition: border-color .2s, box-shadow .2s; }
+.field input, .field select { min-height: 3.3rem; }
+.topic { position: relative; min-width: 0; }
+.topic select { appearance: none; padding-right: 3rem; cursor: pointer; text-overflow: ellipsis; }
+.topic select:invalid { color: #60738e; }
+.topic select:hover { border-color: #78b7ff; }
+.topic svg {
+  position: absolute;
+  right: .8rem;
+  top: 50%;
+  translate: 0 -50%;
+  width: 1.8rem;
+  height: 1.8rem;
+  padding: .3rem;
+  border-radius: 50%;
+  background: #e0efff;
+  color: #0954fa;
+  pointer-events: none;
+}
+.topic select:open + svg { transform: rotate(180deg); }
+@supports (appearance: base-select) {
+  .topic select, .topic select::picker(select) { appearance: base-select; }
+  .topic select::picker-icon { display: none; }
+  .topic select::picker(select) {
+    margin-block: .4rem;
+    padding: .4rem;
+    border: 1px solid #cadcf3;
+    border-radius: 1rem;
+    background: white;
+    box-shadow: 0 12px 32px #123e9524;
+  }
+  .topic option:not([hidden]) { padding: .75rem; border-radius: .65rem; color: #112856; cursor: pointer; }
+  .topic option:is(:hover, :focus-visible) { background: #f0f6ff; }
+  .topic option:checked { background: #e0efff; color: #0954fa; font-weight: 700; }
+  .topic option::checkmark { order: 1; margin-left: auto; }
+}
+.field textarea { resize: vertical; min-height: 9rem; }
+.field input::placeholder, .field textarea::placeholder { color: #60738e; }
+.field :is(input, select, textarea):focus-visible { border-color: #0954fa; box-shadow: 0 0 0 3px #0954fa29; }
+.submit { display: inline-flex; align-items: center; justify-content: center; gap: .8rem; width: fit-content; min-height: 3.35rem; padding: .8rem 1.45rem; border-radius: 999px; color: white; background: #0954fa; font-weight: 800; cursor: pointer; }
+.submit:hover { background: #073ebc; }
+.submit:focus-visible { outline: 3px solid #3879ff; outline-offset: 3px; }
+@media (width <= 50rem) {
+  .layout { display: block; max-width: 36rem; padding: 3rem 0 5rem; }
+  .art img { width: 13rem; }
+  .art span { left: 15%; }
+  .form { position: relative; margin: -3.5rem 0 0; }
+  .edge { height: 4rem; }
+}
+@media (width <= 35rem) { .row { grid-template-columns: 1fr; } .form { border-radius: 1.25rem; } .submit { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .field input, .field select, .field textarea { transition: none; } }

@@ -41,10 +41,15 @@
 
 .brand {
   grid-column: 1 / -1;
+}
+
+.brand > a {
   display: block;
   width: min(100%, 14rem);
   border-radius: 0.25rem;
 }
+
+.section:first-of-type { grid-column: 1 / -1; }
 
 .brand img {
   width: 100%;
@@ -86,6 +91,32 @@
   border-top: 1px solid rgb(215 198 251 / 16%);
 }
 
+.socials {
+  display: flex;
+  justify-content: space-between;
+  max-width: 15.75rem;
+  margin-bottom: 1.4rem;
+}
+
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: white;
+}
+
+.socials :is(img, svg) {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: .5rem;
+}
+
+.socials svg {
+  padding: .5rem;
+  background: #187bea;
+}
+
 .paymentList {
   display: flex;
   flex-wrap: wrap;
@@ -109,6 +140,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .socials a { transition: transform .2s; }
+  .socials a:is(:hover, :focus-visible) { transform: translateY(-3px); }
   .backToTop svg {
     transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
   }
@@ -136,6 +169,7 @@
 }
 
 @media (width >= 48rem) {
+  .section:first-of-type { grid-column: auto; }
   .content {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2rem;
@@ -145,7 +179,7 @@
 
 @media (width >= 80rem) {
   .content {
-    grid-template-columns: 1.3fr 1fr 1.2fr 1fr auto;
+    grid-template-columns: 1.3fr max-content 1.2fr 1fr auto;
     gap: clamp(1.5rem, 2.5vw, 3.5rem);
     padding-block: 4rem;
   }
@@ -159,8 +193,6 @@
     margin-top: 0.15rem;
   }
 
-  .payments {
-    padding-top: 0;
-    border-top: 0;
-  }
+  .payments { padding-top: 0; border-top: 0; }
+
 }

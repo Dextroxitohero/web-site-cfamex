@@ -291,6 +291,12 @@
   rotate: -18deg;
 }
 
+@media (width < 48rem) and (orientation: portrait) {
+  .invite-points {
+    display: none;
+  }
+}
+
 @media (width >= 60rem) {
   .invite-frame {
     max-width: 135rem;

@@ -147,7 +147,7 @@ export function HomeHero() {
                 )}
                 <motion.p className={enero ? "hero-lead hero-lead--enero" : "hero-lead"} {...rise(0.16)}>
                   {enero
-                    ? "Comienza el año aprendiendo con nuestros nuevos cursos de inglés, chino, alemán y francés. Prepárate para abrir nuevas oportunidades."
+                    ? "Comienza el año con nuestros cursos de inglés, chino, alemán, francés e italiano."
                     : "Inglés, alemán, francés, italiano y chino mandarín para conectar con el mundo y abrir nuevas oportunidades."}
                 </motion.p>
                 {enero && <AnnouncementArtwork />}

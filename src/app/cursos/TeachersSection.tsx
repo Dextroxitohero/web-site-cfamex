@@ -36,7 +36,7 @@ export function TeachersSection() {
   const reveal = reduce ? { initial: false as const } : inView;
 
   return (
-    <section className={styles.section} aria-labelledby="teachers-title">
+    <section id="profesores" className={styles.section} aria-labelledby="teachers-title">
       <motion.header className={styles.header} {...reveal} variants={stagger}>
         <motion.div variants={rise}>
           <HandwrittenLabel>Nuestro equipo docente</HandwrittenLabel>

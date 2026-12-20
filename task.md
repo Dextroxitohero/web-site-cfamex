@@ -63,13 +63,15 @@ Registro de lo hecho y de lo que sigue. Se actualiza cuando termina una activida
 - [x] Dar a `/cursos` el carrusel de cinco idiomas, con fotos de ciudad, tarjetas y diálogo de información.
 - [x] Agregar en `/cursos` el equipo docente, la plataforma y el aviso de inscripciones del 7 de enero.
 - [x] Dar a `/contacto` los canales de contacto y los métodos de pago.
+- [x] Agregar en el inicio los planes de pago con y sin beca.
+- [x] Agregar en `/contacto` el formulario de correo y las preguntas frecuentes.
+- [x] Enlazar el footer con el teléfono, el correo, las redes, las preguntas frecuentes y la misión.
+- [x] Quitar el estilo sin uso de Quiénes somos y aligerar el logotipo de Santander.
 
 ## Pendientes
 
-- [ ] Dar contenido a `/preguntas-frecuentes` y `/facturacion`.
+- [ ] Dar contenido a `/facturacion`.
 - [ ] Incorporar los textos definitivos de `/terminos-y-condiciones` y `/aviso-de-privacidad`.
-- [ ] Dar contenido a `/mision-y-vision`.
-
 - [ ] Dar contenido a `/convenios`.
 - [ ] Sustituir los testimonios de muestra por testimonios reales antes de publicar.
 - [ ] Definir el flujo real de suscripción cuando exista.

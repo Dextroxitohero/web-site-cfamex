@@ -1,7 +1,5 @@
-import type { Metadata } from "next";
-
-export const metadata: Metadata = { title: "Misión y visión" };
+import { redirect } from "next/navigation";
 
 export default function MisionYVisionPage() {
-  return <main id="contenido" className="flex-1" />;
+  redirect("/quienes-somos#mision");
 }

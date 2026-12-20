@@ -327,7 +327,8 @@
   .menu li:nth-child(2) { --delay: 480ms; }
   .menu li:nth-child(3) { --delay: 540ms; }
   .menu li:nth-child(4) { --delay: 600ms; }
-  .subscribe, .toggle { --delay: 680ms; }
+  .menu li:nth-child(5) { --delay: 660ms; }
+  .subscribe, .toggle { --delay: 720ms; }
 
   /* Paso de flotante a acoplado. */
   .nav {

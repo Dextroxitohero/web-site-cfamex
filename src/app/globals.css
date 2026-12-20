@@ -501,6 +501,15 @@ body :focus-visible {
   background: radial-gradient(ellipse at 50% 40%, #b7d9ff 0%, transparent 70%);
 }
 
+.future-divider {
+  position: absolute;
+  inset: 0 0 auto;
+  box-shadow: 0 -2px #fdf9ff;
+  width: 100%;
+  height: clamp(2.25rem, 4.5vw, 4.5rem);
+  pointer-events: none;
+}
+
 .future-shell {
   position: relative;
   width: min(90%, 104rem);
@@ -733,7 +742,7 @@ body :focus-visible {
 
 @media (width < 48rem) {
   .future {
-    background: linear-gradient(#fff, #f3f7ff 50%, #fff);
+    background: linear-gradient(#edf5ff, #f3f7ff 50%, #fff);
   }
 
   .future-bg-a {
@@ -741,7 +750,7 @@ body :focus-visible {
     height: 40vw;
     border-radius: 50%;
     background: #ebe6ff;
-    inset: -28vw auto auto -27vw;
+    inset: -19vw auto auto -29vw;
   }
 
   .future-bg :is(.future-bg-b, .future-bg-c) {
@@ -975,14 +984,16 @@ body :focus-visible {
 
   .future-photo {
     width: 94%;
+    border-radius: 0 0 50% 50% / 0 0 16% 16%;
   }
 
   .future-blob {
-    inset: 48% -12% 16% -34%;
+    inset: 40% -5% 23% -8%;
     background: #c5e0ff;
     transform: rotate(-32deg);
     border-radius: 50%;
-    box-shadow: 3vw -7vw 0 -2vw #d4e8ff, 8vw -11vw 0 -3vw #c5e0ff, 0 7vw 0 0 #d4e8ff;
+    box-shadow: 0 max(-6vw, -7rem) 0 max(-1.5vw, -1.75rem) #d4e8ff,
+      0 min(5vw, 6rem) 0 max(-1vw, -1.25rem) #d4e8ff;
   }
 
   .future-doodle--squiggle {

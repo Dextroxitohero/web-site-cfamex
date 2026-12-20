@@ -1,7 +1,5 @@
-import type { Metadata } from "next";
-
-export const metadata: Metadata = { title: "Preguntas frecuentes" };
+import { redirect } from "next/navigation";
 
 export default function PreguntasFrecuentesPage() {
-  return <main id="contenido" className="flex-1" />;
+  redirect("/contacto#preguntas-frecuentes");
 }

@@ -116,7 +116,6 @@
 
 
 .pillars { padding-block: clamp(3rem, 6vw, 6rem); }
-.eyebrow { color: var(--violet); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.09em; font-weight: 700; margin-bottom: 0.9rem; }
 .pillarHeading { display: flex; align-items: center; gap: clamp(1rem, 4vw, 5rem); }
 .pillars h2 { font-size: clamp(1.75rem, 2.8vw, 3rem); }
 .pillarWave { width: clamp(5rem, 11vw, 12rem); height: auto; flex: none; fill: none; stroke: #a18be8; stroke-width: 5; stroke-linecap: round; }
@@ -369,7 +368,6 @@
   .previewLabel { font-size: 0.7rem; padding: 0.65rem 0.9rem; left: 20%; }
   .cards { margin-top: 1.8rem; }
   .pillarHeading { flex-direction: column; gap: 0.8rem; text-align: center; }
-  .eyebrow { text-align: center; }
   .card { padding: 0 0.7rem; }
   .icon { width: 4.5rem; margin-bottom: 1rem; }
   .card h3 { font-size: 1rem; }
