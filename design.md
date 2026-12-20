@@ -15,9 +15,12 @@ La dirección es una página educativa en tonos pastel, con violeta como color d
 | Violeta de acción | `#5428d6` | Botón principal, borde del botón secundario, foco de la barra, estado activo del menú |
 | Violeta de tinta | `#3a17b0` | Gota de color del hover en «Ver cursos» y «Suscríbete» |
 | Violeta claro | `#7341e8` | Inicio del degradado de «Suscríbete» |
-| Violeta de marca | `#8d67f3` | Palabra «sueños» y flecha decorativa de cursos |
+| Violeta de marca | `#8d67f3` | Palabra «sueños», flecha decorativa de cursos y trazo del menú |
 | Azul de fecha | `#156fc4` | «11 de enero» |
-| Lavanda de trazo | `#a18be8` | Subrayado manuscrito y trazo del menú |
+| Azul de acento | `#2563eb` | «Impulsa tu futuro», iconos y botón «Ver cursos» de esa sección |
+| Azul de contacto | `#0954fa` | Formulario, WhatsApp de contacto, planes y «ti» del banner |
+| Azul de hover | `#1d4ed8` | Gota de color del hover en «Ver cursos» de «Impulsa tu futuro» |
+| Lavanda de trazo | `#a18be8` | Subrayado manuscrito |
 | Rosa de marcador | `#f3a7d3` | Subrayado de «sueños» |
 
 ### Texto
@@ -72,30 +75,32 @@ Estos tokens viven en `globals.css` y vienen del logo. La interfaz actual se apo
 
 | Familia | Peso | Variable | Uso |
 |---------|------|----------|-----|
-| Plus Jakarta Sans | 500 | `--font-jakarta` | Texto de cuerpo, menú, botones, párrafos y citas |
-| Plus Jakarta Sans | 700 | `--font-jakarta` | Nombres de curso y nombres de las tarjetas de testimonio |
+| Plus Jakarta Sans | 400 | `--font-jakarta` | Texto de cuerpo |
+| Plus Jakarta Sans | 500 | `--font-jakarta` | Etiquetas, párrafos de sección y citas |
+| Plus Jakarta Sans | 600 | `--font-jakarta` | Enlaces y botones |
+| Plus Jakarta Sans | 700 | `--font-jakarta` | Menú, nombres de curso y nombres de las tarjetas de testimonio |
 | Plus Jakarta Sans | 800 | `--font-jakarta` | Títulos `h1` y `h2` |
-| Caveat | 700 | `--font-cfa-dreams` | «sueños» y la fecha «11 de enero» |
+| Caveat | 700 | `--font-cfa-dreams` | «sueños», «11 de enero», «ti», el idioma de `/cursos` y los acentos de Quiénes somos |
 | Kalam | 700 | clase local | Etiquetas y notas escritas a mano |
 
-El cuerpo usa Jakarta 400, etiquetas 500, botones 600, navegaci?n y tarjetas 700, encabezados 800. La navegaci?n mide 16 px y 17 px desde 80 rem. Caveat y Kalam se conservan.
+El cuerpo usa Jakarta 400, etiquetas 500, botones 600, menú 700 y encabezados 800. El menú mide `clamp(0.875rem, 1.05vw, 1rem)`. Caveat y Kalam se conservan.
 
 ## Tamaños
 
 | Rol | Tamaño | Interlineado | Peso | Color |
 |-----|--------|--------------|------|-------|
-| Título del hero | En teléfono `clamp(1.7rem, 7.6vw, 2.45rem)`. Desde 64 rem, `3.85cqw` | 1.02 en teléfono; 1.08 desde 64 rem | 800 | `#1b1633` |
-| Título de enero | En teléfono `clamp(1.55rem, 6.8vw, 2.05rem)`. Desde 64 rem, `3.35cqw` | 1.02 / 1.08 | 800 | `#1b1633` |
-| Fecha «11 de enero» | `1.5em` del título, con aire a la derecha para que Caveat no se corte | 1 | 700 | Degradado `#2b8fe6` → `#156fc4` → `#5a3fd6` |
-| Palabra «sueños» | En teléfono `1.08em` del título. Desde 64 rem, `4.9cqw` | 0.95 | 700 | `#8d67f3` |
-| Título de sección | `clamp(1.75rem, 7vw, 2.5rem)`; en escritorio `clamp(1.9rem, 2.4vw, 2.5rem)` | 1.12 | 800 | `#1b1633`, o blanco sobre la banda violeta |
-| Nombre de curso | `1.125rem` (`text-lg`) | ajustado | 700 | `#1b1633` |
-| Nombre en testimonio | `0.875rem` (`text-sm`) | normal | 700 | `#1b1633` |
-| Párrafo del hero | `0.92rem` en teléfono. Desde 64 rem, `1.14cqw` | holgado | 500 | `#514b63` |
+| Título del hero | En teléfono `clamp(2rem, 10.5vw, 3.25rem)`. En horizontal, `5.02vw` | 1.08 | 800 | `#1b1633` |
+| Título de enero | En teléfono `clamp(1.9rem, 9.75vw, 3.25rem)`. En horizontal, `3.95vw` | 1.08 | 800 | `#1b1633` |
+| Fecha «11 de enero» | `1.29em` del título, con aire a la derecha para que Caveat no se corte | 1 | 700 | Degradado `#2b8fe6` → `#156fc4` → `#5a3fd6` |
+| Palabra «sueños» | `1.18em` del título | 0.95 | 700 | `#8d67f3` |
+| Título de sección | `--type-section`: `1.75rem`; desde 48 rem, `clamp(2.25rem, 3.4vw, 3rem)` | 1.12 | 800 | `#1b1633`, o blanco sobre la banda violeta |
+| Nombre de curso | `--type-card-title` | ajustado | 700 | `#1b1633` |
+| Nombre en testimonio | `--type-card` | normal | 700 | `#1b1633` |
+| Párrafo del hero | `clamp(1rem, 4.95vw, 1.35rem)`. En horizontal, `max(0.95rem, 1.53vw)` | 1.4 | 400 | `#514b63` |
 | Párrafo de sección | tamaño base | holgado | 500 | `#514b63` |
-| Texto de tarjeta | `0.875rem` | holgado | 500 | `#514b63` |
-| Etiqueta de idioma | `0.75rem` (`text-xs`) | normal | 500 | `#2a2144` |
-| Menú | `clamp(0.875rem, 1.05vw, 1rem)` | 1.4 | 500 | `#241c3a`; en hover, `#5428d6` |
+| Texto de tarjeta | `--type-card` | holgado | 400 | `#514b63` |
+| Etiqueta de idioma | `--type-label` | normal | 500 | `#2a2144` |
+| Menú | `clamp(0.875rem, 1.05vw, 1rem)` | 1.4 | 700 | `#241c3a`; en hover, `#5428d6` |
 | Etiqueta manuscrita | `clamp(1.25rem, 2vw, 2rem)` | 1.3 | 700 | `#242132` |
 | Nota manuscrita | `clamp(1.25rem, 1.9vw, 1.75rem)` | 1.15 | 700 | `#ffffff` |
 
@@ -138,25 +143,25 @@ Clase `.hero-dreams`.
 ### Barra
 
 - Fija, con dos estados:
-  - **Flotante** (arriba de la página): cápsula con margen lateral de 3 % y, desde 64 rem, de 4 %. Fondo blanco al 28 %, borde blanco al 55 %, desenfoque de 16 px con saturación 140 %, radio de `2.5rem` y sombra `0 8px 32px rgb(65 30 110 / 6%)`.
-  - **Acoplada** (después de 16 px de scroll): barra pegada al borde superior, de lado a lado y sin radio. Fondo blanco al 50 %, línea inferior `rgb(84 40 214 / 10%)` y sombra `0 6px 24px rgb(65 30 110 / 8%)`. Logo, menú y botón no se mueven en horizontal.
+  - **Flotante** (arriba de la página): cápsula con margen lateral de 3 % y, en escritorio horizontal, de 4 %. Fondo en degradado blanco, borde blanco al 42 %, desenfoque de 9 px con saturación 145 %, radio de `2.5rem` y sombra `0 6px 20px #241c3a1c`.
+  - **Acoplada** (después de 16 px de scroll): barra pegada al borde superior, de lado a lado y sin radio. Fondo blanco al 45 %, línea inferior `rgb(84 40 214 / 10%)` y sombra `0 6px 24px rgb(65 30 110 / 8%)`. Logo, menú y botón no se mueven en horizontal.
 - Al cargar el sitio la cápsula baja y se despliega; luego entran logo, enlaces y «Suscríbete» en cascada (ver Movimiento).
-- «Suscríbete» es una píldora con degradado `115deg` de `#7341e8` a `#5428d6`. Su letra es `calc(0.68rem + 0.56vw)`.
-- El menú usa Plus Jakarta Sans 500. El tamaño es `clamp(0.875rem, 1.05vw, 1rem)`.
-- El logo mide `min(100%, 35.7vw, 10.2375rem)`. Desde 64 rem, `clamp(9.45rem, 12.6vw, 11.55rem)`.
-- El enlace activo, en hover o con foco, pasa a `#5428d6` y muestra el trazo lavanda.
-- Bajo 64 rem el menú se abre como panel blanco al 92 %.
+- «Suscríbete» es una píldora con degradado `115deg` de `#7341e8` a `#5428d6`. Su letra usa `--type-button`.
+- El menú usa Plus Jakarta Sans 700. El tamaño es `clamp(0.875rem, 1.05vw, 1rem)`.
+- El logo mide `min(100%, 35.7vw, 10.2375rem)`. En escritorio horizontal, `clamp(9.45rem, 12.6vw, 11.55rem)`.
+- El enlace activo, en hover o con foco, pasa a `#5428d6` y muestra el trazo `#8d67f3`.
+- Bajo 64 rem, y en tableta vertical hasta 68 rem, el menú se abre como panel blanco al 92 %.
 
 ### Footer
 
 - Compartido por todas las rutas desde el layout raíz.
 - Fondo tinta `#1b1633`, franja «Volver al inicio» en `#241c3a`; en hover se llena con una gota `#33275a` (ver Botones).
-- Logo CFA con sus colores originales; títulos blancos en Plus Jakarta Sans 700 de 0.875 rem. Enlaces Plus Jakarta Sans 500 de 0.875 rem en lila `#d7c6fb`.
+- Logo CFA con sus colores originales; títulos blancos en Plus Jakarta Sans 700 de 0.875 rem. Enlaces de 0.875 rem en lila `#d7c6fb`.
 - Separadores lila al 16 %. Foco visible lila de 2 px y enlaces subrayados al pasar el cursor.
 - Contenido al 88 % del ancho, máximo 100 rem. Cinco columnas desde 80 rem: logo, Ayuda, Legales, Nosotros y el bloque de redes con Aceptamos.
 - En tablet, logo arriba y tres columnas de enlaces. En móvil, dos columnas; bajo 23 rem, una columna. Redes y pagos ocupan una fila propia antes de 80 rem.
 - Enlaces con altura mínima de 44 px. Los iconos de redes miden 2.25 rem. Los cuatro logotipos de pago se sirven como SVG locales de 57 × 36 px.
-- Copyright centrado de 0.75 rem, con espacio para el área segura inferior del teléfono. Año automático según la zona de Ciudad de México, con revalidación diaria.
+- Copyright centrado de 0.875 rem, con espacio para el área segura inferior del teléfono. Año automático según la zona de Ciudad de México, con revalidación diaria.
 - «Volver al inicio» desplaza suavemente la página hacia arriba; su flecha sube 3 px al pasar el cursor o recibir foco. Con movimiento reducido, el regreso es inmediato y la flecha queda quieta.
 - Las páginas vacías reservan 8 rem bajo la barra fija para evitar que tape el footer.
 
@@ -186,18 +191,16 @@ Las flechas del hero y de cursos no usan `.btn-soft`: conservan su propio hover.
 - La separación entre tarjetas de cursos es de 1.25 rem.
 - Esa fila no muestra barra de scroll. Si hay desbordamiento, reserva espacio estable para ambas flechas, fuera de las tarjetas y a media altura, con un margen de 0.4 rem. Las flechas se ocultan en los extremos conservando su espacio para que el ancho no cambie durante el desplazamiento suave. Con movimiento reducido, el desplazamiento es inmediato.
 - Los radios habituales son píldora para botones y barra, y `1rem` para tarjetas.
-- En teléfono vertical el marco del hero es 390×844 en las dos diapositivas.
-- En teléfono horizontal se usa la foto ancha de la web (`hero_*_L`) y el texto crece con `cqw`, en la misma proporción.
-- En tableta vertical, desde 48 rem, también se usa esa foto ancha completa y el texto en la misma proporción. Desde 64 rem la tableta horizontal usa la foto md, y desde 90 rem entra la XL.
-- En teléfono «Suscríbete» no está en la barra. Aparece dentro del menú. Desde 64 rem vuelve a la barra.
-- Si la imagen es más alta que la ventana, los controles se quedan en el borde visible.
-- Los controles del hero son círculos de cristal, fondo blanco al 38 % y desenfoque. Miden 2.15 rem; desde 64 rem, `max(2.15rem, 2.05cqw)`, para quedar cerca de la píldora. El indicador activo es una píldora con degradado `#7b4ef2` → `#5428d6` que se desliza de un punto al otro.
+- El hero usa fondos CSS y recortes importados. No depende de fotos de fondo `hero_*`.
+- En teléfono «Suscríbete» no está en la barra. Aparece dentro del menú. En escritorio horizontal vuelve a la barra.
+- Si el recorte es más alto que la ventana, los controles se quedan en el borde visible.
+- Los controles del hero son círculos de cristal, fondo blanco translúcido y desenfoque de 16 px. Miden `clamp(2.75rem, 3.4vw, 4rem)`. El indicador activo es una píldora con degradado `#7b4ef2` → `#5428d6` que se desliza de un punto al otro.
 - Inglés, chino, alemán, francés e italiano de la diapositiva de enero van en una barra de vidrio. En escritorio quedan a la derecha del megáfono.
 - Los planes de pago van entre los testimonios e «Impulsa tu futuro», sobre `#fdf9ff`. El plan con beca lleva un listón violeta. El precio semanal usa Jakarta 800. En teléfono las dos tarjetas se apilan.
 - La sección «Impulsa tu futuro» va entre los planes de pago y el banner. El fondo baja de azul claro a blanco, con manchas azul y lila detrás del retrato. Una curva `#fdf9ff` separa esa sección de los planes. «Impulsa tu futuro.», los iconos y el botón usan `#2563eb`. El botón «Ver cursos» es un rectángulo redondeado con el hover fluido. El retrato se importa desde `assets-source/home/future_portrait.png`. En teléfono las tres tarjetas se montan sobre la foto; desde 64 rem quedan a la derecha, pegadas al retrato. Debajo, el título y una onda lila van juntos. Cada ayuda lleva un icono de trazo azul sobre un cuadro con degradado claro. Van en 2×2 y, desde 64 rem, en una fila con una línea entre cada una.
 - `/cursos` abre a pantalla completa. El fondo es la foto de la ciudad, con un velo oscuro. El título dice «Aprende» y el idioma en Caveat, con un subrayado de `#ff172e` a `#ff8a00`. El botón «Conoce el curso» es la píldora violeta. Sobre una foto y antes de hacer scroll, la barra es vidrio más claro: blanco al 12 %, desenfoque de 9 px y violeta `#4019b3`. Desde 56 rem el texto y las tarjetas van en dos columnas; por debajo, el texto queda arriba y las tarjetas en fila. Después siguen el equipo docente, la plataforma con cuatro vistas de ejemplo y el aviso de inscripciones del 7 de enero.
 - `/contacto` usa el mismo título manuscrito. El botón de WhatsApp es la píldora violeta. Los métodos de pago cambian entre inscripciones y colegiaturas, sobre fondo `#fdf9ff`, y muestran los logotipos de BBVA y Santander. El formulario tiene ondas azules y el botón «Preparar correo» en `#0954fa`. Las preguntas frecuentes van en dos columnas desde 52 rem, con un sello violeta.
-- El banner «Invierte en ti» va después de esa sección. La frase «Tu próximo curso empieza aquí» y la foto del escritorio van en HTML y CSS, con la foto importada desde `assets-source/home/course-desk.png`. El título, el párrafo y el botón van centrados en el hueco. Desde 48 rem, y en horizontal, se suman tres datos en dos líneas bajo el botón. En teléfono vertical no se muestran. «ti» usa Caveat en `#2b8fe6`. El botón es la píldora violeta del hero.
+- El banner «Invierte en ti» va después de «Impulsa tu futuro». La frase «Tu próximo curso empieza aquí» y la foto del escritorio van en HTML y CSS, con la foto importada desde `assets-source/home/course-desk.png`. El título, el párrafo y el botón van centrados en el hueco. Desde 48 rem, y en horizontal, se suman tres datos en dos líneas bajo el botón. En teléfono vertical no se muestran. «ti» usa Caveat en `#0954fa`. El botón es la píldora violeta del hero.
 
 ## Movimiento
 
@@ -219,18 +222,5 @@ Las flechas del hero y de cursos no usan `.btn-soft`: conservan su propio hover.
 
 1. Reutilizar los colores de esta paleta antes de agregar uno nuevo.
 2. Mantener Plus Jakarta Sans variable como fuente principal, con cuerpo 400.
-3. Usar Caveat para «sueños» y para «11 de enero», y Kalam solo para una marca manuscrita.
+3. Usar Caveat para «sueños», «11 de enero» y los demás acentos manuscritos ya definidos, y Kalam solo para una marca manuscrita.
 4. Si un color, una letra o un tamaño cambia, actualizar este archivo en el mismo trabajo.
-
-
-## Actualizaci?n del 15 de diciembre de 2026
-
-- Sistema tipogr?fico Plus Jakarta Sans variable con display swap, --font-jakarta y font-sans. Tokens --type-hero, --type-section, --type-subtitle, --type-card-title, --type-lead, --type-card, --type-button, --type-nav, --type-label y --type-footer. Interlineado de lectura 1.55.
-- Hero reconstruido por capas. hero.css define fondos, recortes y responsive. HeroArtwork genera banderas SVG con brillo y volumen CSS. Entradas escalonadas, flotaci?n del meg?fono y banderas animadas.
-- MarkerUnderline comparte el ray?n SVG entre el hero y el navbar. Enlaces de navegaci?n m?s grandes y Bold, con subrayado para hover, foco y p?gina activa.
-- FutureSection adaptada a las referencias web y m?vil, aprovechando 90 % del ancho. Retrato original optimizado, tres tarjetas y cuatro beneficios. Espaciado vertical de 48 a 80 px en el bloque Aprende. Practica. Correcci?n de las claves React en ambas listas.
-- NextCourseSection reconstruida con invite.css. Foto course-desk.png independiente, textos editables, nota y chincheta CSS, ondas y tres beneficios tambi?n en m?vil.
-- Conservadas las tipograf?as Caveat y Kalam y las rutas existentes. Las p?ginas internas siguen pendientes de contenido definitivo.
-- Validaci?n visual con Chromium en escritorio, tablet y m?vil, incluidos 360?800, 390?844, 430?932, 768?1024, 1024?1365/1366, 1366?1024, 1440?900 y 1920?1024/1080, adem?s de tama?os extremos.
-- Verificados gestos t?ctiles, flechas, indicadores, teclado, autoplay, men? m?vil y movimiento reducido. Comprobado en desarrollo que FutureSection ya no emite la advertencia de claves.
-- Compilaci?n de producci?n, TypeScript y ESLint correctos.

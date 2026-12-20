@@ -67,6 +67,12 @@ Registro de lo hecho y de lo que sigue. Se actualiza cuando termina una activida
 - [x] Agregar en `/contacto` el formulario de correo y las preguntas frecuentes.
 - [x] Enlazar el footer con el teléfono, el correo, las redes, las preguntas frecuentes y la misión.
 - [x] Quitar el estilo sin uso de Quiénes somos y aligerar el logotipo de Santander.
+- [x] Agregar Inicio al menú y italiano a la diapositiva de enero.
+- [x] Dejar los planes de pago entre los testimonios e «Impulsa tu futuro», y el banner «Invierte en ti» al final del inicio.
+- [x] Redirigir `/preguntas-frecuentes` a `/contacto#preguntas-frecuentes` y `/mision-y-vision` a `/quienes-somos#mision`.
+- [x] Dejar el cuerpo en Plus Jakarta Sans 400. El menú usa peso 700.
+- [x] Ocultar en teléfono vertical los tres beneficios de «Invierte en ti».
+- [x] Alinear README, spec, task y design con el código actual.
 
 ## Pendientes
 
@@ -79,18 +85,3 @@ Registro de lo hecho y de lo que sigue. Se actualiza cuando termina una activida
 ## Criterio para marcar una actividad
 
 Una actividad de interfaz queda completa cuando el cambio está en el código, se revisó en el navegador y, si toca estilo, `design.md` refleja los colores, las letras o los tamaños nuevos.
-
-
-## Actualizaci?n del 15 de diciembre de 2026
-
-- Sistema tipogr?fico Plus Jakarta Sans variable con display swap, --font-jakarta y font-sans. Tokens --type-hero, --type-section, --type-subtitle, --type-card-title, --type-lead, --type-card, --type-button, --type-nav, --type-label y --type-footer. Interlineado de lectura 1.55.
-- Hero reconstruido por capas. hero.css define fondos, recortes y responsive. HeroArtwork genera banderas SVG con brillo y volumen CSS. Entradas escalonadas, flotaci?n del meg?fono y banderas animadas.
-- MarkerUnderline comparte el ray?n SVG entre el hero y el navbar. Enlaces de navegaci?n m?s grandes y Bold, con subrayado para hover, foco y p?gina activa.
-- FutureSection adaptada a las referencias web y m?vil, aprovechando 90 % del ancho. Retrato original optimizado, tres tarjetas y cuatro beneficios. Espaciado vertical de 48 a 80 px en el bloque Aprende. Practica. Correcci?n de las claves React en ambas listas.
-- NextCourseSection reconstruida con invite.css. Foto course-desk.png independiente, textos editables, nota y chincheta CSS, ondas y tres beneficios tambi?n en m?vil.
-- Conservadas las tipograf?as Caveat y Kalam y las rutas existentes. Las p?ginas internas siguen pendientes de contenido definitivo.
-- Validaci?n visual con Chromium en escritorio, tablet y m?vil, incluidos 360?800, 390?844, 430?932, 768?1024, 1024?1365/1366, 1366?1024, 1440?900 y 1920?1024/1080, adem?s de tama?os extremos.
-- Verificados gestos t?ctiles, flechas, indicadores, teclado, autoplay, men? m?vil y movimiento reducido. Comprobado en desarrollo que FutureSection ya no emite la advertencia de claves.
-- Compilaci?n de producci?n, TypeScript y ESLint correctos.
-
-- [x] Eliminar once im?genes antiguas sin referencias y corregir la documentaci?n de recursos activos.

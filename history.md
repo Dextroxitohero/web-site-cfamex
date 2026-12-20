@@ -6,6 +6,17 @@ Cada commit de esta carpeta agrega una entrada con lo que se hizo y lo que se va
 
 Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.md` y este archivo, y se actualizan si el cambio los afecta.
 
+## 2026-12-20 — Documentación alineada con el código
+
+### Qué se hizo
+
+- README, spec, task y design describen el menú, las rutas, los componentes de cliente, las imágenes y el estilo actuales.
+- Se quitaron los apéndices del 15 de diciembre que contradecían el sitio vigente.
+
+### Qué se validó
+
+- Se contrastaron los cinco archivos con las rutas, el menú, el footer, el hero, el banner y los pesos tipográficos del código.
+
 ## 2026-12-20 — Planes, contacto y limpieza
 
 **Commit:** 337f68f

@@ -6,7 +6,7 @@ Requerimientos vigentes del sitio en `sitio-web`. Se actualizan cuando cambia lo
 
 ## Objetivo
 
-Presentar CFA MEX como un centro de idiomas con un inicio claro: quiénes son los cursos, qué idiomas hay y una sección de confianza visual. El resto de las páginas del menú deben existir para que la navegación no falle.
+Presentar CFA MEX como un centro de idiomas con un inicio claro: los cursos, los idiomas, los planes de pago y una sección de confianza visual. Cursos, Quiénes somos y Contacto ya tienen contenido. Convenios sigue existiendo para que la navegación no falle.
 
 ## Alcance actual
 
@@ -22,7 +22,7 @@ Estos requerimientos cubren solo la carpeta `sitio-web`. No aplican a `client/`,
 | F4 | El logo lleva al inicio. | Cumplido |
 | F5 | «Suscríbete» prepara un correo a `controlescolar@cfamex.com` y no envía nada por su cuenta. | Cumplido |
 | F6 | El hero presenta los cursos de idiomas y un acceso a `/cursos`. | Cumplido |
-| F12 | El segundo slide anuncia el 11 de enero con el recorte del meg?fono y fondos CSS. | Cumplido |
+| F12 | El segundo slide anuncia el 11 de enero con el recorte del megáfono y fondos CSS. | Cumplido |
 | F13 | Las banderas SVG y etiquetas HTML se animan en secuencia. | Cumplido |
 | F7 | La sección de cursos muestra los cinco idiomas y enlaza a `/cursos`. | Cumplido |
 | F8 | La sección de testimonios usa las fotos entregadas y el estilo de la referencia violeta. | Cumplido, con contenido de muestra |
@@ -31,7 +31,7 @@ Estos requerimientos cubren solo la carpeta `sitio-web`. No aplican a `client/`,
 | F23 | Entre los testimonios y «Impulsa tu futuro», el inicio compara los planes de pago con y sin beca. | Cumplido |
 | F21 | `/cursos` presenta los cinco idiomas en un carrusel, con foto, tarjeta y un correo para pedir información, y después el equipo docente, la plataforma y las inscripciones. | Cumplido |
 | F22 | `/contacto` muestra canales de contacto, los métodos de pago de inscripciones y colegiaturas, un formulario que prepara un correo y las preguntas frecuentes. | Cumplido |
-| F9 | Las páginas internas tendrán su propio contenido. | Pendiente |
+| F9 | Convenios, Facturación y las páginas legales tendrán su propio contenido. | Pendiente |
 | F10 | Los testimonios publicados serán reales. | Pendiente |
 | F11 | La suscripción tendrá un destino definitivo cuando exista el flujo real. | Pendiente |
 | F14 | Todas las páginas muestran el footer con logo, Ayuda, Legales, Nosotros y Aceptamos. | Cumplido |
@@ -55,12 +55,12 @@ Estos requerimientos cubren solo la carpeta `sitio-web`. No aplican a `client/`,
 |----|----------------|--------|
 | V1 | La dirección visual sigue las referencias pastel de educación que se entregaron. | Cumplido |
 | V2 | El cuerpo usa Plus Jakarta Sans variable, peso 400. | Cumplido |
-| V11 | El men? usa Jakarta 700, 16?17 px, con ray?n SVG para hover, foco y ruta activa. | Cumplido |
+| V11 | El menú usa Jakarta 700, 16 a 17 px, con rayón SVG para hover, foco y ruta activa. | Cumplido |
 | V3 | Los títulos y las marcas especiales pueden usar un peso o una familia distinta. | Cumplido |
-| V4 | La composici?n del hero adapta los recortes a cada resoluci?n. | Cumplido |
+| V4 | La composición del hero adapta los recortes a cada resolución. | Cumplido |
 | V9 | Los fondos llenan el ancho y los controles quedan accesibles. | Cumplido |
-| V10 | Los tama?os del hero se adaptan a escritorio y tablet seg?n orientaci?n. | Cumplido |
-| V13 | M?vil, tablet vertical y escritorio tienen distribuciones independientes mediante CSS. | Cumplido |
+| V10 | Los tamaños del hero se adaptan a escritorio y tablet según orientación. | Cumplido |
+| V13 | Móvil, tablet vertical y escritorio tienen distribuciones independientes mediante CSS. | Cumplido |
 | V5 | La barra es translúcida y se integra con el hero. Al hacer scroll se acopla al borde superior sin perder la transparencia. | Cumplido |
 | V6 | Las imágenes quedan organizadas por sección. | Cumplido |
 | V12 | El footer usa fondo oscuro y columnas en escritorio, con una distribución adaptada a tablet y móvil desde 320 px. | Cumplido |
@@ -92,10 +92,10 @@ Estos requerimientos cubren solo la carpeta `sitio-web`. No aplican a `client/`,
 
 Se revisan en el navegador, con la ventana en lo alto de la página, en estos anchos: 1280, 1536, 1920 y 2560 px. En cada uno se prueba al menos una altura de 900 px y la altura 16:9 de ese ancho.
 
-1. Los fondos CSS ocupan todo el ancho. Los recortes se posicionan por resoluci?n sin invadir el texto.
+1. Los fondos CSS ocupan todo el ancho. Los recortes se posicionan por resolución sin invadir el texto.
 2. Los controles del carrusel quedan dentro de la ventana. Su borde inferior es menor que la altura visible.
-3. El título mide cerca del 3.85 % del ancho de la diapositiva. En la diapositiva de enero, cerca del 3.35 %. La diferencia entre anchos no pasa de 0.15 puntos porcentuales.
-4. Validar las composiciones de 390?844, 1024?1365 y 1920?1024 y los tama?os intermedios.
+3. En horizontal, el título mide cerca del 5.02 % del ancho. En la diapositiva de enero, cerca del 3.95 %.
+4. Validar las composiciones de 390×844, 1024×1365 y 1920×1024 y los tamaños intermedios.
 
 ## Fuera de alcance por ahora
 
@@ -107,15 +107,3 @@ Se revisan en el navegador, con la ventana en lo alto de la página, en estos an
 
 Si un requerimiento cambia, se actualiza esta tabla y se anota el efecto en `task.md`, `design.md` cuando toque el estilo, y `history.md` cuando el cambio entre en un commit.
 
-
-## Actualizaci?n del 15 de diciembre de 2026
-
-- Sistema tipogr?fico Plus Jakarta Sans variable con display swap, --font-jakarta y font-sans. Tokens --type-hero, --type-section, --type-subtitle, --type-card-title, --type-lead, --type-card, --type-button, --type-nav, --type-label y --type-footer. Interlineado de lectura 1.55.
-- Hero reconstruido por capas. hero.css define fondos, recortes y responsive. HeroArtwork genera banderas SVG con brillo y volumen CSS. Entradas escalonadas, flotaci?n del meg?fono y banderas animadas.
-- MarkerUnderline comparte el ray?n SVG entre el hero y el navbar. Enlaces de navegaci?n m?s grandes y Bold, con subrayado para hover, foco y p?gina activa.
-- FutureSection adaptada a las referencias web y m?vil, aprovechando 90 % del ancho. Retrato original optimizado, tres tarjetas y cuatro beneficios. Espaciado vertical de 48 a 80 px en el bloque Aprende. Practica. Correcci?n de las claves React en ambas listas.
-- NextCourseSection reconstruida con invite.css. Foto course-desk.png independiente, textos editables, nota y chincheta CSS, ondas y tres beneficios tambi?n en m?vil.
-- Conservadas las tipograf?as Caveat y Kalam y las rutas existentes. Las p?ginas internas siguen pendientes de contenido definitivo.
-- Validaci?n visual con Chromium en escritorio, tablet y m?vil, incluidos 360?800, 390?844, 430?932, 768?1024, 1024?1365/1366, 1366?1024, 1440?900 y 1920?1024/1080, adem?s de tama?os extremos.
-- Verificados gestos t?ctiles, flechas, indicadores, teclado, autoplay, men? m?vil y movimiento reducido. Comprobado en desarrollo que FutureSection ya no emite la advertencia de claves.
-- Compilaci?n de producci?n, TypeScript y ESLint correctos.
