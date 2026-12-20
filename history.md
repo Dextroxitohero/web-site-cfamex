@@ -8,6 +8,8 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-20 — Documentación alineada con el código
 
+**Commit:** 8638bfd
+
 ### Qué se hizo
 
 - README, spec, task y design describen el menú, las rutas, los componentes de cliente, las imágenes y el estilo actuales.
