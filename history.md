@@ -8,6 +8,8 @@ Antes de crear el commit se revisan `README.md`, `spec.md`, `task.md`, `design.m
 
 ## 2026-12-20 — Planes, contacto y limpieza
 
+**Commit:** 337f68f
+
 ### Qué se hizo
 
 - El inicio suma los planes de pago entre los testimonios e «Impulsa tu futuro». La diapositiva de enero incluye italiano. El menú agrega Inicio.
