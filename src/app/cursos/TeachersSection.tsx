@@ -62,7 +62,9 @@ export function TeachersSection() {
                 <Image src={`/images/teachers/portrait-${item.image}.webp`} alt="" fill sizes="(max-width: 640px) 85vw, 42vw" />
               </div>
               <span className={styles.orbit} aria-hidden="true" />
-              <span className={styles.spark} aria-hidden="true">✳</span>
+              <svg className={styles.spark} viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16 2v28M2 16h28M6 6l20 20M6 26 26 6" stroke="currentColor" strokeWidth="4" />
+              </svg>
               <span className={styles.dot} aria-hidden="true" />
             </motion.figure>
           </motion.article>

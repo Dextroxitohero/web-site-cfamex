@@ -1,60 +1,20 @@
 import Image from "next/image";
+import { FiCheck, FiVideo } from "react-icons/fi";
+import dashboard from "../../../assets-source/about/platform-dashboard.png";
 import student from "../../../assets-source/home/hero-student.png";
 import announcement from "../../../assets-source/home/hero-announcement.png";
+import { LANGUAGES, LanguageFlag } from "@/components/ui/LanguageFlag";
 
-const LANGUAGES = [
-  ["us", "Inglés"],
-  ["cn", "Chino"],
-  ["de", "Alemán"],
-  ["fr", "Francés"],
-  ["it", "Italiano"],
-] as const;
-
-const STAR = "M0 -10 2.25 -3.1 9.51 -3.1 3.64 1.18 5.88 8.09 0 3.82 -5.88 8.09 -3.64 1.18 -9.51 -3.1 -2.25 -3.1Z";
-
-function Flag({ country }: { country: (typeof LANGUAGES)[number][0] }) {
+export function PlatformArtwork() {
   return (
-    <svg viewBox="0 0 100 100" aria-hidden="true">
-      {country === "us" && (
-        <>
-          <rect width="100" height="100" fill="white" />
-          {Array.from({ length: 7 }, (_, i) => (
-            <rect key={i} y={i * 200 / 13} width="100" height={100 / 13} fill="#cb1231" />
-          ))}
-          <rect width="55" height="54" fill="#102d78" />
-          {Array.from({ length: 9 }, (_, row) =>
-            Array.from({ length: 6 - row % 2 }, (_, col) => (
-              <path key={col} d={STAR} fill="white"
-                transform={`translate(${5 + col * 9 + (row % 2) * 4.5} ${3 + row * 6}) scale(.29)`} />
-            ))
-          )}
-        </>
-      )}
-      {country === "cn" && (
-        <>
-          <rect width="100" height="100" fill="#e40011" />
-          {[[30, 35, 1.65, 0], [50, 16, .56, 24], [60, 27, .56, 42],
-            [60, 42, .56, 18], [50, 54, .56, 0]].map(([x, y, size, angle]) => (
-            <path key={y} d={STAR} fill="#ffe400"
-              transform={`translate(${x} ${y}) rotate(${angle}) scale(${size})`} />
-          ))}
-        </>
-      )}
-      {country === "de" && (
-        <>
-          <rect width="100" height="100" fill="#e10d18" />
-          <rect width="100" height="33.33" fill="#111" />
-          <rect y="66.67" width="100" height="33.33" fill="#ffce00" />
-        </>
-      )}
-      {(country === "fr" || country === "it") && (
-        <>
-          <rect width="100" height="100" fill="white" />
-          <rect width="33.33" height="100" fill={country === "it" ? "#009246" : "#002b92"} />
-          <rect x="66.67" width="33.33" height="100" fill={country === "it" ? "#ce2b37" : "#ed0028"} />
-        </>
-      )}
-    </svg>
+    <div className="hero-dashboard" aria-hidden="true">
+      <Image src={dashboard} alt="" draggable={false} sizes="(max-width: 40rem) 94vw, (orientation: portrait) 76vw, 54vw" />
+      <span className="hero-notice hero-live"><FiVideo />Clase en vivo</span>
+      <span className="hero-notice hero-done"><FiCheck />Tarea entregada</span>
+      <svg className="hero-rays" viewBox="0 0 64 62" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round">
+        <path d="M7 41l22 9M22 13l18 22M55 5l-1 19" />
+      </svg>
+    </div>
   );
 }
 
@@ -95,7 +55,7 @@ export function AnnouncementArtwork() {
         {LANGUAGES.map(([country, name]) => (
           <li key={country}>
             <span className="hero-flag">
-              <Flag country={country} />
+              <LanguageFlag country={country} />
             </span>
             {name}
           </li>

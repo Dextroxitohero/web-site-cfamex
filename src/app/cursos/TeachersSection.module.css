@@ -94,7 +94,8 @@
   top: 7%;
   right: 4%;
   color: var(--ink);
-  font-size: clamp(2rem, 4vw, 3.5rem);
+  width: clamp(2rem, 4vw, 3.5rem);
+  height: auto;
   transform: rotate(-12deg);
 }
 .dot {

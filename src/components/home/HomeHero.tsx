@@ -8,7 +8,7 @@ import { HeroControls } from "@/components/ui/HeroControls";
 import { HandwrittenLabel } from "@/components/ui/HandwrittenLabel";
 import { MarkerUnderline } from "@/components/ui/MarkerUnderline";
 import { HeroDate } from "@/components/ui/HeroDate";
-import { AnnouncementArtwork, StudentArtwork } from "./HeroArtwork";
+import { AnnouncementArtwork, PlatformArtwork, StudentArtwork } from "./HeroArtwork";
 
 const EASE = [0.23, 1, 0.32, 1] as const;
 const SLIDE_MS = 7000;
@@ -17,10 +17,18 @@ const SLIDES = [
   {
     id: "idiomas",
     label: "Cursos de idiomas",
+    description: "Inglés, alemán, francés, italiano y chino mandarín para conectar con el mundo y abrir nuevas oportunidades.",
   },
   {
     id: "enero",
     label: "Cursos de enero",
+    heading: "Inscripciones enero 2027",
+    description: "Comienza el año con nuestros cursos de inglés, chino, alemán, francés e italiano.",
+  },
+  {
+    id: "plataforma",
+    label: "Nuestra plataforma",
+    description: "Entra a tus clases en vivo, entrega tareas y consulta tu progreso desde la plataforma de CFA MEX.",
   },
 ] as const;
 
@@ -30,6 +38,7 @@ export function HomeHero() {
   const [paused, setPaused] = useState(false);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const programmatic = useRef(false);
+  const scrollTimer = useRef<number | undefined>(undefined);
   const slide = SLIDES[index];
 
   const syncFromScroller = useCallback((scroller: HTMLDivElement) => {
@@ -51,10 +60,13 @@ export function HomeHero() {
       left: target * scroller.clientWidth,
       behavior: reduce ? "auto" : "smooth",
     });
-    window.setTimeout(() => {
+    window.clearTimeout(scrollTimer.current);
+    scrollTimer.current = window.setTimeout(() => {
       programmatic.current = false;
     }, reduce ? 0 : 700);
   }, [reduce]);
+
+  useEffect(() => () => window.clearTimeout(scrollTimer.current), []);
 
   useEffect(() => {
     if (reduce || paused) return;
@@ -108,6 +120,7 @@ export function HomeHero() {
       >
         {SLIDES.map((item, itemIndex) => {
           const enero = item.id === "enero";
+          const platform = item.id === "plataforma";
           const selected = itemIndex === index;
           return (
             <div
@@ -119,7 +132,7 @@ export function HomeHero() {
               <div className="hero-copy">
                 <motion.div {...rise(0)}>
                   <HandwrittenLabel>
-                    {enero ? "Inscripciones enero 2027" : "Cursos de idiomas"}
+                    {enero ? item.heading : item.label}
                     <MarkerUnderline className="hero-marker" />
                   </HandwrittenLabel>
                 </motion.div>
@@ -135,6 +148,11 @@ export function HomeHero() {
                     <br />
                     <HeroDate>11 de enero</HeroDate>
                   </motion.h1>
+                ) : platform ? (
+                  <motion.h1 id={selected ? "inicio-titulo" : undefined} className="hero-title" {...rise(0.08)}>
+                    Tus clases en<br />
+                    <span className="hero-dreams">un solo lugar<MarkerUnderline className="hero-marker" /></span>
+                  </motion.h1>
                 ) : (
                   <motion.h1
                     id={selected ? "inicio-titulo" : undefined}
@@ -146,19 +164,18 @@ export function HomeHero() {
                   </motion.h1>
                 )}
                 <motion.p className={enero ? "hero-lead hero-lead--enero" : "hero-lead"} {...rise(0.16)}>
-                  {enero
-                    ? "Comienza el año con nuestros cursos de inglés, chino, alemán, francés e italiano."
-                    : "Inglés, alemán, francés, italiano y chino mandarín para conectar con el mundo y abrir nuevas oportunidades."}
+                  {item.description}
                 </motion.p>
                 {enero && <AnnouncementArtwork />}
                 <motion.div className="hero-cta-wrap" {...rise(0.24)}>
-                  <Link href="/cursos" className="hero-cta hero-cta-primary btn-soft">
-                    Ver cursos
+                  <Link href={platform ? "/cursos#plataforma-cursos" : "/cursos"} className="hero-cta hero-cta-primary btn-soft">
+                    {platform ? "Explorar plataforma" : "Ver cursos"}
                     <FiArrowRight aria-hidden="true" className="hero-icon" />
                   </Link>
                 </motion.div>
               </div>
-              {!enero && <StudentArtwork />}
+              {item.id === "idiomas" && <StudentArtwork />}
+              {platform && <div className="hero-dashboard-space"><PlatformArtwork /></div>}
             </div>
           );
         })}
